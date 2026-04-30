@@ -117,13 +117,11 @@ Spawn the same `synthesizer` agent in **synthesize mode** (input: `mode: synthes
 
 Spawn the `skill-author` agent. It:
 
-- Reads `synthesis.md` and `sources-final.json`.
-- Writes the output skill into `research-workspace/<slug>/output-skill/`:
-  - `SKILL.md` with a trigger-rich description and body kept under 500 lines.
-  - `references/*.md` for chunked deep-dives.
-  - `agents/*.md` only when delegation is genuinely needed.
-  - `sources.md` listing every cited URL with title, author, access date.
-- Preserves citation markers from synthesis as inline footnotes pointing into `sources.md`.
+- Reads `synthesis.md`, `sources-final.json`, and `topic.md`.
+- Writes `research-workspace/<slug>/output-skill/references/*.md` first — the **primary content store** — transcribing each synthesis section with `(SRC: ...)` markers stripped. Standard mapping: `key-concepts.md`, `patterns.md`, `pitfalls.md`, `examples.md`. Verbatim blockquotes are preserved.
+- Writes a slim `output-skill/SKILL.md` (frontmatter, `## When to use`, `## Quick orientation`, `## Reference material`). **No citations. No links to `sources.md`.** Target <200 lines.
+- Runs `python researcher/scripts/populate_sources.py <slug>` to generate `output-skill/sources.md` as a flat **audit ledger** — never linked from the operational chain.
+- Optionally adds `output-skill/agents/*.md` only when the synthesis describes a multi-step workflow worth delegating.
 
 The agent prompt and translation rules are in [agents/skill-author.md](agents/skill-author.md) and [references/skill-authoring.md](references/skill-authoring.md).
 
@@ -132,15 +130,18 @@ The agent prompt and translation rules are in [agents/skill-author.md](agents/sk
 Run:
 
 ```bash
-python researcher/scripts/validate_citations.py "research-workspace/<slug>/output-skill" "research-workspace/<slug>/sources-final.json"
+python researcher/scripts/validate_citations.py <slug>
 ```
 
-This:
-- Verifies every `(SRC: <id> ...)` token resolves to an entry in `sources-final.json`.
-- Heuristically flags claim-shaped sentences without citations.
-- Exits non-zero on any failure.
+This validates the full chain:
 
-If it fails, send the report to the `skill-author` agent for a revision pass and re-run. After it passes:
+- **Upstream provenance**: every `(SRC: <id> ...)` in `notes/*.md` and `synthesis.md` resolves to an entry in `sources-final.json`. Synthesis claim-shaped sentences without citations are flagged.
+- **Output skill is citation-stripped**: warns if any `(SRC: ...)`, `[^src-N]`, or link to `sources.md` appears in `SKILL.md` or `references/*.md` (the skill-author should have stripped them).
+- **Audit ledger completeness**: `sources.md` mentions every id from `sources-final.json`.
+
+Exits non-zero on errors. Warnings surface for human review.
+
+If validation fails, send the report to the `skill-author` agent (or the `synthesizer` if upstream errors) for a revision pass and re-run. After it passes:
 
 1. Show the user the final tree (`ls -R research-workspace/<slug>/output-skill`).
 2. Offer: "The output skill is at `research-workspace/<slug>/output-skill/`. Want me to copy it to `~/.claude/skills/<slug>/`?"

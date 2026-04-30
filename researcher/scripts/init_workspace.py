@@ -62,9 +62,20 @@ def init_workspace(slug: str, prompt: str | None) -> Path:
 
     output_skill_dir = workspace_root / "output-skill"
     output_skill_dir.mkdir(exist_ok=True)
-    (output_skill_dir / "references").mkdir(exist_ok=True)
+    output_refs_dir = output_skill_dir / "references"
+    output_refs_dir.mkdir(exist_ok=True)
     # agents/ is intentionally NOT created — skill-author creates it only if
     # the synthesis describes a multi-step workflow worth delegating.
+
+    # Seed references/ with placeholder files so the directory is never
+    # accidentally empty. The skill-author overwrites these.
+    refs_template_dir = ASSETS_DIR / "output-skill-template" / "references"
+    if refs_template_dir.is_dir():
+        for tpl in sorted(refs_template_dir.glob("*.md")):
+            copy_asset_if_missing(
+                str(tpl.relative_to(ASSETS_DIR)),
+                output_refs_dir / tpl.name,
+            )
 
     # topic.md
     topic_path = workspace_root / "topic.md"

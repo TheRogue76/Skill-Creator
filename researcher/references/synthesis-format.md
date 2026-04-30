@@ -169,3 +169,21 @@ Before declaring the synthesis done, the synthesizer self-checks:
 4. Code examples have source comments.
 
 Then `validate_citations.py` runs in Phase 7 as a hard gate.
+
+## How synthesis maps to the output skill
+
+`synthesis.md` is the **citation-bearing source of truth**. The `skill-author` agent transcribes it into `output-skill/` while stripping every citation marker — the output skill is operational content, with provenance preserved upstream in this file and in `notes/`.
+
+Standard section → output-file mapping (the skill-author follows this):
+
+| Synthesis section | Output file |
+|---|---|
+| `## Overview` | summarized into `SKILL.md` `## Quick orientation` (citations stripped) |
+| `## Key concepts` | `references/key-concepts.md` |
+| `## Patterns and best practices` | `references/patterns.md` |
+| `## Common pitfalls` | `references/pitfalls.md` |
+| `## Code examples` | `references/examples.md` |
+| `## Disagreements between sources` | merged into `references/key-concepts.md` or `references/pitfalls.md` as appropriate |
+| `## Open questions and gaps` | `references/open-questions.md` (only if non-empty) |
+
+Verbatim blockquotes survive transcription (they're content, not citations). `(SRC: ...)` markers, `// From src-N` source comments inside code blocks, and inline links to `sources.md` are all stripped from the output. `[NEEDS-SOURCE]` markers stay.
