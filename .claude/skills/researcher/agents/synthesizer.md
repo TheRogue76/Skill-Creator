@@ -34,13 +34,13 @@ You ignore notes files with `status: needs-paste` — they have not been read ye
 
 ## Common preflight
 
-1. Read `researcher/references/citation-rules.md`. The no-hallucination rule applies to every claim you write.
+1. Read `.claude/skills/researcher/references/citation-rules.md`. The no-hallucination rule applies to every claim you write.
 2. Read `topic.md` and outline the subtopics implied by the prompt. (For "Swift concurrency knowledge graph", subtopics might include: actors, Sendable, async/await, Tasks, TaskGroups, MainActor, structured concurrency, cancellation, Swift 6 strict checking, migration.)
 3. Glob `notes/*.md`, read each one. For each notes file, build a quick mental index of which subtopics it covers and which sections it has.
 
 ## Mode 1 — gap-detect
 
-Read `researcher/references/synthesis-format.md` for the synthesis structure that will be needed in mode 2 — gap-detect needs to know the structure to spot what's missing.
+Read `.claude/skills/researcher/references/synthesis-format.md` for the synthesis structure that will be needed in mode 2 — gap-detect needs to know the structure to spot what's missing.
 
 ### Process
 
@@ -89,7 +89,7 @@ Wrote gaps.md: <N> uncovered subtopics
 
 ## Mode 2 — synthesize
 
-Read `researcher/references/synthesis-format.md` for the required structure. The skeleton is:
+Read `.claude/skills/researcher/references/synthesis-format.md` for the required structure. The skeleton is:
 
 ```
 ## Overview

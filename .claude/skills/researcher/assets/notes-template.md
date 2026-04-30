@@ -12,7 +12,7 @@ transcript_url: null
 <!--
 This is the structural template for a notes file. The note-taker agent
 fills it in after fetching the source. Schema and rules are in
-researcher/references/note-taking-rubric.md.
+.claude/skills/researcher/references/note-taking-rubric.md.
 
 Every bullet ends with a citation marker:  (SRC: src-NNN §<anchor>)
 

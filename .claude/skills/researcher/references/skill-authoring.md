@@ -167,7 +167,7 @@ Anti-patterns:
 
 Add an agent **only if** the synthesis describes a multi-step workflow that benefits from delegation — e.g. a code-review skill where one sub-agent does triage and another does fixes, or a migration skill where one audits and another rewrites. Don't add agents speculatively.
 
-If you add an agent, the format mirrors `researcher/agents/*.md`.
+If you add an agent, the format mirrors `.claude/skills/researcher/agents/*.md`.
 
 ## What the skill-author MUST NOT do
 

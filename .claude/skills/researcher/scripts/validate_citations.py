@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """Validate the citation chain for a research run.
 
+Reads:
+    research-workspace/<slug>/        build artifacts (notes, synthesis)
+    .claude/skills/<slug>/            the deliverable skill
+
 Enforces the build-chain provenance and the output-skill-is-citation-free
 rule:
 
-1. UPSTREAM CHAIN (notes/*.md and synthesis.md):
+1. UPSTREAM CHAIN (research-workspace/<slug>/notes/*.md and synthesis.md):
    - Every (SRC: <id> ...) marker resolves to an id in sources-final.json.
    - Every claim-shaped sentence in synthesis.md carries a citation
      marker (or sits inside a [NEEDS-SOURCE] block).
 
-2. OUTPUT SKILL (output-skill/SKILL.md and output-skill/references/*.md):
+2. OUTPUT SKILL (.claude/skills/<slug>/SKILL.md and references/*.md):
    - Must NOT contain (SRC: ...) markers.
    - Must NOT contain [^src-N] footnote refs.
    - Must NOT link to sources.md.
    Any leftover marker is flagged because the skill-author should have
    stripped them.
 
-3. SOURCES LEDGER (output-skill/sources.md):
+3. SOURCES LEDGER (.claude/skills/<slug>/sources.md):
    - Should mention every src-N id from sources-final.json (so the audit
      ledger is complete). Missing ids are warnings.
 
@@ -240,11 +244,12 @@ def main(argv: list[str]) -> int:
     )
     args = parser.parse_args(argv)
 
-    workspace = Path.cwd() / "research-workspace" / args.slug
+    project_root = Path.cwd()
+    workspace = project_root / "research-workspace" / args.slug
     sources_final = workspace / "sources-final.json"
     notes_dir = workspace / "notes"
     synthesis = workspace / "synthesis.md"
-    output_skill = workspace / "output-skill"
+    output_skill = project_root / ".claude" / "skills" / args.slug
     output_sources = output_skill / "sources.md"
 
     if not sources_final.exists():

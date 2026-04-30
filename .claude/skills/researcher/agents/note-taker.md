@@ -29,7 +29,7 @@ You receive these in your prompt:
 
 ### Step 1 — Read the rubric
 
-Read `researcher/references/note-taking-rubric.md`. The schema, citation format, and section structure are defined there. Also read `researcher/references/citation-rules.md` — the no-hallucination contract.
+Read `.claude/skills/researcher/references/note-taking-rubric.md`. The schema, citation format, and section structure are defined there. Also read `.claude/skills/researcher/references/citation-rules.md` — the no-hallucination contract.
 
 ### Step 2 — Fetch the source
 

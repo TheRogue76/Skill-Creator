@@ -25,7 +25,7 @@ You receive these in your prompt:
 
 ### Step 1 — Read the search playbook
 
-Read `researcher/references/source-discovery.md` to confirm the search strategies for your assigned source class. The relevant section depends on `source_class`:
+Read `.claude/skills/researcher/references/source-discovery.md` to confirm the search strategies for your assigned source class. The relevant section depends on `source_class`:
 
 - `official-docs` → "Source class 1 — Official documentation"
 - `video` → "Source class 2 — Conference talks and videos"

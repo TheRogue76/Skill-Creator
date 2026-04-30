@@ -39,7 +39,7 @@ Each invocation gets a fresh workspace at `research-workspace/<topic-slug>/` (re
 3. Run the workspace scaffolder:
 
    ```bash
-   python researcher/scripts/init_workspace.py <slug>
+   python .claude/skills/researcher/scripts/init_workspace.py <slug>
    ```
 
    This creates `research-workspace/<slug>/` with templates copied in.
@@ -67,7 +67,7 @@ When all four return:
 3. Run:
 
    ```bash
-   python researcher/scripts/parse_approval.py <slug>
+   python .claude/skills/researcher/scripts/parse_approval.py <slug>
    ```
 
    This produces `research-workspace/<slug>/sources-final.json`. Report the count of approved sources.
@@ -115,13 +115,15 @@ Spawn the same `synthesizer` agent in **synthesize mode** (input: `mode: synthes
 
 ### Phase 6 — Skill authoring
 
-Spawn the `skill-author` agent. It:
+Spawn the `skill-author` agent. The output skill lands directly at `.claude/skills/<slug>/` (project-level, immediately discoverable as `/<slug>`); the workspace at `research-workspace/<slug>/` keeps only build artifacts (notes, synthesis, sources-final.json) for audit purposes.
 
-- Reads `synthesis.md`, `sources-final.json`, and `topic.md`.
-- Writes `research-workspace/<slug>/output-skill/references/*.md` first — the **primary content store** — transcribing each synthesis section with `(SRC: ...)` markers stripped. Standard mapping: `key-concepts.md`, `patterns.md`, `pitfalls.md`, `examples.md`. Verbatim blockquotes are preserved.
-- Writes a slim `output-skill/SKILL.md` (frontmatter, `## When to use`, `## Quick orientation`, `## Reference material`). **No citations. No links to `sources.md`.** Target <200 lines.
-- Runs `python researcher/scripts/populate_sources.py <slug>` to generate `output-skill/sources.md` as a flat **audit ledger** — never linked from the operational chain.
-- Optionally adds `output-skill/agents/*.md` only when the synthesis describes a multi-step workflow worth delegating.
+The agent:
+
+- Reads `synthesis.md`, `sources-final.json`, and `topic.md` from the workspace.
+- Writes `.claude/skills/<slug>/references/*.md` first — the **primary content store** — transcribing each synthesis section with `(SRC: ...)` markers stripped. Standard mapping: `key-concepts.md`, `patterns.md`, `pitfalls.md`, `examples.md`. Verbatim blockquotes are preserved.
+- Writes a slim `.claude/skills/<slug>/SKILL.md` (frontmatter, `## When to use`, `## Quick orientation`, `## Reference material`). **No citations. No links to `sources.md`.** Target <200 lines.
+- Runs `python .claude/skills/researcher/scripts/populate_sources.py <slug>` to generate `.claude/skills/<slug>/sources.md` as a flat **audit ledger** — never linked from the operational chain.
+- Optionally adds `.claude/skills/<slug>/agents/*.md` only when the synthesis describes a multi-step workflow worth delegating.
 
 The agent prompt and translation rules are in [agents/skill-author.md](agents/skill-author.md) and [references/skill-authoring.md](references/skill-authoring.md).
 
@@ -130,22 +132,23 @@ The agent prompt and translation rules are in [agents/skill-author.md](agents/sk
 Run:
 
 ```bash
-python researcher/scripts/validate_citations.py <slug>
+python .claude/skills/researcher/scripts/validate_citations.py <slug>
 ```
 
 This validates the full chain:
 
-- **Upstream provenance**: every `(SRC: <id> ...)` in `notes/*.md` and `synthesis.md` resolves to an entry in `sources-final.json`. Synthesis claim-shaped sentences without citations are flagged.
-- **Output skill is citation-stripped**: warns if any `(SRC: ...)`, `[^src-N]`, or link to `sources.md` appears in `SKILL.md` or `references/*.md` (the skill-author should have stripped them).
-- **Audit ledger completeness**: `sources.md` mentions every id from `sources-final.json`.
+- **Upstream provenance**: every `(SRC: <id> ...)` in `research-workspace/<slug>/notes/*.md` and `synthesis.md` resolves to an entry in `sources-final.json`. Synthesis claim-shaped sentences without citations are flagged.
+- **Output skill is citation-stripped**: warns if any `(SRC: ...)`, `[^src-N]`, or link to `sources.md` appears in `.claude/skills/<slug>/SKILL.md` or `references/*.md` (the skill-author should have stripped them).
+- **Audit ledger completeness**: `.claude/skills/<slug>/sources.md` mentions every id from `sources-final.json`.
 
 Exits non-zero on errors. Warnings surface for human review.
 
 If validation fails, send the report to the `skill-author` agent (or the `synthesizer` if upstream errors) for a revision pass and re-run. After it passes:
 
-1. Show the user the final tree (`ls -R research-workspace/<slug>/output-skill`).
-2. Offer: "The output skill is at `research-workspace/<slug>/output-skill/`. Want me to copy it to `~/.claude/skills/<slug>/`?"
-3. Only copy on explicit user confirmation.
+1. Show the user the final tree (`ls -R .claude/skills/<slug>`).
+2. Tell the user: "The skill is live at `.claude/skills/<slug>/` and is discoverable as `/<slug>` from this project. The audit trail (notes, synthesis, sources-final.json) is preserved at `research-workspace/<slug>/` for verification."
+
+The skill is installed the moment authoring finishes — there is no separate copy step.
 
 ## Parallelism rules
 

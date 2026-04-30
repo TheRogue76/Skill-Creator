@@ -7,14 +7,14 @@ THIS TEMPLATE IS A FALLBACK. populate_sources.py overwrites this file with
 the real ledger after parse_approval.py runs and notes/*.md files exist.
 
 Run:
-  python researcher/scripts/populate_sources.py <slug>
+  python .claude/skills/researcher/scripts/populate_sources.py <slug>
 
 The generated file follows the structure below: an audit-only banner,
 then sources grouped by class, then per-source entries with id heading,
 URL, author, accessed date.
 
 Provenance for any specific claim runs through the build chain, not this
-file. See researcher/references/citation-rules.md.
+file. See .claude/skills/researcher/references/citation-rules.md.
 -->
 
 ## Official documentation

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate output-skill/sources.md as a flat audit ledger.
+"""Generate the deliverable skill's sources.md as a flat audit ledger.
 
 Reads:
     research-workspace/<slug>/sources-final.json
     research-workspace/<slug>/notes/<id>.md   (frontmatter only, for accessed)
 
 Writes:
-    research-workspace/<slug>/output-skill/sources.md
+    .claude/skills/<slug>/sources.md
 
 The output is grouped by source class (official-docs, video, article,
 book, paper, repo) and includes an explicit banner declaring the file is
@@ -149,14 +149,15 @@ def render_sources_md(slug: str, sources: list[dict], workspace: Path) -> str:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
-        description="Generate output-skill/sources.md as a flat audit ledger."
+        description="Generate .claude/skills/<slug>/sources.md as a flat audit ledger."
     )
     parser.add_argument("slug", help="kebab-case topic slug")
     args = parser.parse_args(argv)
 
-    workspace = Path.cwd() / "research-workspace" / args.slug
+    project_root = Path.cwd()
+    workspace = project_root / "research-workspace" / args.slug
     sources_final = workspace / "sources-final.json"
-    output_skill_dir = workspace / "output-skill"
+    output_skill_dir = project_root / ".claude" / "skills" / args.slug
     output_path = output_skill_dir / "sources.md"
 
     if not sources_final.exists():

@@ -1,6 +1,6 @@
 ---
 name: <slug>
-description: <2 sentences. What this skill does. When to invoke it (concrete user phrases / contexts). Trigger-rich and specific — read researcher/references/skill-authoring.md for examples.>
+description: <2 sentences. What this skill does. When to invoke it (concrete user phrases / contexts). Trigger-rich and specific — read .claude/skills/researcher/references/skill-authoring.md for examples.>
 ---
 
 # <Title>
@@ -8,7 +8,7 @@ description: <2 sentences. What this skill does. When to invoke it (concrete use
 <!--
 This is the template for an output skill. The skill-author agent overwrites
 this file with content drawn from synthesis.md. Rules in
-researcher/references/skill-authoring.md.
+.claude/skills/researcher/references/skill-authoring.md.
 
 This file is a SLIM DISPATCH document. It contains:
   - Frontmatter (name + trigger-rich description)
