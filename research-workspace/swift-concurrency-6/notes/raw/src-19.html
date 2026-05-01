@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?51172657083" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?54232608030" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?54232608030" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?45232608030"></script>
+<script src="/assets/scripts/settings.js?45232608030"></script>
+<script src="/assets/scripts/language-locales.js?45232608030"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?45232608030"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?45232608030"></script>
+
+<script async src="/assets/scripts/retinate.js?45232608030"></script>
+<script src="/assets/scripts/global-logout.js?45232608030"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?25232621120"></script>
+<link rel="stylesheet" href="https://sf-saas.cdn-apple.com/2.4.0-beta.0/animations/all.css" type="text/css" />
+
+
+
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Swift concurrency: Behind the scenes - WWDC21 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Swift concurrency: Behind the scenes - WWDC21 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Dive into the details of Swift concurrency and discover how Swift provides greater safety from data races and thread explosion while...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2021/10254/" />
+	<meta property="og:title" content="Swift concurrency: Behind the scenes - WWDC21 - Videos - Apple Developer" />
+	<meta property="og:description" content="Dive into the details of Swift concurrency and discover how Swift provides greater safety from data races and thread explosion while..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10254/5/3F33D18D-8193-437C-A413-0281E15A1DDA/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10254/5/3F33D18D-8193-437C-A413-0281E15A1DDA/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/119/5175/5175_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2021-06-10">
+	<meta itemprop="uploadDate" content="2021-06-10">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2021/10254/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2021/10254/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2021/10254/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2021/10254/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2021/10254/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2021/10254/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2021/10254/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2021/10254/" />
+
+</head>
+<body class="view-play " >
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?54232608030" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?03162626057"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?48212635068" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?01172638057"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/119/5175/5175_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10254/5/3F33D18D-8193-437C-A413-0281E15A1DDA/cmaf.m3u8" data-id="wwdc2021-10254" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/119/5175/5175_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/119/5175/5175_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab" data-supplement-id="details" data-language-code="en" data-video-id="wwdc2021-10254" ><a href="#"><span class="smaller">About</span></a></li>
+						
+						
+												<li class="tab" data-supplement-id="transcript" data-language-code="en" data-video-id="wwdc2021-10254"><a href="#"><span class="smaller">Transcript</span></a></li>
+																		<li class="tab" data-supplement-id="sample-code" data-language-code="en" data-video-id="wwdc2021-10254"><a href="#"><span class="smaller">Code</span></a></li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+														<h1>Swift concurrency: Behind the scenes</h1>
+							</div>
+
+							<p>Dive into the details of Swift concurrency and discover how Swift provides greater safety from data races and thread explosion while simultaneously improving performance. We'll explore how Swift tasks differ from Grand Central Dispatch, how the new cooperative threading model works, and how to ensure the best performance for your apps.<br />
+<br />
+To get the most out of this session, we recommend first watching “Meet async/await in Swift,” “Explore structured concurrency in Swift,” and “Protect mutable state with Swift actors.”</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="guide"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank">The Swift Programming Language: Concurrency</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10254/5/3F33D18D-8193-437C-A413-0281E15A1DDA/downloads/wwdc2021-10254_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10254/5/3F33D18D-8193-437C-A413-0281E15A1DDA/downloads/wwdc2021-10254_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC23</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10248">Analyze hangs with Instruments</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10170">Beyond the basics of structured concurrency</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10164">What’s new in Swift</a>
+										</li>
+																	</ul>
+														<h4>WWDC22</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110351">Eliminate data races using Swift Concurrency</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110350">Visualize and optimize Swift concurrency</a>
+										</li>
+																	</ul>
+														<h4>WWDC21</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10134">Explore structured concurrency in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10132">Meet async/await in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10133">Protect mutable state with Swift actors</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10194">Swift concurrency: Update a sample app</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10192">What‘s new in Swift</a>
+										</li>
+																	</ul>
+														<h4>WWDC17</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2017/706">Modernizing Grand Central Dispatch Usage</a>
+										</li>
+																	</ul>
+														<h4>WWDC16</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2016/720">Concurrent Programming With GCD in Swift 3</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2021/10254/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="0.0"> </span></span><span class="sentence"><span data-start="1.0">♪ Bass music playing ♪ </span></span><span class="sentence"><span data-start="5.0"> </span></span><span class="sentence"><span data-start="7.0">♪ </span></span><span class="sentence"><span data-start="9.0">Rokhini Prabhu: Hello, and welcome </span></span><span class="sentence"><span data-start="11.0">to "Swift Concurrency Behind the Scenes." </span></span><span class="sentence"><span data-start="14.0">My name is Rokhini, and I work on the Darwin Runtime team. </span></span><span class="sentence"><span data-start="18.0">Today, my colleague Varun and I are very excited to talk to you </span></span><span class="sentence"><span data-start="22.0">about some of the underlying nuances </span></span><span class="sentence"><span data-start="24.0">around Swift concurrency.</p><p></span></span><span class="sentence"><span data-start="28.0">This is an advanced talk which builds upon </span></span><span class="sentence"><span data-start="31.0">some of the earlier talks on Swift concurrency. </span></span><span class="sentence"><span data-start="35.0">If you are unfamiliar with the concepts of async/await, </span></span><span class="sentence"><span data-start="39.0">structured concurrency, and actors </span></span><span class="sentence"><span data-start="41.0">I encourage you to watch these others talks first. </span></span><span class="sentence"><span data-start="46.0">In the previous talks on Swift concurrency you've learned about </span></span><span class="sentence"><span data-start="49.0">the various language features available this year </span></span><span class="sentence"><span data-start="53.0">native to Swift and about how to use them. </span></span><span class="sentence"><span data-start="56.0">In this talk, we will be diving deeper to understand </span></span><span class="sentence"><span data-start="59.0">why these primitives are designed the way they are, </span></span><span class="sentence"><span data-start="62.0">not only for language safety </span></span><span class="sentence"><span data-start="64.0">but also for performance and efficiency. </span></span><span class="sentence"><span data-start="67.0">As you experiment and adopt Swift concurrency </span></span><span class="sentence"><span data-start="70.0">in your own apps, we hope this talk will give you </span></span><span class="sentence"><span data-start="73.0">a better mental model of how to reason about Swift concurrency </span></span><span class="sentence"><span data-start="78.0">as well how it interfaces with existing threading libraries </span></span><span class="sentence"><span data-start="82.0">like Grand Central Dispatch. </span></span><span class="sentence"><span data-start="85.0">We're going to discuss a few things today. </span></span><span class="sentence"><span data-start="88.0">First, we'll talk about the threading model </span></span><span class="sentence"><span data-start="91.0">behind Swift concurrency </span></span><span class="sentence"><span data-start="93.0">and contrast it with Grand Central Dispatch. </span></span><span class="sentence"><span data-start="96.0">We'll talk about how we've taken advantage </span></span><span class="sentence"><span data-start="98.0">of concurrency language features </span></span><span class="sentence"><span data-start="101.0">to build a new thread pool for Swift, </span></span><span class="sentence"><span data-start="103.0">thereby achieving better performance and efficiency. </span></span><span class="sentence"><span data-start="107.0">Lastly, in this section, </span></span><span class="sentence"><span data-start="109.0">we'll touch on considerations you need to keep in mind </span></span><span class="sentence"><span data-start="112.0">when porting your code to using Swift concurrency. </span></span><span class="sentence"><span data-start="116.0">Varun will then talk about synchronization </span></span><span class="sentence"><span data-start="119.0">in Swift concurrency via actors. </span></span><span class="sentence"><span data-start="122.0">We'll talk how actors work under the hood, </span></span><span class="sentence"><span data-start="125.0">how they compare to existing synchronization primitives </span></span><span class="sentence"><span data-start="128.0">you already may be familiar with -- </span></span><span class="sentence"><span data-start="130.0">like serial dispatch queues -- </span></span><span class="sentence"><span data-start="132.0">and finally, some things to keep in mind </span></span><span class="sentence"><span data-start="135.0">when writing code with actors. </span></span><span class="sentence"><span data-start="137.0">We have a lot of ground to cover today so let's dive right in. </span></span><span class="sentence"><span data-start="142.0">In our discussion today about threading models, </span></span><span class="sentence"><span data-start="144.0">we'll start by taking a look at an example app </span></span><span class="sentence"><span data-start="148.0">written with the technologies available today </span></span><span class="sentence"><span data-start="150.0">like Grand Central Dispatch. </span></span><span class="sentence"><span data-start="153.0">We will then see how the same application fares </span></span><span class="sentence"><span data-start="156.0">when rewritten with Swift concurrency. </span></span><span class="sentence"><span data-start="159.0">Suppose I wanted to write my own news feed reader app. </span></span><span class="sentence"><span data-start="163.0">Let's talk about what the high-level components </span></span><span class="sentence"><span data-start="166.0">of my application might be. </span></span><span class="sentence"><span data-start="168.0">My app will have a main thread </span></span><span class="sentence"><span data-start="170.0">that will be driving the user interface. </span></span><span class="sentence"><span data-start="173.0">I will have a database keeping track of the news feeds </span></span><span class="sentence"><span data-start="176.0">that the user is subscribed to, </span></span><span class="sentence"><span data-start="179.0">and finally, a subsystem to handle the networking logic </span></span><span class="sentence"><span data-start="182.0">to fetch the latest contents from the feeds. </span></span><span class="sentence"><span data-start="187.0">Let's consider how one might structure this app </span></span><span class="sentence"><span data-start="189.0">with Grand Central Dispatch queues. </span></span><span class="sentence"><span data-start="192.0">Let's suppose that the user has asked to see the latest news. </span></span><span class="sentence"><span data-start="196.0">On the main thread, we will handle the user event gesture. </span></span><span class="sentence"><span data-start="201.0">From here, we will dispatch async the request </span></span><span class="sentence"><span data-start="204.0">onto a serial queue that handles the database operations. </span></span><span class="sentence"><span data-start="208.0">The reason for this is twofold. </span></span><span class="sentence"><span data-start="210.0">Firstly, by dispatching the work onto a different queue, </span></span><span class="sentence"><span data-start="214.0">we ensure that the main thread </span></span><span class="sentence"><span data-start="216.0">can remain responsive to user input even while waiting </span></span><span class="sentence"><span data-start="220.0">for a potentially large amount of work to happen. </span></span><span class="sentence"><span data-start="223.0">Secondly, access to the database is protected, </span></span><span class="sentence"><span data-start="227.0">since a serial queue guarantees mutual exclusion. </span></span><span class="sentence"><span data-start="231.0">While on the database queue, </span></span><span class="sentence"><span data-start="233.0">we'll iterate through the news feeds </span></span><span class="sentence"><span data-start="235.0">the user has subscribed to and for each of them, </span></span><span class="sentence"><span data-start="239.0">schedule a networking request to our URLSession </span></span><span class="sentence"><span data-start="242.0">to download the contents of that feed. </span></span><span class="sentence"><span data-start="246.0">As the results of the networking requests come in, </span></span><span class="sentence"><span data-start="249.0">the URLSession callback will be called on our delegate queue </span></span><span class="sentence"><span data-start="253.0">which is a concurrent queue. </span></span><span class="sentence"><span data-start="256.0">In the completion handler for each of the results, </span></span><span class="sentence"><span data-start="259.0">we will synchronously update the database </span></span><span class="sentence"><span data-start="261.0">with the latest requests from each of these feeds, </span></span><span class="sentence"><span data-start="265.0">so as to cache it for future use. </span></span><span class="sentence"><span data-start="267.0">And finally, we'll wake up the main thread </span></span><span class="sentence"><span data-start="270.0">to refresh the UI. </span></span><span class="sentence"><span data-start="273.0">This seems like a perfectly reasonable way </span></span><span class="sentence"><span data-start="275.0">to structure such an application. </span></span><span class="sentence"><span data-start="278.0">We've made sure not to block the main thread </span></span><span class="sentence"><span data-start="280.0">while working on requests. </span></span><span class="sentence"><span data-start="282.0">And by handling the network requests concurrently, </span></span><span class="sentence"><span data-start="285.0">we've taken advantage of the inherent parallelism </span></span><span class="sentence"><span data-start="287.0">in our program. </span></span><span class="sentence"><span data-start="289.0">Let's take a closer look at a code snippet </span></span><span class="sentence"><span data-start="292.0">that shows how we process the results </span></span><span class="sentence"><span data-start="294.0">of our networking requests. </span></span><span class="sentence"><span data-start="298.0">First, we have created a URLSession </span></span><span class="sentence"><span data-start="301.0">for performing downloads from our news feeds. </span></span><span class="sentence"><span data-start="304.0">As you can see here, we've set the delegate queue </span></span><span class="sentence"><span data-start="306.0">of this URLSession to be a concurrent queue. </span></span><span class="sentence"><span data-start="310.0">We then iterate over all the news feeds </span></span><span class="sentence"><span data-start="313.0">that need to be updated and for each of them, </span></span><span class="sentence"><span data-start="316.0">schedule a data task in the URLSession. </span></span><span class="sentence"><span data-start="320.0">In the completion handler of the data task -- </span></span><span class="sentence"><span data-start="322.0">which will be invoked on the delegate queue -- </span></span><span class="sentence"><span data-start="325.0">we deserialize the results of our download </span></span><span class="sentence"><span data-start="328.0">and format them into articles. </span></span><span class="sentence"><span data-start="331.0">We then dispatch sync against our database queue </span></span><span class="sentence"><span data-start="334.0">before updating the results for the feed. </span></span><span class="sentence"><span data-start="338.0">So here you can see that we've written </span></span><span class="sentence"><span data-start="340.0">some straight-line code to do something fairly straightforward </span></span><span class="sentence"><span data-start="344.0">but this code has some hidden performance pitfalls. </span></span><span class="sentence"><span data-start="349.0">To understand more about these performance problems, </span></span><span class="sentence"><span data-start="352.0">we need to first dig into how threads are brought up </span></span><span class="sentence"><span data-start="355.0">to handle work on GCD queues. </span></span><span class="sentence"><span data-start="358.0">In Grand Central Dispatch, </span></span><span class="sentence"><span data-start="360.0">when work is enqueued onto a queue, </span></span><span class="sentence"><span data-start="362.0">the system will bring up a thread </span></span><span class="sentence"><span data-start="364.0">to service that work item. </span></span><span class="sentence"><span data-start="368.0">Since a concurrent queue </span></span><span class="sentence"><span data-start="370.0">can handle multiple work items at once, </span></span><span class="sentence"><span data-start="372.0">the system will bring up several threads </span></span><span class="sentence"><span data-start="375.0">until we have saturated all the CPU cores. </span></span><span class="sentence"><span data-start="379.0">However, if a thread blocks -- </span></span><span class="sentence"><span data-start="381.0">as seen on the first CPU core here -- </span></span><span class="sentence"><span data-start="384.0">and there is more work to be done on the concurrent queue, </span></span><span class="sentence"><span data-start="387.0">GCD will bring up more threads </span></span><span class="sentence"><span data-start="389.0">to drain the remaining work items. </span></span><span class="sentence"><span data-start="393.0">The reason for this is twofold. </span></span><span class="sentence"><span data-start="396.0">Firstly, by giving your process another thread, </span></span><span class="sentence"><span data-start="399.0">we are able to ensure that each core </span></span><span class="sentence"><span data-start="401.0">continues to have a thread that executes work </span></span><span class="sentence"><span data-start="404.0">at any given time. </span></span><span class="sentence"><span data-start="407.0">This gives your applications </span></span><span class="sentence"><span data-start="409.0">a good, continuing level of concurrency. </span></span><span class="sentence"><span data-start="413.0">Secondly the blocked thread may be waiting on a resource </span></span><span class="sentence"><span data-start="416.0">like a semaphore, before it can make further progress. </span></span><span class="sentence"><span data-start="420.0">The new thread that is brought up </span></span><span class="sentence"><span data-start="422.0">to continue working on the queue </span></span><span class="sentence"><span data-start="424.0">may be able to help unblock the resource </span></span><span class="sentence"><span data-start="427.0">that is being waited on by the first thread. </span></span><span class="sentence"><span data-start="430.0">So now that we understand a bit more </span></span><span class="sentence"><span data-start="433.0">about thread bringups in GCD, let's go back </span></span><span class="sentence"><span data-start="436.0">and look at the CPU execution of the code </span></span><span class="sentence"><span data-start="439.0">from our news app. </span></span><span class="sentence"><span data-start="442.0">On a two-core device like the Apple Watch, </span></span><span class="sentence"><span data-start="445.0">GCD will first bring up two threads </span></span><span class="sentence"><span data-start="447.0">to process the feed update results. </span></span><span class="sentence"><span data-start="450.0">As the threads block on accessing the database queue, </span></span><span class="sentence"><span data-start="454.0">more threads are created to continue working </span></span><span class="sentence"><span data-start="457.0">on the networking queue. </span></span><span class="sentence"><span data-start="459.0">The CPU then has to context switch between different threads </span></span><span class="sentence"><span data-start="463.0">processing the networking results </span></span><span class="sentence"><span data-start="465.0">as indicated by the white vertical lines </span></span><span class="sentence"><span data-start="468.0">between the various threads. </span></span><span class="sentence"><span data-start="471.0">This means that in our news application, </span></span><span class="sentence"><span data-start="474.0">we could easily end up with a very large number of threads. </span></span><span class="sentence"><span data-start="478.0">If the user has a hundred feeds that need to be updated, </span></span><span class="sentence"><span data-start="482.0">then each of those URL data tasks </span></span><span class="sentence"><span data-start="485.0">will have a completion block on the concurrent queue </span></span><span class="sentence"><span data-start="487.0">when the network requests complete. </span></span><span class="sentence"><span data-start="490.0">GCD will bring up more threads when each of the callbacks </span></span><span class="sentence"><span data-start="494.0">block on the database queue, </span></span><span class="sentence"><span data-start="496.0">resulting in the application having lots of threads. </span></span><span class="sentence"><span data-start="500.0">Now you might ask, </span></span><span class="sentence"><span data-start="501.0">what's so bad about having a lot of threads in our application? </span></span><span class="sentence"><span data-start="506.0">Having a lot of threads in our applications </span></span><span class="sentence"><span data-start="508.0">means that the system is overcommitted </span></span><span class="sentence"><span data-start="511.0">with more threads than we have CPU cores. </span></span><span class="sentence"><span data-start="514.0">Consider an iPhone with six CPU cores. </span></span><span class="sentence"><span data-start="517.0">If our news application has a hundred feed updates </span></span><span class="sentence"><span data-start="520.0">that need to be processed, </span></span><span class="sentence"><span data-start="522.0">this means that we have overcommitted the iPhone </span></span><span class="sentence"><span data-start="525.0">with 16 times more threads than cores. </span></span><span class="sentence"><span data-start="528.0">This is the phenomenon we call thread explosion. </span></span><span class="sentence"><span data-start="532.0">Some of our previous WWDC talks have gone into further detail </span></span><span class="sentence"><span data-start="536.0">on the risks associated with this, </span></span><span class="sentence"><span data-start="539.0">including the possibility of deadlocks in your application. </span></span><span class="sentence"><span data-start="543.0">Thread explosion also comes with memory </span></span><span class="sentence"><span data-start="546.0">and scheduling overhead that may not be immediately obvious, </span></span><span class="sentence"><span data-start="549.0">so let's look into this further. </span></span><span class="sentence"><span data-start="553.0">Looking back at our news application, </span></span><span class="sentence"><span data-start="556.0">each of the blocked threads is holding onto valuable memory </span></span><span class="sentence"><span data-start="560.0">and resources while waiting to run again. </span></span><span class="sentence"><span data-start="563.0">Each blocked thread has a stack </span></span><span class="sentence"><span data-start="565.0">and associated kernel data structures to track the thread. </span></span><span class="sentence"><span data-start="569.0">Some of these threads may be holding onto locks </span></span><span class="sentence"><span data-start="572.0">which other threads that are running might need. </span></span><span class="sentence"><span data-start="575.0">This is a large number of resources and memory </span></span><span class="sentence"><span data-start="579.0">to be holding onto for threads which are not making progress. </span></span><span class="sentence"><span data-start="583.0">There is also greater scheduling overhead </span></span><span class="sentence"><span data-start="586.0">as a result of thread explosion. </span></span><span class="sentence"><span data-start="588.0">As new threads are brought up, </span></span><span class="sentence"><span data-start="590.0">the CPU need to perform a full thread context switch </span></span><span class="sentence"><span data-start="594.0">in order to switch away from the old thread </span></span><span class="sentence"><span data-start="596.0">to start executing the new thread. </span></span><span class="sentence"><span data-start="600.0">As the blocked threads become runnable again, </span></span><span class="sentence"><span data-start="603.0">the scheduler will have to timeshare the threads on the CPU </span></span><span class="sentence"><span data-start="606.0">so that they are all able to make forward progress. </span></span><span class="sentence"><span data-start="610.0">Now, timesharing of threads </span></span><span class="sentence"><span data-start="612.0">is fine if that happens a few times -- </span></span><span class="sentence"><span data-start="615.0">that is the power of concurrency. </span></span><span class="sentence"><span data-start="617.0">But when there is thread explosion, </span></span><span class="sentence"><span data-start="620.0">having to timeshare hundreds of threads on a device </span></span><span class="sentence"><span data-start="623.0">with limited cores can lead to excessive context switching. </span></span><span class="sentence"><span data-start="628.0">The scheduling latencies of these threads </span></span><span class="sentence"><span data-start="630.0">outweigh the amount of useful work they would do, </span></span><span class="sentence"><span data-start="633.0">therefore, resulting in the CPU </span></span><span class="sentence"><span data-start="635.0">running less efficiently as well. </span></span><span class="sentence"><span data-start="638.0">As we've seen so far, it is easy to miss </span></span><span class="sentence"><span data-start="641.0">some of these nuances about the threading hygiene </span></span><span class="sentence"><span data-start="644.0">when writing applications with GCD queues </span></span><span class="sentence"><span data-start="647.0">thereby resulting in poor performance </span></span><span class="sentence"><span data-start="650.0">and greater overhead. </span></span><span class="sentence"><span data-start="652.0">Building on this experience, </span></span><span class="sentence"><span data-start="653.0">Swift has taken a different approach </span></span><span class="sentence"><span data-start="655.0">when designing concurrency into the language. </span></span><span class="sentence"><span data-start="659.0">We've built Swift concurrency with performance </span></span><span class="sentence"><span data-start="662.0">and efficiency in mind as well so that your apps </span></span><span class="sentence"><span data-start="665.0">can enjoy controlled, structured, </span></span><span class="sentence"><span data-start="667.0">and safe concurrency. </span></span><span class="sentence"><span data-start="671.0">With Swift, we want to change the execution model of apps </span></span><span class="sentence"><span data-start="675.0">from the following model, </span></span><span class="sentence"><span data-start="676.0">which has lots of threads and context switches, to this. </span></span><span class="sentence"><span data-start="684.0">Here you see that we have just two threads </span></span><span class="sentence"><span data-start="686.0">executing on our two-core system </span></span><span class="sentence"><span data-start="688.0">and there are no thread context switches. </span></span><span class="sentence"><span data-start="691.0">All of our blocked threads go away and instead </span></span><span class="sentence"><span data-start="694.0">we have a lightweight object known as a continuation </span></span><span class="sentence"><span data-start="698.0">to track resumption of work. </span></span><span class="sentence"><span data-start="701.0">When threads execute work under Swift concurrency </span></span><span class="sentence"><span data-start="704.0">they switch between continuations </span></span><span class="sentence"><span data-start="706.0">instead of performing a full thread context switch. </span></span><span class="sentence"><span data-start="709.0">This means that we now only pay </span></span><span class="sentence"><span data-start="712.0">the cost of a function call instead. </span></span><span class="sentence"><span data-start="716.0">So the runtime behavior that we want for Swift concurrency </span></span><span class="sentence"><span data-start="719.0">is to create only as many threads as there are CPU cores, </span></span><span class="sentence"><span data-start="723.0">and for threads to be able to cheaply and efficiently </span></span><span class="sentence"><span data-start="727.0">switch between work items when they are blocked. </span></span><span class="sentence"><span data-start="730.0">We want you to be able to write straight-line code </span></span><span class="sentence"><span data-start="733.0">that is easy to reason about </span></span><span class="sentence"><span data-start="735.0">and also gives you safe, controlled concurrency. </span></span><span class="sentence"><span data-start="740.0">In order to achieve this behavior that we are after, </span></span><span class="sentence"><span data-start="743.0">the operating system needs a runtime contract </span></span><span class="sentence"><span data-start="746.0">that threads will not block, and that is only possible </span></span><span class="sentence"><span data-start="750.0">if the language is able to provide us with that. </span></span><span class="sentence"><span data-start="753.0">Swift's concurrency model and the semantics around it </span></span><span class="sentence"><span data-start="757.0">have therefore been designed with this goal in mind. </span></span><span class="sentence"><span data-start="762.0">To that end, I'd like to dive into two </span></span><span class="sentence"><span data-start="764.0">of Swift's language-level features that enable us </span></span><span class="sentence"><span data-start="767.0">to maintain a contract with the runtime. </span></span><span class="sentence"><span data-start="770.0">The first comes from the semantics of await </span></span><span class="sentence"><span data-start="773.0">and the second, from the tracking of task dependencies </span></span><span class="sentence"><span data-start="776.0">in the Swift runtime. </span></span><span class="sentence"><span data-start="779.0">Let's consider these language features </span></span><span class="sentence"><span data-start="781.0">in the context of our example news application. </span></span><span class="sentence"><span data-start="785.0">This is the code snippet we walked through earlier </span></span><span class="sentence"><span data-start="788.0">that handles the results of our news feed updates. </span></span><span class="sentence"><span data-start="791.0">Let's see what this logic looks like </span></span><span class="sentence"><span data-start="793.0">when written with Swift concurrency primitives instead. </span></span><span class="sentence"><span data-start="798.0">We'd first start with creating an async implementation </span></span><span class="sentence"><span data-start="802.0">of our helper function. </span></span><span class="sentence"><span data-start="803.0">Then, instead of handling the results </span></span><span class="sentence"><span data-start="806.0">of our networking requests on a concurrent dispatch queue, </span></span><span class="sentence"><span data-start="809.0">here we are using a task group instead </span></span><span class="sentence"><span data-start="812.0">to manage our concurrency. </span></span><span class="sentence"><span data-start="815.0">In the task group, we will create child tasks </span></span><span class="sentence"><span data-start="818.0">for each feed that needs to be updated. </span></span><span class="sentence"><span data-start="821.0">Each child task will perform a download from the feed's URL </span></span><span class="sentence"><span data-start="825.0">using the shared URLSession. </span></span><span class="sentence"><span data-start="827.0">It will then deserialize the results of the download, </span></span><span class="sentence"><span data-start="831.0">format them into articles and finally, </span></span><span class="sentence"><span data-start="833.0">we will call an async function to update our database. </span></span><span class="sentence"><span data-start="838.0">Here, when calling any async functions, </span></span><span class="sentence"><span data-start="841.0">we annotate it with an await keyword. </span></span><span class="sentence"><span data-start="844.0">From the "Meet async/await in Swift" talk, </span></span><span class="sentence"><span data-start="847.0">we learned that an await is an asynchronous wait. </span></span><span class="sentence"><span data-start="851.0">That is, it does not block the current thread </span></span><span class="sentence"><span data-start="854.0">while waiting for results from the async function. </span></span><span class="sentence"><span data-start="857.0">Instead, the function may be suspended </span></span><span class="sentence"><span data-start="860.0">and the thread will be freed up to execute other tasks. </span></span><span class="sentence"><span data-start="865.0">How does this happen? </span></span><span class="sentence"><span data-start="866.0">How does one give up a thread? </span></span><span class="sentence"><span data-start="868.0">My colleague Varun will now shed light </span></span><span class="sentence"><span data-start="870.0">on what is done under the hood in the Swift runtime </span></span><span class="sentence"><span data-start="873.0">to make this possible. </span></span><span class="sentence"><span data-start="877.0">Varun Gandhi: Thanks, Rokhini. </span></span><span class="sentence"><span data-start="878.0">Before jumping into how async functions are implemented, </span></span><span class="sentence"><span data-start="881.0">let's do a quick refresher on how nonasync functions work. </span></span><span class="sentence"><span data-start="886.0">Every thread in a running program has one stack, </span></span><span class="sentence"><span data-start="889.0">which it uses to store state for function calls. </span></span><span class="sentence"><span data-start="892.0">Let's focus on one thread for now. </span></span><span class="sentence"><span data-start="895.0">When the thread executes a function call, </span></span><span class="sentence"><span data-start="897.0">a new frame is pushed onto its stack. </span></span><span class="sentence"><span data-start="900.0">This newly created stack frame can be used by the function </span></span><span class="sentence"><span data-start="903.0">to store local variables, the return address, </span></span><span class="sentence"><span data-start="906.0">and any other information that is needed. </span></span><span class="sentence"><span data-start="909.0">Once the function finishes executing and returns, </span></span><span class="sentence"><span data-start="912.0">its stack frame is popped. </span></span><span class="sentence"><span data-start="916.0">Now let's consider async functions. </span></span><span class="sentence"><span data-start="919.0">Suppose that a thread called an add(_:) method on the Feed type </span></span><span class="sentence"><span data-start="922.0">from the updateDatabase function. </span></span><span class="sentence"><span data-start="924.0">At this stage, the most recent stack frame will be for add(_:). </span></span><span class="sentence"><span data-start="929.0">The stack frame stores local variables </span></span><span class="sentence"><span data-start="931.0">that do not need to be available across a suspension point. </span></span><span class="sentence"><span data-start="935.0">The body of add(_:) has one suspension point, </span></span><span class="sentence"><span data-start="937.0">marked by await. </span></span><span class="sentence"><span data-start="939.0">The local variables, id and article, are immediately </span></span><span class="sentence"><span data-start="942.0">used in the body of the for loop after being defined, </span></span><span class="sentence"><span data-start="946.0">without any suspension points in-between. </span></span><span class="sentence"><span data-start="949.0">So they will be stored in the stack frame. </span></span><span class="sentence"><span data-start="953.0">Additionally, there will be two async frames on the heap, </span></span><span class="sentence"><span data-start="957.0">one for updateDatabase and one for add. </span></span><span class="sentence"><span data-start="960.0">Async frames store information that does need to be available </span></span><span class="sentence"><span data-start="963.0">across suspension points. </span></span><span class="sentence"><span data-start="966.0">Notice that the newArticles argument is defined </span></span><span class="sentence"><span data-start="969.0">before await but needs to be available after the await. </span></span><span class="sentence"><span data-start="973.0">This means that the async frame for add </span></span><span class="sentence"><span data-start="976.0">will keep track of newArticles. </span></span><span class="sentence"><span data-start="979.0">Suppose the thread continues executing. </span></span><span class="sentence"><span data-start="982.0">When the save function starts executing, </span></span><span class="sentence"><span data-start="985.0">the stack frame for add is replaced </span></span><span class="sentence"><span data-start="987.0">by a stack frame for save. </span></span><span class="sentence"><span data-start="990.0">Instead of adding new stack frames, </span></span><span class="sentence"><span data-start="992.0">the top most stack frame is replaced </span></span><span class="sentence"><span data-start="994.0">since any variables that will be needed in the future </span></span><span class="sentence"><span data-start="997.0">will already have been stored in the list of async frames. </span></span><span class="sentence"><span data-start="1002.0">The save function also gains an async frame for its use. </span></span><span class="sentence"><span data-start="1008.0">While the articles are being saved to the database, </span></span><span class="sentence"><span data-start="1010.0">it would be better if the thread could do some useful work </span></span><span class="sentence"><span data-start="1013.0">instead of being blocked. </span></span><span class="sentence"><span data-start="1015.0">Suppose the execution of the save function is suspended. </span></span><span class="sentence"><span data-start="1020.0">And the thread is reused to do some other useful work </span></span><span class="sentence"><span data-start="1023.0">instead of being blocked. </span></span><span class="sentence"><span data-start="1028.0">Since all information that is maintained </span></span><span class="sentence"><span data-start="1030.0">across a suspension point is stored on the heap, </span></span><span class="sentence"><span data-start="1034.0">it can be used to continue execution at a later stage. </span></span><span class="sentence"><span data-start="1038.0">This list of async frames is the runtime representation </span></span><span class="sentence"><span data-start="1042.0">of a continuation. </span></span><span class="sentence"><span data-start="1045.0">Say after a little while, </span></span><span class="sentence"><span data-start="1047.0">the database request is complete, </span></span><span class="sentence"><span data-start="1049.0">and suppose some thread is freed up. </span></span><span class="sentence"><span data-start="1052.0">This could be the same thread as before, </span></span><span class="sentence"><span data-start="1054.0">or it could be a different thread. </span></span><span class="sentence"><span data-start="1058.0">Suppose the save function resumes executing </span></span><span class="sentence"><span data-start="1060.0">on this thread. </span></span><span class="sentence"><span data-start="1062.0">Once it finishes executing </span></span><span class="sentence"><span data-start="1065.0">and returns some IDs, then the stack frame for save </span></span><span class="sentence"><span data-start="1068.0">will again be replaced by a stack frame for add. </span></span><span class="sentence"><span data-start="1072.0">After that, the thread can start executing zip. </span></span><span class="sentence"><span data-start="1076.0">Zipping two arrays is a nonasync operation, </span></span><span class="sentence"><span data-start="1079.0">so it will create a new stack frame. </span></span><span class="sentence"><span data-start="1083.0">Since Swift continues to use the operating system stack, </span></span><span class="sentence"><span data-start="1085.0">both async and nonasync Swift code </span></span><span class="sentence"><span data-start="1088.0">can efficiently call into C and Objective-C. </span></span><span class="sentence"><span data-start="1092.0">Moreover, C and Objective-C code can continue </span></span><span class="sentence"><span data-start="1095.0">efficiently calling nonasync Swift code. </span></span><span class="sentence"><span data-start="1098.0">Once the zip function finishes, its stack frame will be popped </span></span><span class="sentence"><span data-start="1102.0">and execution will continue. </span></span><span class="sentence"><span data-start="1107.0">So far, I've described how await is designed to ensure </span></span><span class="sentence"><span data-start="1110.0">efficient suspension and resumption, </span></span><span class="sentence"><span data-start="1113.0">while freeing up a thread's resources to do other work. </span></span><span class="sentence"><span data-start="1117.0">Next, Rokhini will describe the second language feature, </span></span><span class="sentence"><span data-start="1120.0">which is the runtime's tracking of dependencies between tasks. </span></span><span class="sentence"><span data-start="1124.0">Rokhini: Thanks, Varun. </span></span><span class="sentence"><span data-start="1126.0">As described earlier, a function can be broken up </span></span><span class="sentence"><span data-start="1129.0">into continuations at an await, </span></span><span class="sentence"><span data-start="1131.0">also known as a potential suspension point. </span></span><span class="sentence"><span data-start="1135.0">In this case, </span></span><span class="sentence"><span data-start="1136.0">the URLSession data task is the async function </span></span><span class="sentence"><span data-start="1140.0">and the remaining work after it is the continuation. </span></span><span class="sentence"><span data-start="1143.0">The continuation can only be executed </span></span><span class="sentence"><span data-start="1146.0">after the async function is completed. </span></span><span class="sentence"><span data-start="1149.0">This is a dependency tracked by the Swift concurrency runtime. </span></span><span class="sentence"><span data-start="1154.0">Similarly, within the task group, </span></span><span class="sentence"><span data-start="1157.0">a parent task may create several child tasks </span></span><span class="sentence"><span data-start="1160.0">and each of those child tasks needs to complete </span></span><span class="sentence"><span data-start="1163.0">before a parent task can proceed. </span></span><span class="sentence"><span data-start="1166.0">This is a dependency that is expressed in your code </span></span><span class="sentence"><span data-start="1170.0">by the scope of the task group and therefore explicitly known </span></span><span class="sentence"><span data-start="1174.0">to the Swift compiler and runtime. </span></span><span class="sentence"><span data-start="1178.0">In Swift, tasks can only await other tasks that are known </span></span><span class="sentence"><span data-start="1182.0">to the Swift runtime -- </span></span><span class="sentence"><span data-start="1183.0">be it continuations or child tasks. </span></span><span class="sentence"><span data-start="1186.0">Therefore, code when structured </span></span><span class="sentence"><span data-start="1188.0">with Swift's concurrency primitives </span></span><span class="sentence"><span data-start="1190.0">provide the runtime with a clear understanding </span></span><span class="sentence"><span data-start="1193.0">of the dependency chain between the tasks. </span></span><span class="sentence"><span data-start="1198.0">So far, you've learned how Swift's language features </span></span><span class="sentence"><span data-start="1201.0">allow a task to be suspended during an await. </span></span><span class="sentence"><span data-start="1205.0">Instead, the executing thread is able to reason </span></span><span class="sentence"><span data-start="1208.0">about task dependencies </span></span><span class="sentence"><span data-start="1210.0">and pick up a different task instead. </span></span><span class="sentence"><span data-start="1213.0">This means that code written with Swift concurrency </span></span><span class="sentence"><span data-start="1216.0">can maintain a runtime contract </span></span><span class="sentence"><span data-start="1219.0">that threads are always able to make forward progress. </span></span><span class="sentence"><span data-start="1223.0">We have taken advantage of this runtime contract </span></span><span class="sentence"><span data-start="1226.0">to build integrated OS support for Swift concurrency. </span></span><span class="sentence"><span data-start="1231.0">This is in the form of a new cooperative thread pool </span></span><span class="sentence"><span data-start="1235.0">to back Swift concurrency as the default executor. </span></span><span class="sentence"><span data-start="1239.0">The new thread pool will only spawn as many threads </span></span><span class="sentence"><span data-start="1242.0">as there are CPU cores, </span></span><span class="sentence"><span data-start="1244.0">thereby making sure not to overcommit the system. </span></span><span class="sentence"><span data-start="1248.0">Unlike GCD's concurrent queues, which will spawn more threads </span></span><span class="sentence"><span data-start="1252.0">when work items block, </span></span><span class="sentence"><span data-start="1254.0">with Swift threads can always make forward progress. </span></span><span class="sentence"><span data-start="1258.0">Therefore, the default runtime can be judicious </span></span><span class="sentence"><span data-start="1262.0">about controlling how many threads are spawned. </span></span><span class="sentence"><span data-start="1265.0">This lets us give your applications </span></span><span class="sentence"><span data-start="1267.0">the concurrency you need while making sure to avoid </span></span><span class="sentence"><span data-start="1271.0">the known pitfalls of excessive concurrency. </span></span><span class="sentence"><span data-start="1275.0">In previous WWDC talks about concurrency </span></span><span class="sentence"><span data-start="1279.0">with Grand Central Dispatch, we've recommended that </span></span><span class="sentence"><span data-start="1282.0">you structure your applications into distinct subsystems </span></span><span class="sentence"><span data-start="1286.0">and maintain one serial dispatch queue per subsystem </span></span><span class="sentence"><span data-start="1290.0">to control the concurrency of your application. </span></span><span class="sentence"><span data-start="1293.0">This meant that it was difficult for you to get concurrency </span></span><span class="sentence"><span data-start="1297.0">greater than one within a subsystem </span></span><span class="sentence"><span data-start="1299.0">without running the risk of thread explosion. </span></span><span class="sentence"><span data-start="1303.0">With Swift, the language gives us strong invariants </span></span><span class="sentence"><span data-start="1307.0">which the runtime has leveraged, </span></span><span class="sentence"><span data-start="1309.0">thereby being able to transparently provide you </span></span><span class="sentence"><span data-start="1312.0">with better-controlled concurrency </span></span><span class="sentence"><span data-start="1314.0">in the default runtime. </span></span><span class="sentence"><span data-start="1319.0">Now that you understand a bit more about the threading model </span></span><span class="sentence"><span data-start="1322.0">for Swift concurrency, </span></span><span class="sentence"><span data-start="1323.0">let's go through some considerations to keep in mind </span></span><span class="sentence"><span data-start="1326.0">while adopting these exciting new features in your code. </span></span><span class="sentence"><span data-start="1332.0">The first consideration that you need to keep in mind </span></span><span class="sentence"><span data-start="1335.0">has to do with performance when converting synchronous code </span></span><span class="sentence"><span data-start="1338.0">into asynchronous code. </span></span><span class="sentence"><span data-start="1340.0">Earlier, we talked through some of the costs </span></span><span class="sentence"><span data-start="1343.0">associated with concurrency such as additional memory allocations </span></span><span class="sentence"><span data-start="1347.0">and logic in the Swift runtime. </span></span><span class="sentence"><span data-start="1349.0">As such, you need to be careful to only write new code </span></span><span class="sentence"><span data-start="1354.0">with Swift concurrency when the cost </span></span><span class="sentence"><span data-start="1356.0">of introducing concurrency into your code </span></span><span class="sentence"><span data-start="1359.0">outweighs the cost of managing it. </span></span><span class="sentence"><span data-start="1363.0">The code snippet here might not actually benefit </span></span><span class="sentence"><span data-start="1366.0">from the additional concurrency of spawning a child task </span></span><span class="sentence"><span data-start="1370.0">simply to read a value from the user's defaults. </span></span><span class="sentence"><span data-start="1373.0">This is because the useful work done by the child task </span></span><span class="sentence"><span data-start="1377.0">is diminished by the cost of creating and managing the task. </span></span><span class="sentence"><span data-start="1382.0">We therefore recommend profiling your code </span></span><span class="sentence"><span data-start="1384.0">with Instruments system trace </span></span><span class="sentence"><span data-start="1386.0">to understand it's performance characteristics </span></span><span class="sentence"><span data-start="1389.0">as you adopt Swift concurrency. </span></span><span class="sentence"><span data-start="1392.0">The second thing to be careful about </span></span><span class="sentence"><span data-start="1394.0">is the notion of atomicity around an await. </span></span><span class="sentence"><span data-start="1398.0">Swift makes no guarantee that the thread </span></span><span class="sentence"><span data-start="1401.0">which executed the code before the await is the same thread </span></span><span class="sentence"><span data-start="1405.0">which will pick up the continuation as well. </span></span><span class="sentence"><span data-start="1408.0">In fact, await is an explicit point in your code </span></span><span class="sentence"><span data-start="1412.0">which indicates that atomicity is broken </span></span><span class="sentence"><span data-start="1415.0">since the task may be voluntarily descheduled. </span></span><span class="sentence"><span data-start="1419.0">As such, you should be careful not to hold locks </span></span><span class="sentence"><span data-start="1422.0">across an await. </span></span><span class="sentence"><span data-start="1424.0">Similarly, thread-specific data will not be preserved </span></span><span class="sentence"><span data-start="1427.0">across an await either. </span></span><span class="sentence"><span data-start="1430.0">Any assumptions in your code which expect thread locality </span></span><span class="sentence"><span data-start="1434.0">should be revisited to account for the suspending behavior </span></span><span class="sentence"><span data-start="1437.0">of await. </span></span><span class="sentence"><span data-start="1440.0">And lastly, the final consideration </span></span><span class="sentence"><span data-start="1442.0">has to do with the runtime contract that is foundational </span></span><span class="sentence"><span data-start="1446.0">to the efficient threading model in Swift. </span></span><span class="sentence"><span data-start="1450.0">Recall that with Swift, the language allows us </span></span><span class="sentence"><span data-start="1453.0">to uphold a runtime contract </span></span><span class="sentence"><span data-start="1455.0">that threads will always be able to make forward progress. </span></span><span class="sentence"><span data-start="1460.0">It is based on this contract </span></span><span class="sentence"><span data-start="1461.0">that we have built a cooperative thread pool </span></span><span class="sentence"><span data-start="1464.0">to be the default executor for Swift. </span></span><span class="sentence"><span data-start="1468.0">As you adopt Swift concurrency, </span></span><span class="sentence"><span data-start="1470.0">it is important to ensure that you continue to maintain </span></span><span class="sentence"><span data-start="1473.0">this contract in your code as well </span></span><span class="sentence"><span data-start="1475.0">so that the cooperative thread pool can function optimally. </span></span><span class="sentence"><span data-start="1480.0">It is possible to maintain this contract </span></span><span class="sentence"><span data-start="1483.0">within the cooperative thread pool by using safe primitives </span></span><span class="sentence"><span data-start="1487.0">that make the dependencies in your code explicit and known. </span></span><span class="sentence"><span data-start="1491.0">With Swift concurrency primitives </span></span><span class="sentence"><span data-start="1493.0">like await, actors, and task groups, </span></span><span class="sentence"><span data-start="1496.0">these dependencies are made known at compile time. </span></span><span class="sentence"><span data-start="1500.0">Therefore, the Swift compiler enforces this </span></span><span class="sentence"><span data-start="1503.0">and helps you preserve the runtime contract. </span></span><span class="sentence"><span data-start="1507.0">Primitives like os_unfair_locks and NSLocks are also safe </span></span><span class="sentence"><span data-start="1512.0">but caution is required when using them. </span></span><span class="sentence"><span data-start="1516.0">Using a lock in synchronous code is safe </span></span><span class="sentence"><span data-start="1519.0">when used for data synchronization </span></span><span class="sentence"><span data-start="1521.0">around a tight, well-known critical section. </span></span><span class="sentence"><span data-start="1525.0">This is because the thread holding the lock </span></span><span class="sentence"><span data-start="1528.0">is always able to make forward progress </span></span><span class="sentence"><span data-start="1530.0">towards releasing the lock. </span></span><span class="sentence"><span data-start="1533.0">As such, while the primitive may block a thread </span></span><span class="sentence"><span data-start="1536.0">for a short period of time under contention, </span></span><span class="sentence"><span data-start="1539.0">it does not violate the runtime contract </span></span><span class="sentence"><span data-start="1542.0">of forward progress. </span></span><span class="sentence"><span data-start="1544.0">It is worth noting that unlike Swift concurrency primitives, </span></span><span class="sentence"><span data-start="1548.0">there is no compiler support to aid in correct usage of locks, </span></span><span class="sentence"><span data-start="1553.0">so it is your responsibility to use this primitive correctly. </span></span><span class="sentence"><span data-start="1558.0">On the other hand, primitives like semaphores </span></span><span class="sentence"><span data-start="1561.0">and condition variables are unsafe to use </span></span><span class="sentence"><span data-start="1564.0">with Swift concurrency. </span></span><span class="sentence"><span data-start="1566.0">This is because they hide dependency information </span></span><span class="sentence"><span data-start="1569.0">from the Swift runtime, </span></span><span class="sentence"><span data-start="1571.0">but introduce a dependency in execution in your code. </span></span><span class="sentence"><span data-start="1575.0">Since the runtime is unaware of this dependency, </span></span><span class="sentence"><span data-start="1578.0">it cannot make the right scheduling decisions </span></span><span class="sentence"><span data-start="1581.0">and resolve them. </span></span><span class="sentence"><span data-start="1583.0">In particular, do not use primitives that create </span></span><span class="sentence"><span data-start="1586.0">unstructured tasks and then retroactively </span></span><span class="sentence"><span data-start="1589.0">introduce a dependency across task boundaries </span></span><span class="sentence"><span data-start="1593.0">by using a semaphore or an unsafe primitive. </span></span><span class="sentence"><span data-start="1596.0">Such a code pattern means that a thread can block indefinitely </span></span><span class="sentence"><span data-start="1600.0">against the semaphore until another thread </span></span><span class="sentence"><span data-start="1603.0">is able to unblock it. </span></span><span class="sentence"><span data-start="1605.0">This violates the runtime contract </span></span><span class="sentence"><span data-start="1608.0">of forward progress for threads. </span></span><span class="sentence"><span data-start="1611.0">To help you identify uses of such unsafe primitives </span></span><span class="sentence"><span data-start="1615.0">in your codebase, we recommend testing your apps </span></span><span class="sentence"><span data-start="1618.0">with the following environment variable. </span></span><span class="sentence"><span data-start="1621.0">This runs your app under a modified debug runtime, </span></span><span class="sentence"><span data-start="1625.0">which enforces the invariant of forward progress. </span></span><span class="sentence"><span data-start="1631.0">This environment variable can be set in Xcode </span></span><span class="sentence"><span data-start="1634.0">on the Run Arguments pane of your project scheme </span></span><span class="sentence"><span data-start="1637.0">as shown here. </span></span><span class="sentence"><span data-start="1641.0">When running your apps with this environment variable, </span></span><span class="sentence"><span data-start="1644.0">if you see a thread from the cooperative thread pool </span></span><span class="sentence"><span data-start="1647.0">that appears to be hung </span></span><span class="sentence"><span data-start="1648.0">it indicates the use of an unsafe blocking primitive. </span></span><span class="sentence"><span data-start="1653.0">Now, having learned about how the threading model </span></span><span class="sentence"><span data-start="1656.0">has been designed for Swift concurrency, </span></span><span class="sentence"><span data-start="1658.0">let's discover a little bit more about the primitives </span></span><span class="sentence"><span data-start="1661.0">that are available to us to synchronize state </span></span><span class="sentence"><span data-start="1664.0">in this new world. </span></span><span class="sentence"><span data-start="1667.0">Varun: In the Swift concurrency talk on actors </span></span><span class="sentence"><span data-start="1669.0">you've seen how actors can be used </span></span><span class="sentence"><span data-start="1671.0">to protect mutable state from concurrent access. </span></span><span class="sentence"><span data-start="1674.0">Put differently, actors provide a powerful new synchronization </span></span><span class="sentence"><span data-start="1678.0">primitive that you can use. </span></span><span class="sentence"><span data-start="1681.0">Recall that actors guarantee mutual exclusion: </span></span><span class="sentence"><span data-start="1684.0">an actor may be executing at most one method call at a time. </span></span><span class="sentence"><span data-start="1688.0">Mutual exclusion means that the actor's state </span></span><span class="sentence"><span data-start="1691.0">is not accessed concurrently, preventing data races. </span></span><span class="sentence"><span data-start="1695.0">Let's see how actors compare </span></span><span class="sentence"><span data-start="1697.0">to other forms of mutual exclusion. </span></span><span class="sentence"><span data-start="1701.0">Consider the earlier example </span></span><span class="sentence"><span data-start="1703.0">of updating the database with some articles </span></span><span class="sentence"><span data-start="1705.0">by syncing to a serial queue. </span></span><span class="sentence"><span data-start="1708.0">If the queue is not already running </span></span><span class="sentence"><span data-start="1710.0">we say that there is no contention. </span></span><span class="sentence"><span data-start="1712.0">In this case, the calling thread is reused to execute </span></span><span class="sentence"><span data-start="1715.0">the new work item on the queue without any context switch. </span></span><span class="sentence"><span data-start="1719.0">Instead, if the serial queue is already running </span></span><span class="sentence"><span data-start="1723.0">the queue is said to be under contention. </span></span><span class="sentence"><span data-start="1725.0">In this situation, the calling thread is blocked. </span></span><span class="sentence"><span data-start="1729.0">This blocking behavior is what triggered thread explosion </span></span><span class="sentence"><span data-start="1732.0">as Rokhini described earlier in the talk. </span></span><span class="sentence"><span data-start="1735.0">Locks have this same behavior. </span></span><span class="sentence"><span data-start="1738.0">Because of the problems associated with blocking, </span></span><span class="sentence"><span data-start="1740.0">we have generally advised </span></span><span class="sentence"><span data-start="1742.0">that you prefer using dispatch async. </span></span><span class="sentence"><span data-start="1745.0">The primary benefit of dispatch async is that it is nonblocking. </span></span><span class="sentence"><span data-start="1750.0">So even under contention, </span></span><span class="sentence"><span data-start="1752.0">it will not lead to thread explosion. </span></span><span class="sentence"><span data-start="1754.0">The downside of using dispatch async with a serial queue </span></span><span class="sentence"><span data-start="1758.0">is that when there is no contention </span></span><span class="sentence"><span data-start="1760.0">Dispatch needs to request a new thread </span></span><span class="sentence"><span data-start="1762.0">to do the async work </span></span><span class="sentence"><span data-start="1764.0">while the calling thread continues to do something else. </span></span><span class="sentence"><span data-start="1767.0">Hence, frequent use of dispatch async can lead </span></span><span class="sentence"><span data-start="1770.0">to excess thread wakeups and context switches. </span></span><span class="sentence"><span data-start="1774.0">This brings us to actors. </span></span><span class="sentence"><span data-start="1777.0">Swift's actors combine the best of both worlds </span></span><span class="sentence"><span data-start="1780.0">by taking advantage of the cooperative thread pool </span></span><span class="sentence"><span data-start="1782.0">for efficient scheduling. </span></span><span class="sentence"><span data-start="1785.0">When you call a method on an actor that is not running, </span></span><span class="sentence"><span data-start="1788.0">the calling thread can be reused to execute the method call. </span></span><span class="sentence"><span data-start="1792.0">In the case where the called actor is already running, </span></span><span class="sentence"><span data-start="1795.0">the calling thread can suspend the function it is executing </span></span><span class="sentence"><span data-start="1798.0">and pick up other work. </span></span><span class="sentence"><span data-start="1800.0">Let's look at how these two properties </span></span><span class="sentence"><span data-start="1802.0">work in the context of the example news app. </span></span><span class="sentence"><span data-start="1807.0">Let's focus on the database and networking subsystems. </span></span><span class="sentence"><span data-start="1811.0">When updating the application to use Swift concurrency, </span></span><span class="sentence"><span data-start="1814.0">the serial queue for the database </span></span><span class="sentence"><span data-start="1816.0">would be replaced by a database actor. </span></span><span class="sentence"><span data-start="1819.0">The concurrent queue for networking </span></span><span class="sentence"><span data-start="1821.0">could be replaced by one actor for each news feed. </span></span><span class="sentence"><span data-start="1825.0">For simplicity, I've only shown three feed actors here -- </span></span><span class="sentence"><span data-start="1828.0">for the sports feed, the weather feed </span></span><span class="sentence"><span data-start="1830.0">and the health feed -- </span></span><span class="sentence"><span data-start="1831.0">but in practice, there will be many more. </span></span><span class="sentence"><span data-start="1834.0">These actors would run on the cooperative thread pool. </span></span><span class="sentence"><span data-start="1839.0">The feed actors interact with the database </span></span><span class="sentence"><span data-start="1841.0">to save articles and perform other actions. </span></span><span class="sentence"><span data-start="1845.0">This interaction involves execution switching </span></span><span class="sentence"><span data-start="1847.0">from one actor to another. </span></span><span class="sentence"><span data-start="1849.0">We call this process actor hopping. </span></span><span class="sentence"><span data-start="1852.0">Let's discuss how actor hopping works. </span></span><span class="sentence"><span data-start="1855.0">Suppose that the actor for the sports feed </span></span><span class="sentence"><span data-start="1858.0">is running on a thread from the cooperative pool, </span></span><span class="sentence"><span data-start="1860.0">and it decides to save some articles into the database. </span></span><span class="sentence"><span data-start="1864.0">For now, let's consider that the database is not being used. </span></span><span class="sentence"><span data-start="1868.0">This is the uncontended case. </span></span><span class="sentence"><span data-start="1870.0">The thread can directly hop from the sports feed actor </span></span><span class="sentence"><span data-start="1873.0">to the database actor. </span></span><span class="sentence"><span data-start="1875.0">There are two things to notice here. </span></span><span class="sentence"><span data-start="1878.0">First, the thread did not block while hopping actors. </span></span><span class="sentence"><span data-start="1882.0">Second, hopping did not require a different thread; </span></span><span class="sentence"><span data-start="1885.0">the runtime can directly suspend </span></span><span class="sentence"><span data-start="1887.0">the work item for the sports feed actor </span></span><span class="sentence"><span data-start="1889.0">and create a new work item for the database actor. </span></span><span class="sentence"><span data-start="1894.0">Say the database actor runs for a while </span></span><span class="sentence"><span data-start="1896.0">but it has not completed the first work item. </span></span><span class="sentence"><span data-start="1899.0">At this moment, suppose that the weather feed actor </span></span><span class="sentence"><span data-start="1902.0">tries to save some articles in the database. </span></span><span class="sentence"><span data-start="1906.0">This creates a new work item for the database actor. </span></span><span class="sentence"><span data-start="1911.0">An actor ensures safety by guaranteeing mutual exclusion; </span></span><span class="sentence"><span data-start="1914.0">at most, one work item may be active at a given time. </span></span><span class="sentence"><span data-start="1918.0">Since there is already one active work item, D1, </span></span><span class="sentence"><span data-start="1921.0">the new work item, D2, will be kept pending. </span></span><span class="sentence"><span data-start="1925.0">Actors are also nonblocking. </span></span><span class="sentence"><span data-start="1927.0">In this situation, the weather feed actor will be suspended </span></span><span class="sentence"><span data-start="1932.0">and the thread it was executing on is now freed up </span></span><span class="sentence"><span data-start="1934.0">to do other work. </span></span><span class="sentence"><span data-start="1937.0">After a little while, </span></span><span class="sentence"><span data-start="1938.0">the initial database request is completed, </span></span><span class="sentence"><span data-start="1941.0">so the active work item for the database actor is removed. </span></span><span class="sentence"><span data-start="1946.0">At this point, the runtime may choose to start executing </span></span><span class="sentence"><span data-start="1949.0">the pending work item for the database actor. </span></span><span class="sentence"><span data-start="1951.0">Or it may choose to resume one of the feed actors. </span></span><span class="sentence"><span data-start="1954.0">Or it could do some other work on the freed-up thread. </span></span><span class="sentence"><span data-start="1959.0">When there is a lot of asynchronous work, </span></span><span class="sentence"><span data-start="1961.0">and especially a lot of contention, </span></span><span class="sentence"><span data-start="1963.0">the system needs to make trade-offs </span></span><span class="sentence"><span data-start="1964.0">based on what work is more important. </span></span><span class="sentence"><span data-start="1967.0">Ideally, high-priority work such as that </span></span><span class="sentence"><span data-start="1970.0">involving user interaction, would take precedence </span></span><span class="sentence"><span data-start="1972.0">over background work, such as saving backups. </span></span><span class="sentence"><span data-start="1975.0">Actors are designed to allow the system to prioritize work well </span></span><span class="sentence"><span data-start="1979.0">due to the notion of reentrancy. </span></span><span class="sentence"><span data-start="1981.0">But to understand why reentrancy is important here, </span></span><span class="sentence"><span data-start="1984.0">let's first take a look at how GCD handles priorities. </span></span><span class="sentence"><span data-start="1989.0">Consider the original news application </span></span><span class="sentence"><span data-start="1992.0">with the serial database queue. </span></span><span class="sentence"><span data-start="1994.0">Suppose the database receives some high-priority work, </span></span><span class="sentence"><span data-start="1996.0">such as for fetching the latest data </span></span><span class="sentence"><span data-start="1998.0">to update the UI. </span></span><span class="sentence"><span data-start="1999.0">It also receives low-priority work, </span></span><span class="sentence"><span data-start="2001.0">such as for backing up the database to iCloud. </span></span><span class="sentence"><span data-start="2004.0">This needs to be done at some point, </span></span><span class="sentence"><span data-start="2006.0">but not necessarily immediately. </span></span><span class="sentence"><span data-start="2009.0">As the code runs, new work items are created </span></span><span class="sentence"><span data-start="2012.0">and added to the database queue in some interleaved order. </span></span><span class="sentence"><span data-start="2016.0">Dispatch queues execute the items received </span></span><span class="sentence"><span data-start="2018.0">in a strict first-in, first-out order. </span></span><span class="sentence"><span data-start="2022.0">Unfortunately, this means that after item A has executed </span></span><span class="sentence"><span data-start="2026.0">five low-priority items need to execute </span></span><span class="sentence"><span data-start="2028.0">before getting to the next high-priority item. </span></span><span class="sentence"><span data-start="2031.0">This is called a priority inversion. </span></span><span class="sentence"><span data-start="2034.0">Serial queues work around priority inversion </span></span><span class="sentence"><span data-start="2037.0">by boosting the priority of all of the work in the queue </span></span><span class="sentence"><span data-start="2040.0">that's ahead of the high-priority work. </span></span><span class="sentence"><span data-start="2042.0">In practice, this means that the work in the queue </span></span><span class="sentence"><span data-start="2045.0">will be done sooner. </span></span><span class="sentence"><span data-start="2048.0">However, it does not resolve the main issue, </span></span><span class="sentence"><span data-start="2051.0">which is that items 1 through 5 still needed to complete </span></span><span class="sentence"><span data-start="2054.0">before item B could start executing. </span></span><span class="sentence"><span data-start="2057.0">Solving this issue requires changing the semantic model </span></span><span class="sentence"><span data-start="2060.0">away from strict first-in, first-out. </span></span><span class="sentence"><span data-start="2064.0">This brings us to actor reentrancy. </span></span><span class="sentence"><span data-start="2067.0">Let's explore how reentrancy is connected to ordering </span></span><span class="sentence"><span data-start="2070.0">with an example.</p><p></span></span><span class="sentence"><span data-start="2074.0">Consider the database actor executing on a thread. </span></span><span class="sentence"><span data-start="2077.0">Suppose that it is suspended, awaiting some work, </span></span><span class="sentence"><span data-start="2081.0">and the sports feed actor starts executing on that thread. </span></span><span class="sentence"><span data-start="2086.0">Suppose after a while, </span></span><span class="sentence"><span data-start="2087.0">the sports feed actor calls the database actor </span></span><span class="sentence"><span data-start="2090.0">to save some articles. </span></span><span class="sentence"><span data-start="2093.0">Since the database actor is uncontended, </span></span><span class="sentence"><span data-start="2096.0">the thread can hop to the database actor </span></span><span class="sentence"><span data-start="2098.0">even though it has one pending work item. </span></span><span class="sentence"><span data-start="2103.0">To perform the save operation, </span></span><span class="sentence"><span data-start="2105.0">a new work item will be created for the database actor. </span></span><span class="sentence"><span data-start="2109.0">This is what actor reentrancy means; </span></span><span class="sentence"><span data-start="2112.0">new work items on an actor can make progress </span></span><span class="sentence"><span data-start="2114.0">while one or more older work items on it are suspended. </span></span><span class="sentence"><span data-start="2118.0">The actor still maintains mutual exclusion: </span></span><span class="sentence"><span data-start="2120.0">at most one work item can be executing at a given time. </span></span><span class="sentence"><span data-start="2125.0">After some time, item D2 will finish executing. </span></span><span class="sentence"><span data-start="2129.0">Notice that D2 finished executing before D1, </span></span><span class="sentence"><span data-start="2132.0">even though it was created after D1. </span></span><span class="sentence"><span data-start="2135.0">Hence, support for actor reentrancy means </span></span><span class="sentence"><span data-start="2138.0">that actors can execute items in an order </span></span><span class="sentence"><span data-start="2140.0">that is not strictly first-in, first-out. </span></span><span class="sentence"><span data-start="2145.0">Let's revisit the example from before </span></span><span class="sentence"><span data-start="2147.0">but with a database actor instead of a serial queue. </span></span><span class="sentence"><span data-start="2151.0">First, work item A will execute, as it has high priority. </span></span><span class="sentence"><span data-start="2155.0">Once that's done, </span></span><span class="sentence"><span data-start="2156.0">there is the same priority inversion as before. </span></span><span class="sentence"><span data-start="2160.0">Since actors are designed for reentrancy, </span></span><span class="sentence"><span data-start="2162.0">the runtime may choose to move the higher-priority item </span></span><span class="sentence"><span data-start="2165.0">to the front of the queue, </span></span><span class="sentence"><span data-start="2166.0">ahead of the lower-priority items. </span></span><span class="sentence"><span data-start="2170.0">This way, higher-priority work could be executed first, </span></span><span class="sentence"><span data-start="2174.0">with lower-priority work following later. </span></span><span class="sentence"><span data-start="2177.0">This directly addresses the problem of priority inversion, </span></span><span class="sentence"><span data-start="2180.0">allowing for more effective scheduling </span></span><span class="sentence"><span data-start="2183.0">and resource utilization. </span></span><span class="sentence"><span data-start="2186.0">I've talked a bit </span></span><span class="sentence"><span data-start="2187.0">about how actors using the cooperative pool </span></span><span class="sentence"><span data-start="2190.0">are designed to maintain mutual exclusion </span></span><span class="sentence"><span data-start="2192.0">and support effective prioritization of work. </span></span><span class="sentence"><span data-start="2195.0">There is another kind of actor, the main actor, </span></span><span class="sentence"><span data-start="2198.0">and its characteristics are somewhat different </span></span><span class="sentence"><span data-start="2201.0">since it abstracts over an existing notion in the system: </span></span><span class="sentence"><span data-start="2204.0">the main thread. </span></span><span class="sentence"><span data-start="2207.0">Consider the example news app using actors. </span></span><span class="sentence"><span data-start="2210.0">When updating the user interface, </span></span><span class="sentence"><span data-start="2212.0">you will need to make calls to and from MainActor. </span></span><span class="sentence"><span data-start="2216.0">Since the main thread is disjoint from the threads </span></span><span class="sentence"><span data-start="2218.0">in the cooperative pool, this requires a context switch. </span></span><span class="sentence"><span data-start="2222.0">Let's look at the performance implications </span></span><span class="sentence"><span data-start="2224.0">of this with a code example. </span></span><span class="sentence"><span data-start="2228.0">Consider the following code </span></span><span class="sentence"><span data-start="2229.0">where we have a function updateArticles on MainActor, </span></span><span class="sentence"><span data-start="2233.0">which loads articles out of the database </span></span><span class="sentence"><span data-start="2235.0">and updates the UI for each article. </span></span><span class="sentence"><span data-start="2239.0">Each iteration of the loop </span></span><span class="sentence"><span data-start="2241.0">requires at least two context switches: </span></span><span class="sentence"><span data-start="2243.0">one to hop from the main actor to the database actor </span></span><span class="sentence"><span data-start="2245.0">and one to hop back. </span></span><span class="sentence"><span data-start="2247.0">Let's see how the CPU usage for such a loop would look like. </span></span><span class="sentence"><span data-start="2253.0">Since each loop iteration requires two context switches, </span></span><span class="sentence"><span data-start="2257.0">there is a repeating pattern where two threads </span></span><span class="sentence"><span data-start="2259.0">run one after another for a short span of time. </span></span><span class="sentence"><span data-start="2263.0">If the number of loop iterations is low, </span></span><span class="sentence"><span data-start="2265.0">and substantial work is being done in each iteration, </span></span><span class="sentence"><span data-start="2268.0">that is probably all right. </span></span><span class="sentence"><span data-start="2271.0">However, if execution hops on and off </span></span><span class="sentence"><span data-start="2273.0">the main actor frequently, </span></span><span class="sentence"><span data-start="2275.0">the overhead of switching threads can start to add up. </span></span><span class="sentence"><span data-start="2281.0">If your application spends a large fraction of time </span></span><span class="sentence"><span data-start="2283.0">in context switching, you should restructure your code </span></span><span class="sentence"><span data-start="2287.0">so that work for the main actor is batched up. </span></span><span class="sentence"><span data-start="2292.0">You can batch work by pushing the loop into the loadArticles </span></span><span class="sentence"><span data-start="2295.0">and updateUI method calls, </span></span><span class="sentence"><span data-start="2297.0">making sure they process arrays instead of one value at a time. </span></span><span class="sentence"><span data-start="2301.0">Batching up work reduces the number of context switches. </span></span><span class="sentence"><span data-start="2305.0">While hopping between actors on the cooperative pool is fast, </span></span><span class="sentence"><span data-start="2309.0">you still need to be mindful of hops to and from the main actor </span></span><span class="sentence"><span data-start="2313.0">when writing your app. </span></span><span class="sentence"><span data-start="2315.0">Looking back, in this talk </span></span><span class="sentence"><span data-start="2318.0">you've learned how we've worked on making the system </span></span><span class="sentence"><span data-start="2320.0">the most efficient it can be, </span></span><span class="sentence"><span data-start="2322.0">from the design of the cooperative thread pool -- </span></span><span class="sentence"><span data-start="2324.0">the mechanism for nonblocking suspension -- </span></span><span class="sentence"><span data-start="2326.0">to how actors are implemented. </span></span><span class="sentence"><span data-start="2328.0">At each step, we're using some aspect of the runtime contract </span></span><span class="sentence"><span data-start="2332.0">to improve the performance of your applications. </span></span><span class="sentence"><span data-start="2335.0">We are excited to see how you use </span></span><span class="sentence"><span data-start="2337.0">these incredible new language features to write clear, </span></span><span class="sentence"><span data-start="2340.0">efficient, and delightful Swift code. </span></span><span class="sentence"><span data-start="2343.0">Thank you for watching and have a great WWDC. </span></span><span class="sentence"><span data-start="2346.0">♪</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:57 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10254/?time=297" data-start-time="297">GCD code with hidden performance pitfalls</a></p>
+										<pre class="code-source"><code><span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">deserializeArticles</span>(<span class="syntax-params">from</span> <span class="syntax-params">data</span>: <span class="syntax-type">Data</span>)</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Article</span>] { <span class="syntax-comment">/* ... */</span> }
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateDatabase</span>(<span class="syntax-params">with</span> <span class="syntax-params">articles</span>: [<span class="syntax-type">Article</span>], <span class="syntax-params">for</span> <span class="syntax-params">feed</span>: <span class="syntax-type">Feed</span>)</span> { <span class="syntax-comment">/* ... */</span> }
+
+<span class="syntax-keyword">let</span> urlSession <span class="syntax-operator">=</span> <span class="syntax-type">URLSession</span>(configuration: .default, delegate: <span class="syntax-keyword">self</span>, delegateQueue: concurrentQueue)
+
+<span class="syntax-keyword">for</span> feed <span class="syntax-keyword">in</span> feedsToUpdate {
+    <span class="syntax-keyword">let</span> dataTask <span class="syntax-operator">=</span> urlSession.dataTask(with: feed.url) { data, response, error <span class="syntax-keyword">in</span>
+        <span class="syntax-comment">// ...</span>
+        <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> data <span class="syntax-operator">=</span> data <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+        <span class="syntax-keyword">do</span> {
+            <span class="syntax-keyword">let</span> articles <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> deserializeArticles(from: data)
+            databaseQueue.sync {
+                updateDatabase(with: articles, for: feed)
+            }
+        } <span class="syntax-keyword">catch</span> { <span class="syntax-comment">/* ... */</span> }
+    }
+    dataTask.resume()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:18 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10254/?time=798" data-start-time="798">Swift concurrency equivalent using a task group</a></p>
+										<pre class="code-source"><code><span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">deserializeArticles</span>(<span class="syntax-params">from</span> <span class="syntax-params">data</span>: <span class="syntax-type">Data</span>)</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Article</span>] { <span class="syntax-comment">/* ... */</span> }
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateDatabase</span>(<span class="syntax-params">with</span> <span class="syntax-params">articles</span>: [<span class="syntax-type">Article</span>], <span class="syntax-params">for</span> <span class="syntax-params">feed</span>: <span class="syntax-type">Feed</span>)</span> <span class="syntax-keyword">async</span> { <span class="syntax-comment">/* ... */</span> }
+
+<span class="syntax-keyword">await</span> withThrowingTaskGroup(of: [<span class="syntax-type">Article</span>].<span class="syntax-keyword">self</span>) { group <span class="syntax-keyword">in</span>
+    <span class="syntax-keyword">for</span> feed <span class="syntax-keyword">in</span> feedsToUpdate {
+        group.async {
+            <span class="syntax-keyword">let</span> (data, response) <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-type">URLSession</span>.shared.data(from: feed.url)
+            <span class="syntax-comment">// ...</span>
+            <span class="syntax-keyword">let</span> articles <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> deserializeArticles(from: data)
+            <span class="syntax-keyword">await</span> updateDatabase(with: articles, for: feed)
+            <span class="syntax-keyword">return</span> articles
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:16 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10254/?time=916" data-start-time="916">Async functions: stack frames and async frames</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// on Database</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">save</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">newArticles</span>: [<span class="syntax-type">Article</span>], <span class="syntax-params">for</span> <span class="syntax-params">feed</span>: <span class="syntax-type">Feed</span>)</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">ID</span>] { <span class="syntax-comment">/* ... */</span> }
+
+<span class="syntax-comment">// on Feed</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">add</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">newArticles</span>: [<span class="syntax-type">Article</span>])</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+    <span class="syntax-keyword">let</span> ids <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> database.save(newArticles, for: <span class="syntax-keyword">self</span>)
+    <span class="syntax-keyword">for</span> (id, article) <span class="syntax-keyword">in</span> <span class="syntax-built_in">zip</span>(ids, newArticles) {
+        articles[id] <span class="syntax-operator">=</span> article
+    }
+}
+
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateDatabase</span>(<span class="syntax-params">with</span> <span class="syntax-params">articles</span>: [<span class="syntax-type">Article</span>], <span class="syntax-params">for</span> <span class="syntax-params">feed</span>: <span class="syntax-type">Feed</span>)</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+    <span class="syntax-comment">// skip old articles ...</span>
+    <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> feed.add(articles)
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>37:13 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10254/?time=2233" data-start-time="2233">Excessive context switching due to Main actor hoppping</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// on database actor</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">loadArticle</span>(<span class="syntax-params">with</span> <span class="syntax-params">id</span>: <span class="syntax-type">ID</span>)</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">Article</span> { <span class="syntax-comment">/* ... */</span> }
+
+<span class="syntax-meta">@MainActor</span> <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateUI</span>(<span class="syntax-params">for</span> <span class="syntax-params">article</span>: <span class="syntax-type">Article</span>)</span> <span class="syntax-keyword">async</span> { <span class="syntax-comment">/* ... */</span> }
+
+<span class="syntax-meta">@MainActor</span> <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateArticles</span>(<span class="syntax-params">for</span> <span class="syntax-params">ids</span>: [<span class="syntax-type">ID</span>])</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+    <span class="syntax-keyword">for</span> id <span class="syntax-keyword">in</span> ids {
+        <span class="syntax-keyword">let</span> article <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> database.loadArticle(with: id)
+        <span class="syntax-keyword">await</span> updateUI(for: article)
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>38:18 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10254/?time=2298" data-start-time="2298">Batch UI work to reduce the number of context switches</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// on database actor</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">loadArticles</span>(<span class="syntax-params">with</span> <span class="syntax-params">ids</span>: [<span class="syntax-type">ID</span>])</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Article</span>]
+
+<span class="syntax-meta">@MainActor</span> <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateUI</span>(<span class="syntax-params">for</span> <span class="syntax-params">articles</span>: [<span class="syntax-type">Article</span>])</span> <span class="syntax-keyword">async</span>
+
+<span class="syntax-meta">@MainActor</span> <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">updateArticles</span>(<span class="syntax-params">for</span> <span class="syntax-params">ids</span>: [<span class="syntax-type">ID</span>])</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+    <span class="syntax-keyword">let</span> articles <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> database.loadArticles(with: ids)
+    <span class="syntax-keyword">await</span> updateUI(for: articles)
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC21" 
+		data-event-id="wwdc2021-10254" 
+		data-session-id="10254" 
+		data-video-name="Swift concurrency: Behind the scenes" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?54232608030">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+		
+		<developer-breadcrumbs>
+			<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+				<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2021/">WWDC21</a></li>				<li class="footer-breadcrumbs-item">Swift concurrency: Behind the scenes</li>
+			
+		</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?54232608030">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?45232608030"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?49002609080"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?17232610030"></script>
+	<script src="/videos/scripts/hls/hls.min.js?17152648117"></script>
+	
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<meta name="fediverse:creator" content="@mattiem@mastodon.social" />
+		<meta name="author" content="Matt Massicotte" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content="massicotte.org" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://massicotte.org/concurrency-6_1/" />
+
+		<link rel="stylesheet" href="/style.css?v=1">
+		<link type="application/atom+xml" rel="alternate" href="https://www.massicotte.org/atom.xml" title="massicotte.org"/>
+
+		<title>New Concurrency Stuff with 6.1</title>
+		<meta property="description" content="New Concurrency Stuff with 6.1" />
+		<meta property="og:description" content="New Concurrency Stuff with 6.1" />
+
+	</head>
+	<body>
+		<header>
+			<div id="logo">
+				<h1><a href="/">Matt Massicotte</a></h1>
+				<ol class="socials">
+					<li>
+						<a rel="me" href="https://mastodon.social/@mattiem" target="_blank" title="Mastodon">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#mastodon"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://bsky.app/profile/massicotte.org" target="_blank" title="Bluesky">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#bluesky"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.linkedin.com/in/mattmassicotte/" target="_blank" title="LinkedIn">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#linkedin"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/mattmassicotte" target="_blank" title="GitHub">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#github"></use>
+							</svg>
+						</a>
+					</li>
+				</ol>
+			</div>
+			<ol class="links">
+				<li><a href="/blog">blog</a></li>
+				<li><a href="/about">about</a></li>
+				<li><a href="/consulting">hire me</a></li>
+			</ol>
+		</header>
+		<div id="content">
+			
+
+<div class="post">
+	
+<h1>New Concurrency Stuff with 6.1</h1>
+
+<div>
+	<p>February 23, 2025</p>
+
+	
+</div>
+
+<p>At long last, there is now a beta release of Swift 6.1! There are a few interesting things in here for those concurrency enthusiasts out there, and I wanted to go over them quickly.</p>
+<h2 id="isolated-synchronous-deinit">Isolated synchronous deinit</h2>
+<p>(Update: While trying to test this feature, I was unable to get it to work. I, incorrectly, assumed that was just a beta thing. Turns out this has been pulled from 6.1 and will be delayed to a future release. Very sorry to get your hopes up like that.)</p>
+<p>This <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0371-isolated-synchronous-deinit.md">proposal</a> has been a long-time coming. Just look at that review process! There were <strong>eight</strong> steps! This, I'm sure, also gives you an idea of the complexity of the problem.</p>
+<p>Many people have been surprised that <code>deinit</code> <strong>wasn't</strong> isolated. It doesn't always cause issues, but it definitely does come up. There are some workarounds suggested in the concurrency <a href="https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems#Non-Isolated-Deinitialization">migration guide</a>, but it can occasionally be a real problem.</p>
+<p>Well <del>as of 6.1</del> in a future release, you'll be able to do this!</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> SomeMainClass {
+</span><span class="z-source z-swift">	isolated <span class="z-keyword z-declaration z-swift">deinit</span>() {
+</span><span class="z-source z-swift">		<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> this is now MainActor!</span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>You do have to explicitly opt into this functionality with that <code>isolated</code> keyword. First, because applying it automatically would be source-breaking. But second, this behavior has a performance cost. I don't think you have to be <strong>afraid</strong> of that cost, but you should definitely be aware of it.</p>
+<h2 id="allow-nonisolated-to-prevent-global-actor-inference">Allow nonisolated to prevent global actor inference</h2>
+<p>I really like <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0449-nonisolated-for-global-actor-cutoff.md">proposals</a> that make things work more intuitively. What this one does is expand the use of <code>nonisolated</code> so you can better control global isolation inference.</p>
+<p>Suppose you've got some non-isolated protocol with a bunch of requirements. But, you want to apply it to a <code>MainActor</code> type.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">protocol</span> NotIsolated {
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">doStuff</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	func doThings<span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">}</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> MainActorType {
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>Before, you had to do something like this.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> MainActorType <span class="z-keyword z-operator z-ternary z-swift">:</span> NotIsolated {
+</span><span class="z-source z-swift">	nonisolated <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">doStuff</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">	
+</span><span class="z-source z-swift">	nonisolated <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">doThings</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>But with this 6.1, you can shift that <code>nonisolated</code> to the extension!</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift">nonisolated <span class="z-storage z-type z-swift">extension</span> MainActorType <span class="z-keyword z-operator z-ternary z-swift">:</span> NotIsolated {
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">doStuff</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">	
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">doThings</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>I like this. And that's just one example. You can now use <code>nonisolated</code> in inheritance clauses and other spots too. This is very convenient, and could play a more important role, given <a href="https://forums.swift.org/t/pitch-control-default-actor-isolation-inference/77482">other changes</a> that may be coming.</p>
+<h2 id="allow-taskgroup-s-childtaskresult-type-to-be-inferred">Allow TaskGroup's ChildTaskResult Type To Be Inferred</h2>
+<p>I completely missed <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0442-allow-taskgroup-childtaskresult-type-to-be-inferred.md">this one</a> when it was pitched! It's just a great little quality-of-life improvement for the <code>with*TaskGroup</code> family of APIs.</p>
+<p>I'm going to steal and simplify the examples from the proposal, because they make the change really clear. When you are working with <code>TaskGroup</code>, you always need to provide some kind of clue on the types involved. Like this:</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">let</span> messages <span class="z-keyword z-operator z-assignment z-swift">=</span> await withTaskGroup(of: Message<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span><span class="z-keyword z-other z-statement z-swift">self</span>) { group <span class="z-keyword z-control z-loop z-swift">in</span>
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>That <code>(of: Message.self)</code> argument part is required. Or at least, it was! With Swift 6.1 it is no longer necessary.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">let</span> messages <span class="z-keyword z-operator z-assignment z-swift">=</span> await withTaskGroup { group <span class="z-keyword z-control z-loop z-swift">in</span>
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> the result type can now be inferred!</span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>The type inference happening here is not magic, and there are some patterns that will defeat it. But they are rare, and I think this is super cool. Well done <a href="https://github.com/rlziii">Richard</a>!</p>
+<h2 id="other-improvements">Other improvements</h2>
+<p>I've been looking very forward to Swift 6.1 for a while now. This release contains a bunch of great diagnostic improvements. There's nothing life-changing, but efforts here are very welcome.</p>
+<p>Another area that has seen attention is around the <code>sending</code> keyword. There were a number of situations where the compiler was too conservative with <code>sending</code> and 6.1 has gotten a lot better! If you have run into issues here, take a look. Quite a few problems I have encountered have been addressed.</p>
+<p>(Upon further reflection, these fixes I've noticed are probably technically all improvements to the <a href="https://massicotte.org/concurrency-6_1/concurrency-swift-6-se-0414">region-based isolation</a> system and not really <code>sending</code> specifically.)</p>
+<h2 id="what-s-next">What's Next?</h2>
+<p>There was an incredible amount of activity recently in the Swift world, all centered around the now-approved <a href="https://github.com/swiftlang/swift-evolution/blob/main/visions/approachable-concurrency.md">vision document</a> to improve the approachability of data-race safety. I'm excited, because there is good stuff coming!</p>
+<p>And speaking of good stuff, have you noticed that Swift is now on both <a href="https://bsky.app/profile/swift.org">Bluesky</a> and <a href="https://mastodon.social/@swiftlang">Mastodon</a>?</p>
+
+</div><hr />
+
+<p class="reminder">
+Did you know that I do consulting for concurrency and Swift 6 migrations? If you think I could help, <a href="/consulting">get in touch</a>.
+</p>
+
+
+		</div>
+		<footer>
+			<div class="copyright">
+				<div>Copyright 2026 Matt Massicotte</div>
+			</div>
+		</footer>
+	</body>
+</html>

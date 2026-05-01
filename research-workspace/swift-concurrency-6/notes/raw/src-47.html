@@ -1,0 +1,329 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<meta name="fediverse:creator" content="@mattiem@mastodon.social" />
+		<meta name="author" content="Matt Massicotte" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content="massicotte.org" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://massicotte.org/concurrency-glossary/" />
+
+		<link rel="stylesheet" href="/style.css?v=1">
+		<link type="application/atom+xml" rel="alternate" href="https://www.massicotte.org/atom.xml" title="massicotte.org"/>
+
+		<title>A Swift Concurrency Glossary</title>
+		<meta property="description" content="A Swift Concurrency Glossary" />
+		<meta property="og:description" content="A Swift Concurrency Glossary" />
+
+	</head>
+	<body>
+		<header>
+			<div id="logo">
+				<h1><a href="/">Matt Massicotte</a></h1>
+				<ol class="socials">
+					<li>
+						<a rel="me" href="https://mastodon.social/@mattiem" target="_blank" title="Mastodon">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#mastodon"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://bsky.app/profile/massicotte.org" target="_blank" title="Bluesky">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#bluesky"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.linkedin.com/in/mattmassicotte/" target="_blank" title="LinkedIn">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#linkedin"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/mattmassicotte" target="_blank" title="GitHub">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#github"></use>
+							</svg>
+						</a>
+					</li>
+				</ol>
+			</div>
+			<ol class="links">
+				<li><a href="/blog">blog</a></li>
+				<li><a href="/about">about</a></li>
+				<li><a href="/consulting">hire me</a></li>
+			</ol>
+		</header>
+		<div id="content">
+			
+
+<div class="post">
+	
+<h1>A Swift Concurrency Glossary</h1>
+
+<div>
+	<p>January 25, 2025</p>
+
+	
+	<p>Updated: September 17, 2025</p>
+	
+</div>
+
+<p>It would be nice if there was a single place to go to look up all the terms, keywords, and annotations related to Swift concurrency. So here it is. If you notice something I've missed, pleased o let me know. Oh and of course, I included some commentary.</p>
+<p>Also, by <strong>no means</strong> do you need to understand everything here to use Swift Concurrency successfully.</p>
+<h2 id="actor"><code>actor</code></h2>
+<ul>
+<li>Type: Keyword</li>
+<li>Usage: Defines a new reference type that protects mutable state</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md">SE-0306</a> Actors</li>
+</ul>
+<p>Actors are the thing that define a unit of isolation. They are easy to <strong>make</strong>, but require a fair bit of understanding and practice to use successfully.</p>
+<p>(I have now written a <a href="/actors">whole post</a> about how and when to use an actor.)</p>
+<h2 id="actor-1"><a href="https://developer.apple.com/documentation/swift/actor"><code>Actor</code></a></h2>
+<ul>
+<li>Type: Protocol</li>
+<li>Usage: A protocol which all actor types conform to</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md">SE-0306</a> Actors</li>
+</ul>
+<p>This is kinda like <code>AnyObject</code>, but only for actor types. You'll rarely need this, aside from making isolated parameters.</p>
+<h2 id="async"><code>async</code></h2>
+<ul>
+<li>Type: keyword</li>
+<li>Usage: Applied to a function signature so it can be used with <code>await</code></li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0296-async-await.md">SE-0296</a> Async/await</li>
+</ul>
+<p>This keyword marks an "<a href="https://en.wikipedia.org/wiki/Effect_system">effect</a>" on a function, allowing it to use <code>await</code> internally and also be itself awaited.</p>
+<h2 id="asyncsequence"><a href="https://developer.apple.com/documentation/swift/asyncsequence"><code>AsyncSequence</code></a></h2>
+<ul>
+<li>Type: Protocol</li>
+<li>Usage: A series of value that are produced over time</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0298-asyncsequence.md">SE-0298</a> Async/Await: Sequences</li>
+</ul>
+<p>This is a protocol that describes a sequence who's values may only be available at some point in the future.</p>
+<h2 id="async-let"><code>async let</code></h2>
+<ul>
+<li>Type: Flow Control</li>
+<li>Usage: Convenient shortcut to wrap work in a new Task</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0317-async-let.md">SE-03017</a> <code>async let</code> bindings</li>
+</ul>
+<p>This one gives you a way to begin some work asynchronously without needing to await immediately. Does come with some subtly, but is particularly useful for managing slow, <a href="/synchronous-work">synchronous work</a>.</p>
+<h2 id="await"><code>await</code></h2>
+<ul>
+<li>Type: keyword</li>
+<li>Usage: Marks a suspension point that allows an async function to execute</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0296-async-await.md">SE-0296</a> Async/await</li>
+</ul>
+<p>The other half of <code>async</code>. You use this to introduce a potential suspension point in the currently executing task. At these points, the actor executing code can change.</p>
+<h2 id="concurrent"><code>@concurrent</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: Causes an async function to run on the global executor</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md">SE-0461</a> Run nonisolated async functions on the caller's actor by default</li>
+</ul>
+<p>As of Swift 6.2, you can opt into nonisolated async functions inheriting the calling isolation. This is incredibly useful, but you now cannot use that to run functions in the background. This attribute gives you a settings-independent way to ensure a function never runs on an actor.</p>
+<h2 id="continuations">Continuations</h2>
+<ul>
+<li>Type: Type</li>
+<li>Usage: Makes it possible to wrap up callback-based code so it can be used with <code>await</code></li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0300-continuation.md">SE-0300</a> Continuations for interfacing async tasks with synchronous code</li>
+</ul>
+<p>Asynchronous execution is not new. But, it was very commonly done using callbacks and closures. This is a whole suite of APIs that allows you to express these concepts in terms of async functions.</p>
+<h2 id="default-isolation">Default Isolation</h2>
+<ul>
+<li>Type: Concept</li>
+<li>Usage: Control the implicit default isolation</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md">SE-0466</a> Control default actor isolation inference</li>
+</ul>
+<p>All declarations have a well-defined static isolation, which means a default is required. This was always <code>nonisolated</code>, up to Swift 6.2, where we gained the ability to change this to <code>MainActor</code>. This capability has introduced a formal language dialect: you cannot understand the semantics of Swift code without knowing the value of this setting.</p>
+<h2 id="executor"><a href="https://developer.apple.com/documentation/swift/executor"><code>Executor</code></a></h2>
+<ul>
+<li>Type: Protocol</li>
+<li>Usage: An API for expressing how actors execute code</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md">SE-0304</a> Structured concurrency</li>
+</ul>
+<p>There is a pretty large set of APIs for controlling and interacting with the underlying mechanisms an actor uses to run code. This is rarely required for day-to-day Swift development, but is there for advanced uses and performance considerations.</p>
+<h2 id="for-await"><code>for-await</code></h2>
+<ul>
+<li>Type: Flow Control</li>
+<li>Usage: Get the values from an <code>AsyncSequence</code></li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0298-asyncsequence.md">SE-0298</a> Async/Await: Sequences</li>
+</ul>
+<p>This gives you a way to retrieve the values in an <code>AsyncSequence</code> via a control structure that very closely resembles a traditional for loop.</p>
+<h2 id="globalactor"><code>@globalActor</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: Marks an actor type as global, allowing it to be used as a global actor annotation</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0316-global-actors.md">SE-0316</a> Global actors</li>
+</ul>
+<p>This is how you make an actor type "global". A global actor's type name can be referenced in annotation form, and can be used to apply static isolation.</p>
+<h2 id="global-executor">Global Executor</h2>
+<ul>
+<li>Type: concept</li>
+<li>Usage: The executor that runs concurrent code</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0338-clarify-execution-non-actor-async.md">SE-0338</a> Clarify the Execution of Non-Actor-Isolated Async Functions</li>
+</ul>
+<p>Actors run code they isolate on their executor. But, there's also an executor available that can run code not isolated to any actor. Unlike actor executors, this one is <strong>not</strong> serial and can run more than one thing simultaneously. You get code on this with <code>async let</code>, <code>TaskGroup</code>, and <code>@concurrent</code>.</p>
+<h2 id="isolated"><code>isolated</code></h2>
+<ul>
+<li>Type: keyword</li>
+<li>Usage: Defines static isolation via a parameter of a function</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0313-actor-isolation-control.md">SE-0313</a> Improved control over actor isolation</li>
+</ul>
+<p>There are four ways to define isolation statically, with this being the most powerful and complex. This is an essential tool <strong>if</strong> you need to integrate concurrency into non-<code>Sendable</code> types.</p>
+<p>(There's <a href="https://forums.swift.org/t/pitch-inherit-isolation-by-default-for-async-functions/74862">work</a> going on to simplify this area! I've also written something about how to <a href="/non-sendable">use it</a> with non-Sendable types.)</p>
+<h2 id="isolated-any"><code>@isolated(any)</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: Makes it possible to inspect a function's static isolation at runtime</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0431-isolated-any-functions.md">SE-0431</a> <code>@isolated(any)</code> Function Types</li>
+</ul>
+<p>There are rare cases where you may want to inspect the static isolation was of a function that has been passed around as a variable. This annotations makes that possible. If you are thinking about this, you probably want to combine it with <code>@_inheritActorContext</code>.</p>
+<p>(I've written the introduction of <a href="/concurrency-swift-6-se-0431">this attribute</a> specifically, along with a <a href="https://nshipster.com/isolated-any/">biggest post</a> that looks at it more closely.)</p>
+<h2 id="isolation">isolation</h2>
+<ul>
+<li>Type: concept</li>
+<li>Usage: The form of thread-safety that an actor type provides</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md">SE-0306</a> Actors</li>
+</ul>
+<p>Isolation is this abstraction over ways to make things thread-safe. Actors are the things that implement that safety, perhaps via a serial queue.</p>
+<p>(I've got two things on this. One about how you <a href="/intro-to-isolation">use isolation</a> and another to help <a href="/isolation-intuition">think</a> about it.)</p>
+<h2 id="isolation-1"><a href="https://developer.apple.com/documentation/swift/isolation()"><code>#isolation</code></a></h2>
+<ul>
+<li>Type: expression macro</li>
+<li>Usage: Returns the static isolation as <code>(any Actor)?</code></li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0420-inheritance-of-actor-isolation.md">SE-0420</a> Inheritance of actor isolation</li>
+</ul>
+<p>If you are using an isolated parameter, you <strong>may</strong> want to use this as well. I also have found it handy for printing out what the compiler thinks the isolation is at a specific point.</p>
+<p>(I've written about <a href="/concurrency-swift-6-se-0420">this one</a> as well.)</p>
+<h2 id="inheritactorcontext"><code>@_inheritActorContext</code></h2>
+<ul>
+<li>Type: parameter annotation</li>
+<li>Usage: Applies isolation inheritance to a closure parameter</li>
+<li>Introduced: ?</li>
+</ul>
+<p>You can use this one to match the sematics of <code>Task</code>, so a closure can maintain the same isolation as where it was formed. Usually goes together with <code>@isolated(any)</code>.</p>
+<p>(There is a <a href="https://forums.swift.org/t/closure-isolation-control/70378">proposal</a> floating around that will formalize this one, though I do have <a href="https://forums.swift.org/t/distinction-between-isolated-any-and-inheritactorcontext/75730">complex feelings</a> about it.)</p>
+<h2 id="mainactor"><code>@MainActor</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: The global actor annotation for the <code>MainActor</code> type</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0316-global-actors.md">SE-0316</a> Global actors</li>
+</ul>
+<p>I bet you've come across this one before. It is just how you reference the shared <code>MainActor</code> instance.</p>
+<h2 id="nonisolated"><code>nonisolated</code></h2>
+<ul>
+<li>Type: keyword</li>
+<li>Usage: Explicitly turn off actor isolation for a declaration</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0313-actor-isolation-control.md">SE-0313</a> Improved control over actor isolation</li>
+</ul>
+<p>Actors provide isolation, but sometimes you want to disable that. This is a handy way to hop off an actor to run some code in the background.</p>
+<h2 id="nonisolated-nonsending"><code>nonisolated(nonsending)</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: Causes an async function to inherit the caller's isolation</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md">SE-0461</a> Run nonisolated async functions on the caller's actor by default</li>
+</ul>
+<p>This is a very powerful technique for avoiding the need for Sendable types. The attribute gives you a settings-independent way to make a function that inherits the caller's isolation. Similar to the problem addressed with <code>@concurrent</code>, but from the other direction.</p>
+<h2 id="nonisolated-unsafe"><code>nonisolated(unsafe)</code></h2>
+<ul>
+<li>Type: annotation</li>
+<li>Usage: Opts a declaration out of Sendable checking</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md">SE-0306</a> Actors</li>
+</ul>
+<p>This gives you a very targeted way to opt a declaration out of the compiler's isolation checks. It is a much less-error-prone tool than <code>@unchecked Sendable</code> or a preconcurrency import.</p>
+<h2 id="preconcurrency"><code>@preconcurrency</code></h2>
+<ul>
+<li>Type: attribute</li>
+<li>Usage: Multiple, all around how code built for Swift 6 interacts with code that has not</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0337-support-incremental-migration-to-concurrency-checking.md">SE-0337</a> Incremental migration to concurrency checking, <a href="https://github.com/apple/swift-evolution/blob/main/proposals/0423-dynamic-actor-isolation.md">SE-0423</a>: Dynamic actor isolation enforcement from non-strict-concurrency contexts</li>
+</ul>
+<p>If you are consuming APIs written before Swift 6, or making APIs that need to remain compatible with Swift 5 mode, you pretty much need this one.</p>
+<p>(I've gone into some depth about <a href="/preconcurrency">how this works</a>.)</p>
+<h2 id="region-based-isolation">Region-Based Isolation</h2>
+<ul>
+<li>Type: concept</li>
+<li>Usage: Allows the compiler to relax <code>Sendable</code> checking in specific circumstances</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0414-region-based-isolation.md">SE-0414</a> Region-based Isolation</li>
+</ul>
+<p>This is a code-flow analysis system that allows the compiler to prove that even if a type is not <code>Sendable</code>, a specific usage pattern may still always be safe. It can really only work within the scope of a single function body, but the <code>sending</code> keyword does allow it to be even more powerful.</p>
+<p>(My summary of this is <a href="/concurrency-swift-6-se-0414">here</a>.)</p>
+<h2 id="sendable"><a href="https://developer.apple.com/documentation/swift/sendable"><code>Sendable</code></a></h2>
+<ul>
+<li>Type: Protocol</li>
+<li>Usage: A marker protocol that indicates a type can be safely used from any isolation, including none at all</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md">SE-0302</a> Sendable and <code>@Sendable</code> closures</li>
+</ul>
+<p>This provides a way to encode the thread-safety of a type into the type system. And it has no members so how complex could it possibly be?</p>
+<p>(I haven't even written about this directly, but I did cover the general idea <a href="/non-sendable">here</a>.)</p>
+<h2 id="sendablemetatype"><a href="https://developer.apple.com/documentation/swift/sendablemetatype"><code>SendableMetatype</code></a></h2>
+<ul>
+<li>Type: Protocol</li>
+<li>Usage: A marker protocol that indicates a metatype can be safely used from any isolation</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0470-isolated-conformances.md">SE-0470</a> Global-actor isolated conformances</li>
+</ul>
+<p>Prior to Swift 6.2, all types were <code>Sendable</code> and this concept wasn't required. But, isolated conformances brought with it some extra complexity here that required the new protocol.</p>
+<h2 id="sendable-1"><code>@Sendable</code></h2>
+<ul>
+<li>Type: Attribute</li>
+<li>Usage: Functions cannot conform to protocols, so an attribute is required to express the same concept</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md">SE-0302</a> Sendable and <code>@Sendable</code> closures</li>
+</ul>
+<p>This is exactly the same thing as <code>Sendable</code>, but for function types.</p>
+<h2 id="sending"><code>sending</code></h2>
+<ul>
+<li>Type: Keyword</li>
+<li>Usage: Express the concurrent usage of parameters and return values into the type system</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0430-transferring-parameters-and-results.md">SE-0430</a> <code>sending</code> parameter and result values</li>
+</ul>
+<p>Sometimes <code>Sendable</code>/<code>@Sendable</code> is too difficult or just unnecessarily restrictive. The <code>sending</code> keyword is a way relax some constraints by encoding a strict promise about the behavior of values into your function signatures.</p>
+<p>(And, yes, I did in fact <a href="/concurrency-swift-6-se-0430">write</a> about it!)</p>
+<h2 id="task"><a href="https://developer.apple.com/documentation/swift/task"><code>Task</code></a></h2>
+<ul>
+<li>Type: Type</li>
+<li>Usage: Creates a new top-level context to run async code</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md">SE-0304</a> Structured concurrency</li>
+</ul>
+<p>You gotta start somewhere, and for async functions it's usually via a <code>Task</code>. But this type somes with a lot of features, to support things like cancellation and accessing results.</p>
+<h2 id="taskgroup"><a href="https://developer.apple.com/documentation/swift/taskgroup"><code>TaskGroup</code></a></h2>
+<ul>
+<li>Type: Type</li>
+<li>Usage: An API to work with an arbitrary number of child tasks</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md">SE-0304</a> Structured concurrency</li>
+</ul>
+<p>A <code>TaskGroup</code> gives you a way to manage and control multiple child <code>Task</code> instances. Useful for tackling a variety of problems, including just doing a bunch of stuff simultaneously.</p>
+<h2 id="tasklocal"><a href="https://developer.apple.com/documentation/swift/tasklocal"><code>TaskLocal</code></a></h2>
+<ul>
+<li>Type: Type</li>
+<li>Usage: A mechanism for making values available across the current task</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0311-task-locals.md">SE-0311</a> Task Local Values</li>
+</ul>
+<p>This is kind of like the analog of thread-local values, but for tasks. They are quite an advanced tool, but there are lots of clever/tricky things you can pull off with them.</p>
+<h2 id="unchecked"><code>@unchecked</code></h2>
+<ul>
+<li>Type: Annotation</li>
+<li>Usage: Disables compiler checks for a <code>Sendable</code> conformance</li>
+<li>Introduced: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md">SE-0302</a> Sendable and <code>@Sendable</code> closures</li>
+</ul>
+<p>Sometimes, you've already got thread-safety implemented, but it is done via a mechanism don't support Swift's compiler-based checking. Declaring a type <code>@unchecked Sendable</code> let's you express that situation.</p>
+
+</div><hr />
+
+<p class="reminder">
+Did you know that I do consulting for concurrency and Swift 6 migrations? If you think I could help, <a href="/consulting">get in touch</a>.
+</p>
+
+
+		</div>
+		<footer>
+			<div class="copyright">
+				<div>Copyright 2026 Matt Massicotte</div>
+			</div>
+		</footer>
+	</body>
+</html>

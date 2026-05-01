@@ -1,0 +1,530 @@
+# Matt Massicotte
+
+
+
+-
+
+
+
+
+
+-
+
+
+
+
+
+-
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+
+- blog
+
+- about
+
+- hire me
+
+
+
+
+
+
+
+
+# Concurrency Step-by-Step: Conforming to Protocols
+
+
+October 25, 2025
+
+
+
+If there's one topic that I find intimidating, it's protocols. They are very powerful and in extremely wide use. But I'm sitting here, trying to figure out how to lead into this discussion and I'm already getting overwhelmed. That's because protocols can be incredibly complicated.
+
+There are just so many different kinds of problems that can come up with them. I won't be able to cover them all in one post. So, I'm going to focus on one small (heh) part: adding a conformance.
+
+This is the fourth in a series all about trying to explore and understand concurrency from a more practical and foundational perspective. The last one was about stateful systems.
+
+## Getting set up
+
+I wish it weren't the case, but we haven't even gotten started and already we have a problem. As of Swift 6.2, the meaning of code can potentially be ambiguous without also knowing compiler settings. This will be particularly relevant for this topic. So, I'm going to do my best to be very clear about what settings, if any, I'm relying on.
+
+We're also going to follow a similar pattern to all the previous posts in the series by making a small SwiftUI app.
+
+## A View and a Model
+
+Here's the entirety of our application. One SwiftUI view and an `Observable` that holds some state.
+
+```
+// default-isolation: MainActor
+// InferIsolatedConformances: enabled
+
+import SwiftUI
+
+@Observable
+class ImageModel {
+private var state: Bool = true
+
+var imageName: String {
+state ? "star" : "star.fill"
+}
+
+func toggle() {
+state.toggle()
+}
+}
+
+struct ContentView: View {
+@State private var model = ImageModel()
+
+var body: some View {
+Image(systemName: model.imageName)
+.imageScale(.large)
+.foregroundStyle(.tint)
+.onTapGesture {
+model.toggle()
+}
+.padding()
+}
+}
+
+```
+
+This is a super boring application. But it will work for what we're trying to do. Probably the most interesting part of this entire thing are the two comments at the top.
+
+## "Approachable Concurrency"
+
+These are the default settings you get with Xcode 26. Note that I am not using the term "Approachable Concurrency" here. That is actually an Xcode-specific build setting that controls a group of compiler flags. I think it's important you are at least aware that, from the Swift compiler's perspective, there is no such thing as "Approachable Concurrency". I'm indicating the actual compiler flags that matter to us here explicitly.
+
+In the Swift 6 language mode, there are only two flags "Approachable Concurrency" changes: `InferIsolatedConformances` and `NonisolatedNonsendingByDefault`. It switches on more stuff in 5 mode, but those will not affect this material.
+
+I also want to be extremely clear that a default isolation of `MainActor` and the settings in "Approachable Concurrency" are completely independent. I fear we are getting close as a community to internalizing the idea that these things are the same, or maybe at least interchangeable.
+
+They are neither.
+
+Ok. Back to the problem at hand.
+
+## Equality
+
+I frequently try to make model-like types I work with conform to `Equatable`. It can make them easier to test.
+
+```
+@Test
+func toggleTwiceResets() {
+let modelA = ImageModel()
+let modelB = ImageModel()
+
+modelA.toggle()
+modelA.toggle()
+
+#expect(modelA == modelB)
+}
+
+```
+
+May I remind you that it is incredibly difficult to come up with example code that is simultaneously illustrative, simple, and interesting. This test is pretty dumb, but I hope you can at least see where I'm going with it.
+
+Let's zoom in on the `ImageModel` type here and add an `Equatable` conformance so we can make this test code work.
+
+```
+// default-isolation: MainActor
+// InferIsolatedConformances: enabled
+
+@Observable
+class ImageModel {
+private var state: Bool = true
+
+var imageName: String {
+state ? "star" : "star.fill"
+}
+
+func toggle() {
+state.toggle()
+}
+}
+
+extension ImageModel: Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+There's the `Equatable` conformance, added via an extension. All is well!
+
+(Update! Mathias helped to remind me of something very confusing I forgot to mention! If you switch the default isolation to `MainActor`, the compiler will unconditionally enable `InferIsolatedConformances` implicitly.)
+
+## Is all well?
+
+This code works. But, the only reason it works is because we're (perhaps unknowingly) making use of a very powerful new feature of Swift 6.2: isolated conformances.
+
+To better understand the issue it is solving, we're going to change our settings so our code has the same semantics as 6.1 and earlier.
+
+```
+// default-isolation: nonisolated
+// InferIsolatedConformances: disabled
+
+@MainActor @Observable
+class ImageModel {
+private var state: Bool = true
+
+var imageName: String {
+state ? "star" : "star.fill"
+}
+
+func toggle() {
+state.toggle()
+}
+}
+
+extension ImageModel: Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+I've made exactly three changes. First, I switched off the `MainActor` default isolation. Second, I have disabled the `InferIsolatedConformances` setting. And third, I have made the static isolation explicit so the type remains `MainActor`-isolated.
+
+It's important to note that `ImageModel` was `MainActor`-isolated before too, we were just using the default.
+
+With this configuration, the code now fails to compile.
+
+```
+Conformance of 'ImageModel' to protocol 'Equatable' crosses into main actor-isolated code and can cause data races
+
+```
+
+## Nonisolated protocols
+
+Before we look at the possible solutions to this problem, we have to understand what's going on. What we are seeing here is extremely common. So common, it has an entire section within the "Common Compiler Errors" page of the Swift 6 migration guide. There have been two evolution proposals (SE-0423 and SE-0470) specifically targeting the issue.
+
+What I'm trying to say is it comes up a lot.
+
+But we are going to figure this out. Let's start by looking at the `Equatable` protocol.
+
+```
+public protocol Equatable {
+static func == (lhs: Self, rhs: Self) -> Bool
+}
+
+```
+
+`Equatable` actually has a fair bit going on. It's all about defining the meaning of the `==` operator, so that you can compare two instances of the conforming type. However, this protocol is relying on something subtle and implicit.
+
+This protocol wants to be able to invoke `==` on a type, synchronously, from any thread at any time. It has no notion of "thread-safety". Why would it? `Equatable` is about checking for equality and that's all. Thread-safety is entirely out of the scope of what it is trying to do.
+
+Swift's concurrency system has a way to express this idea. Something that does not require the protection of an actor is `nonisolated`. This is what the `Equatable` protocol looks like with that made explicit.
+
+```
+public protocol Equatable {
+nonisolated static func == (lhs: Self, rhs: Self) -> Bool
+}
+
+```
+
+The idea that `nonisolated` should be the default for all declarations is actually very reasonable. Prior to Swift 5.5, the language had no way to express thread-safety. There was no such thing as isolation. No declarations had the protection of an actor, and that's exactly what `nonisolated` means. Thread-safety, if even required at all, has to come from somewhere else.
+
+## Conformance Mismatch
+
+Now, let's review our code. I'm going to trim out a little bit just to keep things manageable.
+
+```
+// default-isolation: nonisolated
+// InferIsolatedConformances: disabled
+
+@MainActor @Observable
+class ImageModel {
+// ...
+}
+
+extension ImageModel: Equatable {
+@MainActor
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+// ...
+}
+}
+
+```
+
+Our type is `MainActor`. We have declared that this type is only safe to access on the main thread. And the compiler has inferred that if the type is `MainActor`, by default all its methods should be `MainActor` too. I've just annotated it explicitly to make that really clear.
+
+But, `Equatable` has no such restriction. It describes types that can be compared from anywhere. It wants a nonisolated `==`, but we have one that is only usable from the `MainActor`. We cannot have a method that is both usable from anywhere and also only usable from the `MainActor`.
+
+This is known as a "protocol conformance isolation mismatch". We are very close to conforming to `Equatable`, but these differing requirements are in conflict.
+
+## Dynamic isolation
+
+The issue is `Equatable` needs this method to be `nonisolated`. So let's at least get that part sorted out.
+
+```
+extension ImageModel: Equatable {
+nonisolated static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+We're going to cut off the `MainActor` inference by declaring our function `nonisolated`. This now perfectly matches what `Equatable` wants. Except now we have a different problem, inside the implementation.
+
+```
+Main actor-isolated property 'state' can not be referenced from a nonisolated context
+
+```
+
+This is happening because `ImageModel` is marked `@MainActor`. We asked the compiler "make sure I only access this type on the MainActor" and it's doing exactly that right here.
+
+The thing to remember here is that keywords and annotations are all part of our source. They are statically defined. These are things the compiler understands and can reason about. However, the compiler does not know how these types will actually be used, it is just considering their declarations. Maybe we know better!
+
+And we do. We can see the entirety of this program, and there are no unsafe uses of this type anywhere. This is a false positive.
+
+Let's tell the compiler: "can you please just chill out I know what I'm doing".
+
+```
+extension ImageModel: Equatable {
+nonisolated static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+MainActor.assumeIsolated {
+lhs.state == rhs.state
+}
+}
+}
+
+```
+
+We start by matching the isolation requirement of `Equatable`. And then, we go and promise the compiler that, despite this function being possible to call from any thread, that won't actually happen at runtime. The compiler will trust us, but it will also verify. The `assumeIsolated` function will check that it is actually invoked on the main thread and will crash if not.
+
+Static isolation is all about the stuff outside of function bodies. We are using a tool here called dynamic isolation. It's more about what's happening inside them.
+
+This is necessary when we, the programmer, know something that the compiler is unable to determine from the type system alone. This comes up frequently when working with APIs that haven't been (or cannot ever be) correctly annotated for concurrency. And it's handy here too. Where we're working with an isolated type that needs to interact with systems not specifically designed to match.
+
+## The downsides
+
+This `nonisolated`-`assumeIsolated` dance was really the only option before Swift 6.0. However, it has some very serious drawbacks. The most obvious one is it's verbose. Our protocol here has only one requirement, but you can imagine how annoying this could get with something more complex.
+
+However that's not the worst of it.
+
+The big problem here is we are intentionally trying to side-step the type system. And you just cannot do that easily. Being a `nonisolated` function, the compiler will be perfectly happy with you calling `==` off the `MainActor`. That will crash.
+
+Further, as far as the compiler is concerned, there is an actor boundary both going into and returning from `assumeIsolated`. This means you cannot work with non-`Sendable` data here and that can be an enormous pain.
+
+This is just not a great way to solve the problem. Thankfully, we have other options.
+
+## Preconcurrency conformance
+
+This problem with protocol conformance isolation mismatches was so wide-spread and so frustrating that Swift 6.0 introduced a new tool: the preconcurrency conformance.
+
+(I've written both about it specifically as well as preconcurrency more generally.)
+
+Using this feature, we can transform this into a much nicer form.
+
+```
+extension ImageModel: @preconcurrency Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+A preconcurrency conformance addresses many of the limitations of the `nonisolated`-`assumeIsolation` approach. The compiler will no longer allow you to call `==` off the `MainActor`. There are no longer `Sendable` checks getting in the way. And, no more boilerplate!
+
+## But it's ... kinda weird?
+
+Unfortunately, this technique is imperfect. Because, as the name perhaps implies, this was invented to express the idea that a protocol actually should be isolated, but just hasn't been updated yet. And while there are no doubt many protocols out there that are in this situation, `Equatable` isn't one.
+
+When we write `@preconcurrency Equatable`, we are telling the compiler that the problem is with `Equatable`. It thinks the definition should really look like this:
+
+```
+public protocol Equatable {
+@MainActor
+static func == (lhs: Self, rhs: Self) -> Bool
+}
+
+```
+
+So while this technique does work and is very useful, it feels kinda wrong. There's nothing "preconcurrency" about `Equatable`, and it definitely should not actually only work for `MainActor` types.
+
+## Isolated Conformances
+
+Before Swift 6.0, dynamic isolation was the only option. And before Swift 6.2, I think that preconcurrency conformances were the best tool for handling protocol isolation mismatches. They address pretty much all of the weakness of the `nonisolated`-`assumeIsolated` thing. But they just feel funny.
+
+And they feel that way because they are semantically backwards.
+
+What we really want is to express something different. We have a `MainActor` type. And we want it to be `Equatable`, but only from that isolation. We could imagine such a protocol, like we defined above, with a name like "MainActorEquatable". Except no one wants do that for every possible protocol and global actor.
+
+And that's where isolated conformances come in.
+
+Swift 6.2 allows us to express this idea directly, by constraining a conformance to be valid only for a particular global actor.
+
+```
+// default-isolation: nonisolated
+// InferIsolatedConformances: disabled
+
+@MainActor @Observable
+class ImageModel {
+// ...
+}
+
+extension ImageModel: @MainActor Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+What we now have is exactly what we want. A `MainActor` type that is `Equatable` in that context only. This is not the same as a true, unconstrainted `Equatable`, because those work everywhere. It's a little like defining a new, special variant of that protocol right in line at the conformance declaration site.
+
+The awareness of both the compiler and runtime about what's going on here goes quite deep. This can be particularly relevant for generic code, including from libraries you are using. I'm not going to get into it all here, but there is documentation on the underlying type system concept, `SendableMetatype`, if you want to go further.
+
+One important thing to keep in mind about isolated conformances is, despite them being super-cool, they do have a downside. Not all protocols are compatible with them. Some protocols have concurrent behaviors in their nature and cannot handle being constrained to a single global actor like this.
+
+## Implicit too
+
+Isolated conformances are a powerful and useful feature. And, we can even make it the default for global actor isolated types! Note the `InferIsolatedConformances` change required, which is part of that "Approchable Concurrency" group.
+
+```
+// default-isolation: nonisolated
+// InferIsolatedConformances: enabled
+
+@MainActor @Observable
+class ImageModel {
+// ...
+}
+
+extension ImageModel: Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+That's it. We just declare a type, add the extension, and we are done. This is something I find feels extremely natural. You might not even realize this is happening (which has pros and cons). I think that's particularly likely to be true when using a default isolation of `MainActor`, like we were at the very beginning.
+
+But remember, not all protocols are compatible. And making this entire thing implicit makes the problems even more surprising. Don't get me wrong, I really like isolated conformances and am very happy to see them come to the language. But they are not a magic bullet (and neither is `MainActor`-by-default).
+
+## No isolation at all!
+
+We've now looked at a bunch of ways of handling a protocol conformance isolation mismatch. We let everything happen automagically by combining the default `MainActor` isolation with implicit isolated conformances. We looked at how to do that all explicitly. And we learned about `@preconcurrency` and even dynamic isolation along the way.
+
+That was a lot! And it is all pretty complicated stuff.
+
+But now, oh boy, I've got something really special to show you. I can hardly wait!
+
+We're going to get rid of absolutely everything and just make this a plain old, normal, totally thread-unsafe class.
+
+```
+// default-isolation: doesn't matter!
+// InferIsolatedConformances: doesn't matter!
+
+@Observable
+nonisolated class ImageModel {
+private var state: Bool = true
+
+var imageName: String {
+state ? "star" : "star.fill"
+}
+
+func toggle() {
+state.toggle()
+}
+}
+
+extension ImageModel: Equatable {
+static func == (lhs: ImageModel, rhs: ImageModel) -> Bool {
+lhs.state == rhs.state
+}
+}
+
+```
+
+I want you to take a moment to think about this. I've added an explicit `nonisolated` to this type to make sure that the code is settings-independent.
+
+The conformance works because `==` wants `nonisolated` and that's what we have. In fact, that `MainActor` we originally had wasn't just unnecessary, it was actively problematic. Isolation is a constraint. If that constraint isn't getting us anything, why have it?
+
+But but but! Isn't this type now unsafe??
+
+## Sneak peek: Non-Sendable First Design
+
+You probably thought I was just making a dumb joke with this whole "I can hardly wait" stuff. But I was actually being serious!
+
+I've been slowly creeping my way towards this concept for a long time now. I cannot decide if it is a mind-set, strategy, or design pattern. But I often refer to it as "Non-Sendable First Design". And while I do not have a dedicated post on the topic yet, the idea is so powerful and so useful I want to give you a little glimpse of it now.
+
+Let's look back now at where we actually make one of these `ImageModel` things.
+
+```
+struct ContentView: View {
+// this is actually MainActor
+@State private var model = ImageModel()
+
+var body: some View {
+// ...
+}
+}
+
+```
+
+Because this is all within a `View` type, that `model` property of ours is `MainActor` too. We've made an instance of `ImageModel` here on the `MainActor`.
+
+And it's now stuck there.
+
+It's stuck because `ImageModel` is non-`Sendable`. Remember how these kinds of types work. The compiler will not permit a non-`Sendable` type to leave an isolated context.
+
+There's no need for any special protocol conformance tricks or features or whatever because this nonisolated type doesn't need them! And if that wasn't enough, it's more flexible too! This type can be used from any actor, because we have not hard-coded the isolation into the type itself.
+
+This is not just limited to a single instance either. Entire networks of objects can all work together with a non-`Sendable` first approach.
+
+However, there is a big catch. Non-`Sendable` types can be extraordinarily difficult to use if they themselves need to make use of concurrency features internally. `NonisolatedNonsendingByDefault` helps a lot here, but there can still some very challenging aspects.
+
+I have a dedicated post for this one. This concept has been hugely influential on my own work. I think it's good.
+
+## I told you so
+
+I opened by talking about how complex protocols are. And this was only adding a simple conformance! However because of the complexity, there's really no possible "best practice". You need to understand the situation and options to pick something appropriate, as they all come with trade-offs.
+
+So let's recap.
+
+If you have a global actor isolated type, you probably want an isolated conformance. But, it's not a certainty! There are systems that are incompatible with isolated conformances. And unfortunately, even recognizing this incompatibility can be challenging, forget dealing with it.
+
+Don't discount the power of the preconcurrency conformance! It is immune to most (possibly all?) of the compatibility issues with isolated conformances, at the cost of some compile-time safety. Yes, it does feel weird, but it is functionally very similar to what an isolated conformance does anyways. Keep it in your toolbox.
+
+I'm honestly not sure I want to recommend attempting a nonisolated type - this "non-Sendable first" nonsense. It can be the simplest option or the most complex, depending on what's going on inside. But I think at least being aware of the idea is important, because it is, in my opinion, a big deal.
+
+I do think, however, at that this point there aren't many reasons to use `nonisolated`-`assumeIsolated`. They do work with non-global actor types, so that's something.
+
+My preferred ordering:
+
+- nonisolated type
+
+- isolated conformance
+
+- preconcurrency conformance
+
+- `nonisolated`-`assumeIsolated`
+
+So, uhhh, wow. This got long. But I hope this gives you some insight into how to better handle protocol conformances. If you have questions, or find typos/mistakes please let me know. I'd love to hear from you!
+
+Did you know that I do consulting for concurrency and Swift 6 migrations? If you think I could help, get in touch.
+
+
+
+
+
+
+
+Copyright 2026 Matt Massicotte

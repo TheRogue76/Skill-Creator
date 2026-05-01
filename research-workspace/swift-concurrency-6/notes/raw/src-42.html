@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="theme-color" content="#ee4e3a">
+
+<title>@preconcurrency: Incremental migration to concurrency checking</title>
+<link crossorigin data-rocket-preconnect href="https://www.youtube.com" rel="preconnect">
+<link crossorigin data-rocket-preconnect href="https://static.ads-twitter.com" rel="preconnect">
+<link crossorigin data-rocket-preconnect href="https://www.googletagmanager.com" rel="preconnect">
+<link crossorigin data-rocket-preconnect href="https://segabc.avanderlee.com" rel="preconnect"><link rel="preload" data-rocket-preload as="image" href="https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp" fetchpriority="high">
+
+<link rel="profile" href="https://gmpg.org/xfn/11">
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+	<!-- This site is optimized with the Yoast SEO Premium plugin v25.7.1 (Yoast SEO v25.7) - https://yoast.com/wordpress/plugins/seo/ -->
+	<meta name="description" content="The @preconcurrency attribute allows you to suppress Sendable-related warnings emitted from 3rd party libraries temporarily." />
+	<link rel="canonical" href="https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="@preconcurrency: Incremental migration to concurrency checking" />
+	<meta property="og:description" content="The @preconcurrency attribute allows you to suppress Sendable-related warnings emitted from 3rd party libraries temporarily." />
+	<meta property="og:url" content="https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/" />
+	<meta property="og:site_name" content="SwiftLee" />
+	<meta property="article:published_time" content="2023-10-10T07:12:09+00:00" />
+	<meta property="article:modified_time" content="2023-10-10T07:12:12+00:00" />
+	<meta property="og:image" content="https://swiftlee-banners.herokuapp.com/imagegenerator.php?title=%40preconcurrency%3A+Incremental+migration+to+concurrency+checking" />
+	<meta property="og:image:width" content="2000" />
+	<meta property="og:image:height" content="2000" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="author" content="Antoine van der Lee" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://swiftlee-banners.herokuapp.com/imagegenerator.php?title=%40preconcurrency%3A+Incremental+migration+to+concurrency+checking" />
+	<meta name="twitter:creator" content="@twannl" />
+	<meta name="twitter:site" content="@twannl" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Antoine van der Lee" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="3 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/#article","isPartOf":{"@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/"},"author":{"name":"Antoine van der Lee","@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"headline":"@preconcurrency: Incremental migration to concurrency checking","datePublished":"2023-10-10T07:12:09+00:00","dateModified":"2023-10-10T07:12:12+00:00","mainEntityOfPage":{"@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/"},"wordCount":722,"publisher":{"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"keywords":["Swift"],"articleSection":["Concurrency"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/","url":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/","name":"@preconcurrency: Incremental migration to concurrency checking","isPartOf":{"@id":"https://www.avanderlee.com/#website"},"datePublished":"2023-10-10T07:12:09+00:00","dateModified":"2023-10-10T07:12:12+00:00","description":"The @preconcurrency attribute allows you to suppress Sendable-related warnings emitted from 3rd party libraries temporarily.","breadcrumb":{"@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/"]}]},{"@type":"BreadcrumbList","@id":"https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SwiftLee","item":"https://www.avanderlee.com/"},{"@type":"ListItem","position":2,"name":"Concurrency","item":"https://www.avanderlee.com/category/concurrency/"},{"@type":"ListItem","position":3,"name":"@preconcurrency: Incremental migration to concurrency checking"}]},{"@type":"WebSite","@id":"https://www.avanderlee.com/#website","url":"https://www.avanderlee.com/","name":"SwiftLee - Learn SwiftUI & Swift Programming","description":"A weekly blog about Swift, SwiftUI and Xcode Tips and Tricks","publisher":{"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"alternateName":"SwiftLee","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.avanderlee.com/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":["Person","Organization"],"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625","name":"Antoine van der Lee","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.avanderlee.com/#/schema/person/image/","url":"https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp","contentUrl":"https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp","width":360,"height":360,"caption":"Antoine van der Lee"},"logo":{"@id":"https://www.avanderlee.com/#/schema/person/image/"},"description":"iOS Developer since 2010, former Staff iOS Engineer at WeTransfer and currently full-time Indie Developer & Founder at SwiftLee. Writing a new blog post every week related to Swift, iOS and Xcode. Regular speaker and workshop host.","sameAs":["https://www.avanderlee.com","https://x.com/twannl"],"knowsAbout":["Swift","SwiftUI","app development","iOS","macOS","watchOS","Xcode","RocketSim"],"jobTitle":"App Developer & Software Engineer","worksFor":"SwiftLee B.V."}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//insights-tag.convertkit.com' />
+
+<link rel='preconnect' href='https://insights-tag.convertkit.com' />
+<link rel="alternate" type="application/rss+xml" title="SwiftLee &raquo; Feed" href="https://www.avanderlee.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="SwiftLee &raquo; Comments Feed" href="https://www.avanderlee.com/comments/feed/" />
+<script type="text/javascript" id="wpp-js" src="https://www.avanderlee.com/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js?ver=7.3.3" data-sampling="0" data-sampling-rate="100" data-api-url="https://www.avanderlee.com/wp-json/wordpress-popular-posts" data-post-id="180235" data-token="8e427daab5" data-lang="0" data-debug="0" defer="defer"></script>
+<link rel='stylesheet' id='pt-cv-public-style-css' href='https://www.avanderlee.com/wp-content/plugins/content-views-query-and-display-post-page/public/assets/css/cv.css?ver=4.1' type='text/css' media='all' />
+<link rel='stylesheet' id='pt-cv-public-pro-style-css' href='https://www.avanderlee.com/wp-content/plugins/pt-content-views-pro/public/assets/css/cvpro.min.css?ver=7.1' type='text/css' media='all' />
+<style id='wp-emoji-styles-inline-css' type='text/css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.avanderlee.com/wp-includes/css/dist/block-library/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<link rel='stylesheet' id='wp-components-css' href='https://www.avanderlee.com/wp-includes/css/dist/components/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-preferences-css' href='https://www.avanderlee.com/wp-includes/css/dist/preferences/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-block-editor-css' href='https://www.avanderlee.com/wp-includes/css/dist/block-editor/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-reusable-blocks-css' href='https://www.avanderlee.com/wp-includes/css/dist/reusable-blocks/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-patterns-css' href='https://www.avanderlee.com/wp-includes/css/dist/patterns/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-editor-css' href='https://www.avanderlee.com/wp-includes/css/dist/editor/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='sticky_block-css-css' href='https://www.avanderlee.com/wp-content/plugins/sticky-block/dist/blocks.style.build.css?ver=1.11.1' type='text/css' media='all' />
+<style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='mkaz-code-syntax-prism-css-css' href='https://www.avanderlee.com/wp-content/themes/casper/assets/prism/prism.css?ver=1635438754' type='text/css' media='all' />
+<link rel='stylesheet' id='rss-retriever-css' href='https://www.avanderlee.com/wp-content/plugins/wp-rss-retriever/inc/css/rss-retriever.css?ver=1.6.10' type='text/css' media='all' />
+<link rel='stylesheet' id='ivory-search-styles-css' href='https://www.avanderlee.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.11' type='text/css' media='all' />
+<link rel='stylesheet' id='hollerbox-popups-css' href='https://www.avanderlee.com/wp-content/plugins/holler-box/assets/css/popups.css?ver=2.3.10.1' type='text/css' media='all' />
+<link rel='stylesheet' id='add-anchor-links-style-css' href='https://www.avanderlee.com/wp-content/plugins/add-anchor-links/assets/css/add-anchor-links.css?ver=1.0.2' type='text/css' media='all' />
+<link rel='stylesheet' id='casper-style-css' href='https://www.avanderlee.com/wp-content/themes/casper/style.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='swiftleestyles-css' href='https://www.avanderlee.com/wp-content/themes/casper/swiftlee-style.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='swiftlee-course-landingspage-styles-css' href='https://www.avanderlee.com/wp-content/themes/casper/course-landingspage-style.css?ver=1777296728' type='text/css' media='all' />
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/themes/casper/js/prism.js?ver=1766476932" id="modified-code-syntax-prism-js-js" defer="defer" data-wp-strategy="defer"></script>
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/plugins/stop-user-enumeration/frontend/js/frontend.js?ver=1766476932" id="stop-user-enumeration-js" defer="defer" data-wp-strategy="defer"></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" data-rocket-defer defer></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" data-rocket-defer defer></script>
+<link rel="https://api.w.org/" href="https://www.avanderlee.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.avanderlee.com/wp-json/wp/v2/posts/180235" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.avanderlee.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.8.5" />
+<link rel='shortlink' href='https://www.avanderlee.com/?p=180235' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.avanderlee.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fpreconcurrency-checking-swift%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.avanderlee.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fpreconcurrency-checking-swift%2F&#038;format=xml" />
+
+<!-- This site is using AdRotate Professional v5.14.2 to display their advertisements - https://ajdg.solutions/ -->
+<!-- AdRotate CSS -->
+<style type="text/css" media="screen">
+	.gotngnp { margin:0px; padding:0px; overflow:hidden; line-height:1; zoom:1; }
+	.gotngnp img { height:auto; }
+	.gotngnp-col { position:relative; float:left; }
+	.gotngnp-col:first-child { margin-left: 0; }
+	.gotngnp-col:last-child { margin-right: 0; }
+	.woocommerce-page .gotngnp, .bbpress-wrapper .gotngnp { margin: 20px auto; clear:both; }
+	@media only screen and (max-width: 480px) {
+		.gotngnp-col, .gotngnp-dyn, .gotngnp-single { width:100%; margin-left:0; margin-right:0; }
+		.woocommerce-page .gotngnp, .bbpress-wrapper .gotngnp { margin: 10px auto; }
+	}
+</style>
+<!-- /AdRotate CSS -->
+
+<style>[class*=" icon-oc-"],[class^=icon-oc-]{speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.icon-oc-one-com-white-32px-fill:before{content:"901"}.icon-oc-one-com:before{content:"900"}#one-com-icon,.toplevel_page_onecom-wp .wp-menu-image{speak:none;display:flex;align-items:center;justify-content:center;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.onecom-wp-admin-bar-item>a,.toplevel_page_onecom-wp>.wp-menu-name{font-size:16px;font-weight:400;line-height:1}.toplevel_page_onecom-wp>.wp-menu-name img{width:69px;height:9px;}.wp-submenu-wrap.wp-submenu>.wp-submenu-head>img{width:88px;height:auto}.onecom-wp-admin-bar-item>a img{height:7px!important}.onecom-wp-admin-bar-item>a img,.toplevel_page_onecom-wp>.wp-menu-name img{opacity:.8}.onecom-wp-admin-bar-item.hover>a img,.toplevel_page_onecom-wp.wp-has-current-submenu>.wp-menu-name img,li.opensub>a.toplevel_page_onecom-wp>.wp-menu-name img{opacity:1}#one-com-icon:before,.onecom-wp-admin-bar-item>a:before,.toplevel_page_onecom-wp>.wp-menu-image:before{content:'';position:static!important;background-color:rgba(240,245,250,.4);border-radius:102px;width:18px;height:18px;padding:0!important}.onecom-wp-admin-bar-item>a:before{width:14px;height:14px}.onecom-wp-admin-bar-item.hover>a:before,.toplevel_page_onecom-wp.opensub>a>.wp-menu-image:before,.toplevel_page_onecom-wp.wp-has-current-submenu>.wp-menu-image:before{background-color:#76b82a}.onecom-wp-admin-bar-item>a{display:inline-flex!important;align-items:center;justify-content:center}#one-com-logo-wrapper{font-size:4em}#one-com-icon{vertical-align:middle}.imagify-welcome{display:none !important;}</style><link rel="apple-touch-icon" sizes="180x180" href="/wp-content/uploads/fbrfg/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/wp-content/uploads/fbrfg/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/wp-content/uploads/fbrfg/favicon-16x16.png?v=2">
+<link rel="manifest" href="/wp-content/uploads/fbrfg/site.webmanifest?v=2">
+<link rel="mask-icon" href="/wp-content/uploads/fbrfg/safari-pinned-tab.svg?v=2" color="#ee4e3a">
+<link rel="shortcut icon" href="/wp-content/uploads/fbrfg/favicon.ico?v=2">
+<meta name="msapplication-TileColor" content="#ee4e3a">
+<meta name="msapplication-config" content="/wp-content/uploads/fbrfg/browserconfig.xml?v=2">
+<meta name="theme-color" content="#ffffff">		<style id="hollerbox-frontend-styles">
+
+            .no-click {
+                cursor: not-allowed;
+                /*pointer-events: none;*/
+            }
+
+					</style>
+		            <style id="wpp-loading-animation-styles">@-webkit-keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}@keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}.wpp-widget-block-placeholder,.wpp-shortcode-placeholder{margin:0 auto;width:60px;height:3px;background:#dd3737;background:linear-gradient(90deg,#dd3737 0%,#571313 10%,#dd3737 100%);background-size:200% auto;border-radius:3px;-webkit-animation:bgslide 1s infinite linear;animation:bgslide 1s infinite linear}</style>
+            		<script>
+			document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+		</script>
+		
+   	<style type="text/css">
+					.blog-title a, .blog-description, .social-icons a { color: #fafafa; }
+		
+								    .site-head { background-color: #ee4e3a; }
+		                
+		
+					a:hover, body .blog-title a:hover, body .social-icons a:hover { color: #ee4e3a; }
+							.main-navigation a { color: ; }
+		                        			.blog-logo img {
+				-webkit-border-radius: 50%;
+			    -moz-border-radius: 50%;
+			    border-radius: 50%;
+			}
+                			.blog-logo img {
+			    border: 3px solid white;
+			    -webkit-box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			    -moz-box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			    box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			}
+                			.site-head:after {
+			    display: none;
+			}
+            </style>
+    <script data-nowprocket>/* <![CDATA[ */window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }/* ]]> */</script><script defer data-nowprocket data-domain="avanderlee.com" data-api="/qwerty/abc" src="/qwerty/def"></script><script data-minify="1" defer data-cfasync="false" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/themes/casper/js/forms.js?ver=1766476932"></script>	<script type="text/javascript">
+	var _segq = _segq || [];
+	var _segs = _segs || {};
+	(function () {var dc = document.createElement('script');dc.type = 'text/javascript';dc.async = true;dc.src = '//segabc.avanderlee.com/tag/aEkjjq.js';var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(dc,s);})();
+	</script>
+    	<style type="text/css">
+			.site-title a,
+		.site-description {
+			color: #fafafa;
+		}
+		</style>
+				<style type="text/css">
+					</style>
+					<script id='ivory-search-js-extras'>
+			var IvoryAjaxVars = {"ajaxurl":"https:\/\/www.avanderlee.com\/wp-admin\/admin-ajax.php","ajax_nonce":"12387a4535"};
+							var IvorySearchVars = {"is_analytics_enabled":"1"};
+							</script>
+			<meta name="generator" content="WP Rocket 3.20.0.3" data-wpr-features="wpr_defer_js wpr_minify_js wpr_preconnect_external_domains wpr_oci wpr_image_dimensions wpr_desktop" /></head>
+
+<body class="wp-singular post-template-default single single-post postid-180235 single-format-standard wp-theme-casper casper">
+
+ 
+    <!-- <div class="giveaway-banner giveaway-banner-desktop">
+        <a href="https://www.avanderlee.com/giveaway-ioskonf-2026" target="_blank" onclick="plausible('Giveaway Banner');">Free iOSKonf ticket up for grabs, enter in 10 seconds. Go to the giveaway →</a>
+    </div>
+    <div class="giveaway-banner giveaway-banner-mobile">
+        <a href="https://www.avanderlee.com/giveaway-ioskonf-2026" target="_blank" onclick="plausible('Giveaway Banner');">Giveaway: Free iOSKonf ticket up for grabs.</a>
+    </div> -->
+    <header id="masthead" role="banner" class="site-head site-header" >
+                <nav id="site-navigation" class="main-navigation" role="navigation">
+            <div class="menu-main-menu-container"><ul id="menu-main-menu" class="menu"><li id="menu-item-202545" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-202545"><a href="https://courses.avanderlee.com">Courses</a></li>
+<li id="menu-item-202977" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-202977"><a href="https://swiftlee-weekly.com/join-for-free">Newsletter</a></li>
+<li id="menu-item-802" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-802"><a href="https://www.avanderlee.com/about/">About</a></li>
+<li id="menu-item-2028" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2028"><a href="https://www.avanderlee.com/sponsor/">Sponsorship</a></li>
+</ul></div>        </nav><!-- #site-navigation -->
+                            <!-- HOMEPAGE RENEWED LANDINGSPAGE (CENTERED TEXT ONLY) -->
+            <div  id="centered_header_container" class="header-container">
+                                        <a class="profile-picture blog-logo" href='https://www.avanderlee.com/' rel='home'><img fetchpriority="high" width="360" height="360" src='https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp' alt='SwiftLee'></a>
+                                <h2 class="blog-title"><a class="blog-logo" href=https://www.avanderlee.com/ rel="home">SwiftLee</a></h2>                
+                <!-- <h2>Swift is moving fast.</h2>
+                <h3>How do you stay current?</h3> -->
+                
+                <h2>The Swift Concurrency Playbook</h2>
+                <p class="header-description">A <strong>FREE 5-day email course</strong> revealing the <strong>5 biggest mistakes</strong> iOS developers make with async/await that lead to App Store rejections And migration projects taking months instead of days (even if you've been writing Swift for years)</p>
+
+                <div  class="newsletter_subscribe_form">
+                    <form action="https://app.kit.com/forms/8604816/subscriptions" method="POST" accept-charset="utf-8">
+                        <div class="form-fields">
+                            <input class="newsletter-email" type="email" name="email_address" placeholder="Your email address" required="">
+                            <input type="submit" value="Send me lesson #1"/>
+                        </div>
+                        <input type="hidden" name="source" value="regular-header" style="display:none">                        
+                    </form>
+                </div>
+                                <p class="form-caption">5 lessons | 100% free | For iOS developers</p>
+            </div>
+            </header><!-- #masthead -->
+<main  id="content" class="content" role="main">
+     
+    <div  class="rocketsim_upsell" data-dd-action-name="rocketsim_button_c">
+        <a href="https://www.rocketsim.app?utm_source=swiftlee&utm_medium=web&utm_campaign=rocketsim-sticky" target="_blank" data-dd-action-name="rocketsim_button" onclick="plausible('RocketSim Sticky Button');">
+            <img data-src="https://www.avanderlee.com/wp-content/themes/casper/img/rocketsim_icon.png" width="48" height="48" alt="Give your simulator superpowers" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 48px; --smush-placeholder-aspect-ratio: 48/48;" />
+            <p data-dd-action-name="rocketsim_button_p"><strong>RocketSim:</strong> An Essential Developer Tool<br/>as recommended by Apple</p>
+        </a>
+    </div>
+    
+    		<p id="breadcrumbs" class="breadcrumbs hentry"><span><span><a href="https://www.avanderlee.com/">SwiftLee</a></span> &gt; <span><a href="https://www.avanderlee.com/category/concurrency/">Concurrency</a></span> &gt; <span class="breadcrumb_last" aria-current="page">@preconcurrency: Incremental migration to concurrency checking</span></span></p>
+		
+			<article  id="post-180235" class="post-180235 post type-post status-publish format-standard hentry category-concurrency tag-swift">
+	<div  class="post-actions">
+		<a href="https://twitter.com/intent/tweet?via=twannl&hashtags=swiftlee,ios,swiftlang&url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fpreconcurrency-checking-swift%2F&text=%40preconcurrency%3A+Incremental+migration+to+concurrency+checking" title="Share on Twitter" class="social-share" aria-label="Share on Twitter" target="_blank" rel="nofollow noopener noreferrer">
+			<svg class="svgIcon-use" width="29" height="29">
+				<path d="M22.053 7.54a4.474 4.474 0 0 0-3.31-1.455 4.526 4.526 0 0 0-4.526 4.524c0 .35.04.7.082 1.05a12.9 12.9 0 0 1-9.3-4.77c-.39.69-.61 1.46-.65 2.26.03 1.6.83 2.99 2.02 3.79-.72-.02-1.41-.22-2.02-.57-.01.02-.01.04 0 .08-.01 2.17 1.55 4 3.63 4.44-.39.08-.79.13-1.21.16-.28-.03-.57-.05-.81-.08.54 1.77 2.21 3.08 4.2 3.15a9.564 9.564 0 0 1-5.66 1.94c-.34-.03-.7-.06-1.05-.08 2 1.27 4.38 2.02 6.94 2.02 8.31 0 12.86-6.9 12.84-12.85.02-.24.01-.43 0-.65.89-.62 1.65-1.42 2.26-2.34-.82.38-1.69.62-2.59.72a4.37 4.37 0 0 0 1.94-2.51c-.84.53-1.81.9-2.83 1.13z"></path>
+			</svg>
+		</a>
+		<a href="https://www.linkedin.com/feed/?shareActive=true&text=%40preconcurrency%3A+Incremental+migration+to+concurrency+checking+by+%40Antoine+van+der+Lee%3A%0A%0Ahttps%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fpreconcurrency-checking-swift%2F" title="Share on LinkedIn" class="social-share" aria-label="Share on LinkedIn" target="_blank" rel="nofollow noopener noreferrer">
+			<svg height="23" width="23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 382 382" xml:space="preserve">
+				<g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+				<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+				<g id="SVGRepo_iconCarrier"> 
+					<path d="M347.445,0H34.555C15.471,0,0,15.471,0,34.555v312.889C0,366.529,15.471,382,34.555,382h312.889 C366.529,382,382,366.529,382,347.444V34.555C382,15.471,366.529,0,347.445,0z M118.207,329.844c0,5.554-4.502,10.056-10.056,10.056 H65.345c-5.554,0-10.056-4.502-10.056-10.056V150.403c0-5.554,4.502-10.056,10.056-10.056h42.806 c5.554,0,10.056,4.502,10.056,10.056V329.844z M86.748,123.432c-22.459,0-40.666-18.207-40.666-40.666S64.289,42.1,86.748,42.1 s40.666,18.207,40.666,40.666S109.208,123.432,86.748,123.432z M341.91,330.654c0,5.106-4.14,9.246-9.246,9.246H286.73 c-5.106,0-9.246-4.14-9.246-9.246v-84.168c0-12.556,3.683-55.021-32.813-55.021c-28.309,0-34.051,29.066-35.204,42.11v97.079 c0,5.106-4.139,9.246-9.246,9.246h-44.426c-5.106,0-9.246-4.14-9.246-9.246V149.593c0-5.106,4.14-9.246,9.246-9.246h44.426 c5.106,0,9.246,4.14,9.246,9.246v15.655c10.497-15.753,26.097-27.912,59.312-27.912c73.552,0,73.131,68.716,73.131,106.472 L341.91,330.654L341.91,330.654z">
+					</path> 
+				</g>	
+			</svg>
+		</a>
+	</div>
+	<div  class="article-table-of-contents">
+		<div id="ez-toc-container" class="ez-toc-v2_0_75 counter-hierarchy ez-toc-counter ez-toc-transparent ez-toc-container-direction">
+<div class="ez-toc-title-container"><p class="ez-toc-title" style="cursor:inherit">In this article</p>
+</div><nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="#what-is-the-preconcurrency-attribute" >What is the @preconcurrency attribute?</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="#the-risks-of-using-preconcurrency" >The risks of using @preconcurrency</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="#should-i-import-all-3rd-party-libraries-using-preconcurrency" >Should I import all 3rd party libraries using @preconcurrency?</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-4" href="#revisiting-pre-concurrency-imports-regularly" >Revisiting pre-concurrency imports regularly</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-5" href="#continuing-your-journey-into-swift-concurrency" >Continuing your journey into Swift Concurrency</a></li></ul></nav></div>
+		
+			<a class="orange-bordered-arrow-button"
+			href="https://www.swiftconcurrencycourse.com?utm_source=swiftlee&amp;utm_medium=blog&amp;utm_campaign=article-toc"
+			title="Learn more about Swift Concurrency using this in-depth course."
+			target="_blank">
+				Swift Concurrency Course
+			</a>
+
+			</div>
+    <header  class="post-header">
+                	<span class="post-meta">
+        	    <span class="terms"><a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> </span><span class="posted-on"><a href="https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/" rel="bookmark"><time class="entry-date published" datetime="2023-10-10T09:12:09+02:00">Oct 10, 2023</time><time class="updated" datetime="2023-10-10T09:12:12+02:00">Oct 10, 2023</time></a></span><span class="span-reading-time rt-reading-time"><span class="rt-label rt-prefix">&nbsp;&nbsp;&bull;&nbsp;</span> <span class="rt-time"> 3</span> <span class="rt-label rt-postfix">min read</span></span>        	</span>
+		        <h1 class="post-title"><a href="https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/" rel="bookmark">@preconcurrency: Incremental migration to concurrency checking</a></h1>
+        
+    </header>
+    		<section  class="post-content">
+		    
+<p>The @preconcurrency attribute is part of the tools that help you incrementally migrate to strict concurrency checking. When async/await was introduced by Apple, we were writing non-structured asynchronous code, mainly using closures. On our road to Swift 6, we must prepare our projects for strict concurrency checks done by the compiler. The <a href="https://github.com/apple/swift-evolution/blob/main/proposals/0337-support-incremental-migration-to-concurrency-checking.md" target="_blank" rel="noreferrer noopener">SE-0337 proposal</a> makes it possible to migrate incrementally.
+
+
+
+<p>Before diving into the details about the attribute, I encourage you to read the following articles:<div class="gotngnp gotngnp-1"><div class="gotngnp-single aotngnp-154"><span class="swiftlee-ad"><span class="sponsor-title"><a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Stop waiting. Start shipping.</a></span><span class="sponsor-content">Shared runners, queued jobs, throttled Xcode builds — CI shouldn’t slow you down. Flow Swiss gives you dedicated Apple Silicon machines, yours alone. No noisy neighbors, no limits — just raw Mac mini and Mac Studio performance in the cloud, ready in seconds. New Xcode dropped? You’re ready day one. <a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Learn more</a>.</span><img class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload=" plausible('Ad Impression', {props: {partner: 'Flow Swiss AG'}});" /></div></div>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://www.avanderlee.com/concurrency/swift-6-preparing-your-xcode-projects/">Swift 6: Preparing your Xcode projects for the future</a></li>
+
+
+
+<li><a href="https://www.avanderlee.com/swift/async-await/">Async await in Swift explained with code examples</a></li>
+
+
+
+<li><a href="https://www.avanderlee.com/swift/sendable-protocol-closures/">Sendable and @Sendable closures explained with code examples</a></li>
+</ul>
+
+
+
+<p>Those articles introduce you to Swift Concurrency and help you better understand why we need to think about managing pre-concurrency code.
+
+
+
+<h2 class="wp-block-heading" id="h-what-is-the-preconcurrency-attribute"><a href="#what-is-the-preconcurrency-attribute" aria-hidden="true" class="aal_anchor" id="what-is-the-preconcurrency-attribute"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>What is the @preconcurrency attribute?</h2>
+
+
+
+<p>Like <a href="https://www.avanderlee.com/swift/sendable-protocol-closures/#how-to-use-the-sendable-protocol">@unchecked Sendable</a>, the @preconcurrency attribute helps you silence concurrency-related warnings without implementing Sendable conformance. While updating your codebase to make use of the latest concurrency changes, you might have been running into the following warning:
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p>Add &#8216;@preconcurrency&#8217; to suppress &#8216;Sendable&#8217;-related warnings from module &#8216;&lt;some module>&#8217;
+</blockquote>
+
+
+
+<p>The Xcode compiler recognizes 3rd-party modules that are not in your control. In other words, libraries that you can&#8217;t easily migrate to work with Swift Concurrency. In those cases, you can suppress warnings triggered from those libraries by using the @preconcurrency attribute before an import:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">@preconcurrency import Auth0</code></pre>
+
+
+
+<p>The compiler will no longer trigger warnings related to code from this specific library. While adding the attribute and getting rid of many warnings is easy, it&#8217;s essential to understand the risks you take.
+
+
+
+
+	<div class="article-inline-container">
+		<div class="inline-image">
+			<img fetchpriority="high" decoding="async" width="500" height="500" src="https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-500x500.png.webp" alt="FREE 5-day email course: The Swift Concurrency Playbook by Antoine van der Lee" class="wp-image-203174" srcset="https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-500x500.png.webp 500w, https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-800x800.png.webp 800w, https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-768x768.png.webp 768w, https://www.avanderlee.com/wp-content/uploads/2025/09/tscp-cover.png 1024w" sizes="(max-width: 500px) 100vw, 500px">
+		</div>
+		<div class="inline-text">
+			<p class="inline-container-title">FREE 5-Day Email Course: The Swift Concurrency Playbook
+			<p class="inline-container-description">A <strong>FREE 5-day email course</strong> revealing the <strong>5 biggest mistakes</strong> iOS developers make with with async/await that lead to App Store rejections And migration projects taking months instead of days (even if you've been writing Swift for years)
+		
+			<div class="inline-container-footer">
+				<a class="inline-container-button plausible-event-name=Go+To+Concurrency+Playbook" href="https://www.swiftconcurrencyplaybook.com?utm_source=swiftlee&utm_medium=article&utm_campaign=inline-banner&source=swiftlee&ref=swiftlee-inline-banner" target="_blank">Get the Course</a>
+			</div>
+		</div>
+	</div><img decoding="async" class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="plausible('Inline Concurrency Playbook Banner Impression');"><h2 class="wp-block-heading" id="h-the-risks-of-using-preconcurrency"><a href="#the-risks-of-using-preconcurrency" aria-hidden="true" class="aal_anchor" id="the-risks-of-using-preconcurrency"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>The risks of using @preconcurrency</h2>
+
+
+
+<p>In an ideal world, there should be no risks when adding the @preconcurrency attribute. If the library owners did a good job, all their code is thread-safe, and they prevented <a href="https://www.avanderlee.com/swift/race-condition-vs-data-race/">data races</a> by synchronizing access.
+
+
+
+<p>However, it could also be that none of the code is thread-safe. Usually, we would be warned by the compiler due to missing Sendable conformance:
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p>Capture of ‘highlight’ with non-sendable type ‘SWHighlight?’ in a <code>@Sendable</code> closure
+</blockquote>
+
+
+
+<p>These warnings will no longer be triggered since we marked the library as a pre-concurrency import. You are taking ownership of ensuring thread-safe code. Keep this in mind when adding the attribute and try to see if an alternative solution is available, like updating the dependency to a newer version that possibly supports concurrency.
+
+
+
+<h2 class="wp-block-heading" id="h-should-i-import-all-3rd-party-libraries-using-preconcurrency"><a href="#should-i-import-all-3rd-party-libraries-using-preconcurrency" aria-hidden="true" class="aal_anchor" id="should-i-import-all-3rd-party-libraries-using-preconcurrency"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Should I import all 3rd party libraries using @preconcurrency?</h2>
+
+
+
+<p>Importing all 3rd party libraries using the @preconcurrency attribute by default might be tempting. However, if there&#8217;s no need to import a library to prevent concurrency warnings, it&#8217;s better not to do it. The compiler will warn you if you&#8217;ve imported a library using the attribute for no reason:
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p>&#8216;@preconcurrency&#8217; attribute on module &#8216;Alamofire&#8217; is unused
+</blockquote>
+
+
+
+<p>By not using the attribute and keeping the warnings visible, you allow yourself to revisit the code in the future when a fix from the 3rd party maintainer might be available. Suppressing the warnings can feel like a great solution today, but it will also hide possibly vulnerable code in your project.
+
+
+
+<h2 class="wp-block-heading" id="h-revisiting-pre-concurrency-imports-regularly"><a href="#revisiting-pre-concurrency-imports-regularly" aria-hidden="true" class="aal_anchor" id="revisiting-pre-concurrency-imports-regularly"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Revisiting pre-concurrency imports regularly</h2>
+
+
+
+<p>If you decide to use the @preconcurrency import, planning a revisit of your code is essential. Once the library maintainers add support for concurrency, you can remove the attribute and see whether new warnings appear in your code that you need to fix. Any <code>Sendable</code>-related failures involving that module will no longer suggest the @preconcurrency import and will result in errors once using Swift 6.
+
+
+
+<h2 class="wp-block-heading" id="h-continuing-your-journey-into-swift-concurrency"><a href="#continuing-your-journey-into-swift-concurrency" aria-hidden="true" class="aal_anchor" id="continuing-your-journey-into-swift-concurrency"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Continuing your journey into Swift Concurrency</h2>
+
+
+
+<p>The concurrency changes are more than imports and include many new features you can benefit from in your code. Now that you&#8217;ve learned about pre-concurrency maintenance, it&#8217;s time to dive into other concurrency features:
+
+
+<ul class="lcp_catlist" id="lcp_instance_0"><li><a href="https://www.avanderlee.com/concurrency/immediate-tasks-in-swift-concurrency-explained/">Immediate tasks in Swift Concurrency explained</a></li><li><a href="https://www.avanderlee.com/ai-development/agent-skills-replacing-agents-md-with-reusable-ai-knowledge/">Agent Skills explained: Replacing AGENTS.md with reusable AI knowledge</a></li><li><a href="https://www.avanderlee.com/concurrency/9-months-of-a-swift-concurrency-course/">9 months of a Swift Concurrency Course</a></li><li><a href="https://www.avanderlee.com/concurrency/approachable-concurrency-in-swift-6-2-a-clear-guide/">Approachable Concurrency in Swift 6.2: A Clear Guide</a></li><li><a href="https://www.avanderlee.com/concurrency/mainactormessage-asyncmessage-concurrency-safe-notifications/">MainActorMessage &amp; AsyncMessage: Concurrency-safe notifications</a></li><li><a href="https://www.avanderlee.com/concurrency/swift-migration-tooling-upcoming-swift-features/">Why Swift Migration Tooling Matters</a></li><li><a href="https://www.avanderlee.com/concurrency/the-5-biggest-mistakes-ios-developers-make-with-async-await/">The 5 biggest mistakes iOS Developers make with async/await</a></li><li><a href="https://www.avanderlee.com/swift/async-await/">Async await in Swift explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/global-actor/">Global actor in Swift Concurrency explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/combine-and-swift-concurrency-a-threading-risk/">Combine and Swift Concurrency: A threading risk</a></li><li><a href="https://www.avanderlee.com/concurrency/threads-vs-tasks-in-swift-concurrency/">Threads vs. Tasks in Swift Concurrency</a></li><li><a href="https://www.avanderlee.com/concurrency/modern-swift-lock-mutex-the-synchronization-framework/">Modern Swift Lock: Mutex &amp; the Synchronization Framework</a></li><li><a href="https://www.avanderlee.com/swift/swift-concurrency-course-tutorial-book/">Swift Concurrency &amp; Swift 6 Course (Launch offer)</a></li><li><a href="https://www.avanderlee.com/concurrency/default-actor-isolation-in-swift-6-2/">Default Actor Isolation in Swift 6.2</a></li><li><a href="https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/">@concurrent explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/swift-6-2-concurrency-changes/">Swift 6.2: A first look at how it&#8217;s changing Concurrency</a></li><li><a href="https://www.avanderlee.com/swift/what-is-structured-concurrency/">What is Structured Concurrency?</a></li><li><a href="https://www.avanderlee.com/concurrency/task-sleep-vs-yield-differences/">Task.sleep() vs. Task.yield(): The differences explained</a></li><li><a href="https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/">Swift 6: What’s New and How to Migrate</a></li><li><a href="https://www.avanderlee.com/swift/mainactor-dispatch-main-thread/">MainActor usage in Swift explained to dispatch to the main thread</a></li><li><a href="https://www.avanderlee.com/concurrency/urlsession-async-await-network-requests-in-swift/">How to Use URLSession with Async/Await for Network Requests in Swift</a></li><li><a href="https://www.avanderlee.com/concurrency/concurrency-safe-global-variables-to-prevent-data-races/">Concurrency-safe global variables to prevent data races</a></li><li><a href="https://www.avanderlee.com/concurrency/unit-testing-async-await/">Unit testing async/await Swift code</a></li><li><a href="https://www.avanderlee.com/concurrency/thread-dispatching-actor-execution/">Thread dispatching and Actors: understanding execution</a></li><li class="current"><a href="https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/">@preconcurrency: Incremental migration to concurrency checking</a></li><li><a href="https://www.avanderlee.com/concurrency/detached-tasks/">Detached Tasks in Swift explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/task-groups-in-swift/">Task Groups in Swift explained with code examples</a></li><li><a href="https://www.avanderlee.com/swift/sendable-protocol-closures/">Sendable and @Sendable closures explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/asyncsequence/">AsyncSequence explained with Code Examples</a></li><li><a href="https://www.avanderlee.com/swift/asyncthrowingstream-asyncstream/">AsyncThrowingStream and AsyncStream explained with code examples</a></li><li><a href="https://www.avanderlee.com/concurrency/tasks/">Tasks in Swift explained with code examples</a></li><li><a href="https://www.avanderlee.com/swift/nonisolated-isolated/">Nonisolated and isolated keywords: Understanding Actor isolation</a></li><li><a href="https://www.avanderlee.com/swift/async-let-asynchronous-functions-in-parallel/">Async let explained: call async functions in parallel</a></li><li><a href="https://www.avanderlee.com/swift/actors/">Actors in Swift: how to use and prevent data races</a></li></ul>
+
+
+
+<div class="gotngnp gotngnp-1"><div class="gotngnp-single aotngnp-154"><span class="swiftlee-ad"><span class="sponsor-title"><a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Stop waiting. Start shipping.</a></span><span class="sponsor-content">Shared runners, queued jobs, throttled Xcode builds — CI shouldn’t slow you down. Flow Swiss gives you dedicated Apple Silicon machines, yours alone. No noisy neighbors, no limits — just raw Mac mini and Mac Studio performance in the cloud, ready in seconds. New Xcode dropped? You’re ready day one. <a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Learn more</a>.</span><img decoding="async" class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload=" plausible('Ad Impression', {props: {partner: 'Flow Swiss AG'}});" /></div></div><h3 class="wp-block-heading" id="h-conclusion"><a href="#conclusion" aria-hidden="true" class="aal_anchor" id="conclusion"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Conclusion</h3>
+
+
+
+<p>The @preconcurrency attribute works excellently to temporarily suppress warnings for libraries that are out of your control. It&#8217;s essential to be aware of the risks it brings since you&#8217;ll no longer get Sendable-related warnings. You should plan a revisit of your pre-concurrency imports to make sure you&#8217;re updating your code once a concurrency-supporting alternative becomes available.
+
+
+
+<p>If you like to learn more tips on Swift, check out the&nbsp;<a href="https://www.avanderlee.com/category/swift/">Swift category page</a>. Feel free to&nbsp;<a href="/cdn-cgi/l/email-protection#b7d4d8d9c3d6d4c3f7d6c1d6d9d3d2c5dbd2d299d4d8da">contact me</a>&nbsp;or tweet me on&nbsp;Twitter&nbsp;if you have any additional suggestions or feedback.
+
+
+
+<p>Thanks!
+		    			<div  class="clear">&nbsp;</div>
+		</section>
+			<!--<div class="swiftlee-jobs-rss">
+		<h3>Featured SwiftLee Jobs</h3>
+		<div class="draftboard-jobs">
+			<div class="wp-rss-aggregator wpra-list-template">
+				<ul class="wpra-item-list rss-aggregator ">
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/wJrDDWo1E" target="_blank" rel="nofollow" class="">Lead Software Engineer @ M7 Health • $105K - $185K</a>
+					</li>
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/pDHmbO" target="_blank" rel="nofollow" class="">Test Automation Lead, Engineering Productivity @ Ordergroove • $140K - $170K</a>
+					</li>
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/LDYe0FVqe" target="_blank" rel="nofollow" class="">Mobile Product Manager @ Tap</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		
+			</div>-->
+	<footer  class="post-footer">
+
+	    <section class="author">
+	    	<img data-src='https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp' alt="Antoine van der Lee" class="avatar avatar-100 photo lazyload" height="100" width="100" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" style="--smush-placeholder-width: 100px; --smush-placeholder-aspect-ratio: 100/100;">
+	    	<!-- <img alt='' data-src='https://secure.gravatar.com/avatar/32fd4c4ef3a248702e4154514e6cdc39c34cd500ca7ff6b10709c21ae59238f2?s=100&#038;d=mm&#038;r=g' data-srcset='https://secure.gravatar.com/avatar/32fd4c4ef3a248702e4154514e6cdc39c34cd500ca7ff6b10709c21ae59238f2?s=200&#038;d=mm&#038;r=g 2x' class='avatar avatar-100 photo lazyload' height='100' width='100' decoding='async' src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==' style='--smush-placeholder-width: 100px; --smush-placeholder-aspect-ratio: 100/100;' /> -->
+	    	<p class="author-subtitle">Written by</p>
+	        <h4><a href="https://www.avanderlee.com" title="Visit Antoine van der Lee&#8217;s website" rel="author external">Antoine van der Lee</a></h4>
+	        <p class="author-description">iOS Developer since 2010, former Staff iOS Engineer at <a href="https://www.wetransfer.com" target="_blank" rel="noopener noreferrer">WeTransfer</a> and currently full-time Indie Developer & Founder at SwiftLee. Writing a new blog post every week related to Swift, iOS and Xcode. Regular speaker and workshop host.</p>
+			<div class="author-follow-links">
+				<div class="links-subtitle"><p>Follow me on:</p></div>
+				<div class="link-buttons">
+					<a href="https://www.youtube.com/@avanderlee?sub_confirmation=1" class="plausible-event-name=Go+To+YouTube">YouTube</a>
+					<a href="https://www.linkedin.com/in/ajvanderlee" class="plausible-event-name=Go+To+LinkedIn" target="_blank">LinkedIn</a>
+					<a href="https://twitter.com/intent/user?original_referer=https%3A%2F%2Fwww.avanderlee.com&region=count_link&screen_name=twannl&tw_p=followbutton" target="_blank">Twitter/X</a>
+				</div>
+	    	</div>
+			<span class="going-indie-promo">
+				<p class="author-subtitle">Are you ready to</p>
+				<h4>Turn your side projects into independence?</h4>
+				<p>
+				Learn my proven steps to transform your passion into profit.
+				</p>
+				<div class="author-follow-links">
+					<div class="link-buttons">
+						<a href="https://www.going-indie.com?utm_source=swiftlee&utm_medium=article_footer&utm_campaign=author_section" target="_blank">Going Indie Course</a>
+						<a href="https://podcast.going-indie.com?utm_source=swiftlee&utm_medium=article_footer&utm_campaign=author_section" target="_blank">Going Indie Podcast</a>
+					</div>
+				</div>
+			</span>
+			<div class="clear">&nbsp;</div>
+	    </section>
+	</footer>
+
+	<!-- <div class='onesignal-customlink-container'></div> -->
+</article><!-- #post-## -->
+
+				<nav class="pagination navigation post-navigation" role="navigation">
+		<div class="nav-links">
+			<div class="older-posts"><a href="https://www.avanderlee.com/workflow/minimum-ios-version/" rel="prev">Picking your minimum iOS version to support <span class="meta-nav">&rarr;</span></a></div>				<div class="page-number">&bull;</div>
+				<div class="newer-posts"><a href="https://www.avanderlee.com/concurrency/thread-dispatching-actor-execution/" rel="next"><span class="meta-nav">&larr;</span> Thread dispatching and Actors: understanding execution</a></div>		</div><!-- .nav-links -->
+	</nav><!-- .navigation -->
+	
+			
+		
+
+	<div  id="secondary" class="widget-area" role="complementary">
+		<aside id="similar_posts_widget" class="widget widget_rrm_similar_posts"><h3 class="widget-title">Other also read</h3><div class="pt-cv-wrapper">    <div class="pt-cv-view pt-cv-grid pt-cv-colsys">       <div data-id="pt-cv-page-1" class="pt-cv-page" data-cvc="3"><div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/swift/swift-concurrency-course-tutorial-book/" class="_self" target="_self">Swift Concurrency &amp; Swift 6 Course (Launch offer)</a></h3>
+               <div class="pt-cv-content">
+A Swift Concurrency Course that helps you learn all the fundamentals of Swift Concurrency and migrate your projects smoothly to ...<br><a href="https://www.avanderlee.com/swift/swift-concurrency-course-tutorial-book/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Jul 08, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> <a href="https://www.avanderlee.com/category/swift/" title="View all posts in Swift" rel="category tag" class="pt-cv-tax-swift">Swift</a> </span></div>
+            </div>
+         </div>
+
+<div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/" class="_self" target="_self">@concurrent explained with code examples</a></h3>
+               <div class="pt-cv-content">
+Swift 6.2 introduced many changes during WWDC 2025, including a new @concurrent attribute we need when working with Swift Concurrency. ...<br><a href="https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Jun 10, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> <a href="https://www.avanderlee.com/category/swift/" title="View all posts in Swift" rel="category tag" class="pt-cv-tax-swift">Swift</a> </span></div>
+            </div>
+         </div>
+
+<div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/swift/async-await/" class="_self" target="_self">Async await in Swift explained with code examples</a></h3>
+               <div class="pt-cv-content">
+Async await is part of the new structured concurrency changes that arrived in Swift 5.5 during WWDC 2021. Concurrency in ...<br><a href="https://www.avanderlee.com/swift/async-await/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Aug 11, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> <a href="https://www.avanderlee.com/category/swift/" title="View all posts in Swift" rel="category tag" class="pt-cv-tax-swift">Swift</a> </span></div>
+            </div>
+         </div>
+</div></div></div><!-- Similar Posts took 115.306 ms --></aside><aside id="block-2" class="widget widget_block"><p>
+
+<div id="sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3" 
+	 class="sb_youtube sby_layout_grid sby_col_3 sby_mob_col_1 sby_palette_inherit  sby_width_resp" 
+	data-feedid="sby_UCbIuxA6M-Q9AtKgQJy3zNHg#3" 
+	data-shortcode-atts="{&quot;feed&quot;:&quot;3&quot;}" 
+	data-cols="3" 
+	data-colsmobile="1" 
+	data-num="3" 
+	data-nummobile="3" 
+	data-channel-subscribers="2.8K subscribers"	data-subscribe-btn="1" 
+	data-subscribe-btn-text="Subscribe" 
+	data_channel_header_colors ="{&quot;channelName&quot;:&quot;&quot;,&quot;subscribeCount&quot;:&quot;&quot;,&quot;buttonBackground&quot;:&quot;&quot;,&quot;buttonText&quot;:&quot;&quot;}"
+	 data-options="{&quot;cta&quot;:{&quot;type&quot;:&quot;related&quot;,&quot;defaultPosts&quot;:[{&quot;videoID&quot;:&quot;Y5bd6FHA3K4&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;Using AI Agents to Optimize Network Requests&quot;},{&quot;videoID&quot;:&quot;3LlGj6oVi7A&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more&quot;},{&quot;videoID&quot;:&quot;sie43RJxcJ4&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;I Built an AI App \u2014 Google Rejected It Twice&quot;}],&quot;defaultLink&quot;:&quot;&quot;,&quot;defaultText&quot;:&quot;Learn More&quot;,&quot;openType&quot;:&quot;same&quot;,&quot;color&quot;:&quot;&quot;,&quot;textColor&quot;:&quot;&quot;},&quot;descriptionlength&quot;:150}" data-sby-flags="resizeDisable" data-postid="180235" data-sby-supports-lightbox="1" 
+	 data-videocardlayout="vertical" 
+>
+	        <div class="sby_items_wrap" style="padding: 0px;">
+		<div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLlk1YmQ2RkhBM0s0" data-date="1776157289" data-video-id="Y5bd6FHA3K4" data-video-title="Using AI Agents to Optimize Network Requests" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=Y5bd6FHA3K4" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/Y5bd6FHA3K4/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/sddefault.jpg&quot;}" data-video-id="Y5bd6FHA3K4"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=Y5bd6FHA3K4" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="Ever had a network request fail right when you need it most?&lt;br /&gt;
+&lt;br /&gt;
+In this video, I walk you through how I built always-on network monitoring into RocketSim so you can debug issues without relying on tools like Charles Proxy.&lt;br /&gt;
+&lt;br /&gt;
+You will learn how to:&lt;br /&gt;
+- Capture network requests automatically in the background&lt;br /&gt;
+- Debug failures without slowing down your app&lt;br /&gt;
+- Inspect JSON responses, headers, and metrics instantly&lt;br /&gt;
+- Export clean network data for teammates or AI tools&lt;br /&gt;
+- Use AI to analyze performance, overfetching, and bottlenecks&lt;br /&gt;
+&lt;br /&gt;
+This is the workflow I wish I had earlier in my career, and it can seriously improve how you debug and optimize your apps.&lt;br /&gt;
+&lt;br /&gt;
+If you are an iOS developer looking to move faster and build more reliable apps, this video is for you.&lt;br /&gt;
+&lt;br /&gt;
+Like and subscribe for more deep dives into iOS development, RocketSim, and AI-powered workflows.&lt;br /&gt;
+&lt;br /&gt;
+CHAPTERS&lt;br /&gt;
+&lt;br /&gt;
+0:00 - The problem with network failures&lt;br /&gt;
+0:20 - RocketSim network monitoring overview&lt;br /&gt;
+1:22 - Setting up RocketSim Connect in your app&lt;br /&gt;
+2:00 - Inspecting requests and debugging issues&lt;br /&gt;
+4:51 - Using AI to analyze performance and optimize&lt;br /&gt;
+&lt;br /&gt;
+Get RocketSim on the Mac App Store and start debugging smarter:&lt;br /&gt;
+www.rocketsim.app&lt;br /&gt;
+&lt;br /&gt;
+About Me&lt;br /&gt;
+&lt;br /&gt;
+I’m Antoine van der Lee — Swift developer, indie founder, and educator.&lt;br /&gt;
+I create in-depth content about Swift, Swift Concurrency, AI-assisted development, and building profitable apps as an indie developer.&lt;br /&gt;
+&lt;br /&gt;
+I run:&lt;br /&gt;
+- SwiftLee – articles read by Swift developers worldwide&lt;br /&gt;
+- SwiftLee Weekly – a weekly newsletter for Swift developers&lt;br /&gt;
+- RocketSim – a Mac developer tool app to speed up iOS development&lt;br /&gt;
+- Advanced Swift courses, including Swift Concurrency&lt;br /&gt;
+&lt;br /&gt;
+Subscribe for practical, senior-level Swift content focused on real-world apps and long-term maintainability.&lt;br /&gt;
+&lt;br /&gt;
+#AgentSkills #CursorAI #iosdevelopment #SwiftUI #AIForDevelopers" data-video-title="Using AI Agents to Optimize Network Requests" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1776157289" data-formatted-published-date="Apr 14, 2026 11:01 am" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="Ever had a network request fail right when you need it most?
+
+In this video, I walk you through how I built always-on network monitoring into RocketSim so you can debug issues without relying on tools like Charles Proxy.
+
+You will learn how to:
+- Capture network requests automatically in the background
+- Debug failures without slowing down your app
+- Inspect JSON responses, headers, and metrics instantly
+- Export clean network data for teammates or AI tools
+- Use AI to analyze performance, overfetching, and bottlenecks
+
+This is the workflow I wish I had earlier in my career, and it can seriously improve how you debug and optimize your apps.
+
+If you are an iOS developer looking to move faster and build more reliable apps, this video is for you.
+
+Like and subscribe for more deep dives into iOS development, RocketSim, and AI-powered workflows.
+
+CHAPTERS
+
+0:00 - The problem with network failures
+0:20 - RocketSim network monitoring overview
+1:22 - Setting up RocketSim Connect in your app
+2:00 - Inspecting requests and debugging issues
+4:51 - Using AI to analyze performance and optimize
+
+Get RocketSim on the Mac App Store and start debugging smarter:
+www.rocketsim.app
+
+About Me
+
+I’m Antoine van der Lee — Swift developer, indie founder, and educator.
+I create in-depth content about Swift, Swift Concurrency, AI-assisted development, and building profitable apps as an indie developer.
+
+I run:
+- SwiftLee – articles read by Swift developers worldwide
+- SwiftLee Weekly – a weekly newsletter for Swift developers
+- RocketSim – a Mac developer tool app to speed up iOS development
+- Advanced Swift courses, including Swift Concurrency
+
+Subscribe for practical, senior-level Swift content focused on real-world apps and long-term maintainability.
+
+#AgentSkills #CursorAI #iosdevelopment #SwiftUI #AIForDevelopers" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >Using AI Agents to Optimize Network Requests</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLlk1YmQ2RkhBM0s0</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">Using AI Agents to Optimize Network Requests</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div><div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLjNMbEdqNm9WaTdB" data-date="1775650101" data-video-id="3LlGj6oVi7A" data-video-title="Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=3LlGj6oVi7A" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/3LlGj6oVi7A/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/sddefault.jpg&quot;}" data-video-id="3LlGj6oVi7A"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=3LlGj6oVi7A" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="You’ve built an amazing app… but how do you show it off?&lt;br /&gt;
+&lt;br /&gt;
+In this video, we dive into RocketSim’s powerful capturing capabilities — the easiest way to create beautiful screenshots and videos directly from the Xcode Simulator.&lt;br /&gt;
+&lt;br /&gt;
+With RocketSim, you can:&lt;br /&gt;
+- 📱 Add custom device bezels and backgrounds&lt;br /&gt;
+- 🎥 Record high-quality videos (up to 120 FPS)&lt;br /&gt;
+- 👆 Show touch interactions for better demos&lt;br /&gt;
+- 🎙️ Capture microphone and audio&lt;br /&gt;
+- ⚙️ Optimize screenshots &amp; videos for App Store Connect&lt;br /&gt;
+- ✨ Instantly edit and customize captures after recording&lt;br /&gt;
+&lt;br /&gt;
+Whether you’re sharing your app with users, teammates, or preparing assets for the App Store, RocketSim makes the process fast, flexible, and professional.&lt;br /&gt;
+&lt;br /&gt;
+👉 Try it yourself: https://www.rocketsim.app" data-video-title="Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1775650101" data-formatted-published-date="Apr 08, 2026 2:08 pm" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="You’ve built an amazing app… but how do you show it off?
+
+In this video, we dive into RocketSim’s powerful capturing capabilities — the easiest way to create beautiful screenshots and videos directly from the Xcode Simulator.
+
+With RocketSim, you can:
+- 📱 Add custom device bezels and backgrounds
+- 🎥 Record high-quality videos (up to 120 FPS)
+- 👆 Show touch interactions for better demos
+- 🎙️ Capture microphone and audio
+- ⚙️ Optimize screenshots &amp; videos for App Store Connect
+- ✨ Instantly edit and customize captures after recording
+
+Whether you’re sharing your app with users, teammates, or preparing assets for the App Store, RocketSim makes the process fast, flexible, and professional.
+
+👉 Try it yourself: https://www.rocketsim.app" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLjNMbEdqNm9WaTdB</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div><div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLnNpZTQzUkp4Y0o0" data-date="1768919665" data-video-id="sie43RJxcJ4" data-video-title="I Built an AI App — Google Rejected It Twice" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=sie43RJxcJ4" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/sie43RJxcJ4/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/sddefault.jpg&quot;}" data-video-id="sie43RJxcJ4"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=sie43RJxcJ4" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="I thought AI agents would massively speed up development. Instead, Google rejected my app twice — and I nearly killed the idea.&lt;br /&gt;
+&lt;br /&gt;
+I went all-in on AI agents, expecting them to speed up development and help me ship faster.&lt;br /&gt;
+Instead, I ran headfirst into platform limits, approval processes, and one rejection that almost made this app impossible to build.&lt;br /&gt;
+&lt;br /&gt;
+In this video, I walk through what actually happened while building an AI-powered app:&lt;br /&gt;
+ • Why moving fast with AI created hidden tech debt&lt;br /&gt;
+ • How platform rules (Google + Apple) quietly shaped the product&lt;br /&gt;
+ • Why my original app name and domain got rejected&lt;br /&gt;
+ • The moment I thought I had to throw the entire idea away&lt;br /&gt;
+ • And the breakthrough that allowed the app to survive&lt;br /&gt;
+&lt;br /&gt;
+This is a real, unfiltered look at building AI products on top of platforms you don’t control — and what I’d do differently next time.&lt;br /&gt;
+&lt;br /&gt;
+CHAPTERS&lt;br /&gt;
+0:00 – AI agents didn’t speed things up&lt;br /&gt;
+0:45 – Going all-in on AI agents&lt;br /&gt;
+1:46 – Tech debt and loss of structure&lt;br /&gt;
+2:07 – Narrowing scope and switching to iOS&lt;br /&gt;
+3:37 – TestFlight submission and first rejection&lt;br /&gt;
+4:39 – Google OAuth, domains, and branding issues&lt;br /&gt;
+5:39 – Brainstorming app names with AI (and social polls)&lt;br /&gt;
+7:04 – Choosing a new name and starting over&lt;br /&gt;
+9:02 – The deal-breaker: AI + Google data restrictions&lt;br /&gt;
+10:07 – The breakthrough that saved the app&lt;br /&gt;
+10:40 – Lessons from building with AI&lt;br /&gt;
+12:49 – Demo: where the app is today&lt;br /&gt;
+15:03 – What’s next and how to join the beta&lt;br /&gt;
+&lt;br /&gt;
+LINKS &amp; RESOURCES&lt;br /&gt;
+&lt;br /&gt;
+🚀 RocketSim (used during development):&lt;br /&gt;
+https://www.rocketsim.app&lt;br /&gt;
+&lt;br /&gt;
+🎬 Vydio — sign up for beta updates:&lt;br /&gt;
+https://www.vydio.app&lt;br /&gt;
+&lt;br /&gt;
+📺 From App Idea to 10K MRR playlist:&lt;br /&gt;
+https://youtube.com/playlist?list=PLg4qABgFp_nRYMtGFdXz8sUeXb2IDxdPL&amp;si=dIiOT1aW6vTbah0g&lt;br /&gt;
+&lt;br /&gt;
+ABOUT ME&lt;br /&gt;
+&lt;br /&gt;
+I’m Antoine van der Lee — indie developer and creator of RocketSim.&lt;br /&gt;
+&lt;br /&gt;
+On this channel, I share honest stories about building apps, using AI in real products, and navigating the realities of going indie.&lt;br /&gt;
+&lt;br /&gt;
+👍 Like the video if this helped&lt;br /&gt;
+🔔 Subscribe to follow the journey&lt;br /&gt;
+&lt;br /&gt;
+Or consider subscribing to my channel: https://www.youtube.com/@AvanderLee?sub_confirmation=1&lt;br /&gt;
+&lt;br /&gt;
+#aiapps #aidevelopment #indiedev #appdevelopment #saasbuild #buildinpublic #founderstory #startupjourney #iosdeveloper #softwareengineering" data-video-title="I Built an AI App — Google Rejected It Twice" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1768919665" data-formatted-published-date="Jan 20, 2026 4:34 pm" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="I thought AI agents would massively speed up development. Instead, Google rejected my app twice — and I nearly killed the idea.
+
+I went all-in on AI agents, expecting them to speed up development and help me ship faster.
+Instead, I ran headfirst into platform limits, approval processes, and one rejection that almost made this app impossible to build.
+
+In this video, I walk through what actually happened while building an AI-powered app:
+ • Why moving fast with AI created hidden tech debt
+ • How platform rules (Google + Apple) quietly shaped the product
+ • Why my original app name and domain got rejected
+ • The moment I thought I had to throw the entire idea away
+ • And the breakthrough that allowed the app to survive
+
+This is a real, unfiltered look at building AI products on top of platforms you don’t control — and what I’d do differently next time.
+
+CHAPTERS
+0:00 – AI agents didn’t speed things up
+0:45 – Going all-in on AI agents
+1:46 – Tech debt and loss of structure
+2:07 – Narrowing scope and switching to iOS
+3:37 – TestFlight submission and first rejection
+4:39 – Google OAuth, domains, and branding issues
+5:39 – Brainstorming app names with AI (and social polls)
+7:04 – Choosing a new name and starting over
+9:02 – The deal-breaker: AI + Google data restrictions
+10:07 – The breakthrough that saved the app
+10:40 – Lessons from building with AI
+12:49 – Demo: where the app is today
+15:03 – What’s next and how to join the beta
+
+LINKS &amp; RESOURCES
+
+🚀 RocketSim (used during development):
+https://www.rocketsim.app
+
+🎬 Vydio — sign up for beta updates:
+https://www.vydio.app
+
+📺 From App Idea to 10K MRR playlist:
+https://youtube.com/playlist?list=PLg4qABgFp_nRYMtGFdXz8sUeXb2IDxdPL&amp;si=dIiOT1aW6vTbah0g
+
+ABOUT ME
+
+I’m Antoine van der Lee — indie developer and creator of RocketSim.
+
+On this channel, I share honest stories about building apps, using AI in real products, and navigating the realities of going indie.
+
+👍 Like the video if this helped
+🔔 Subscribe to follow the journey
+
+Or consider subscribing to my channel: https://www.youtube.com/@AvanderLee?sub_confirmation=1
+
+#aiapps #aidevelopment #indiedev #appdevelopment #saasbuild #buildinpublic #founderstory #startupjourney #iosdeveloper #softwareengineering" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >I Built an AI App — Google Rejected It Twice</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLnNpZTQzUkp4Y0o0</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">I Built an AI App — Google Rejected It Twice</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div>    </div>
+    
+	<div class="sby_footer">
+
+
+</div>
+    <div class="sby_cta_items_wraps sby_cta_wrap">
+	<div class="sby_cta_inner_wrap">
+
+	</div>
+</div>
+
+	
+</div>
+
+<style type="text/css">body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3 .sby_caption_wrap .sby_caption { font-size: 13px !important}body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3 .sby_follow_btn a:hover { box-shadow:inset 0 0 10px 20px rgb(255, 255, 255, .25) !important}body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3[data-videostyle=boxed] .sby_items_wrap .sby_item .sby_inner_item { background-color: #ffffff !important}</style></p>
+</aside>		<div class="clear">&nbsp;</div>
+	</div><!-- #secondary -->
+	<footer id="colophon" class="site-footer" role="contentinfo">
+					<a class="subscribe icon-feed" href="https://www.avanderlee.com/feed/"><span class="tooltip">Subscribe!</span></a>
+				<div class="site-info inner">
+							<div id="site-footer-widgets" class="site-footer-widgets widget-area" role="complementary">
+					<div id="site-footer-widgets-inner">
+						<div class="widget_text site-footer-widget"><h3>Categories</h3><div class="textwidget custom-html-widget"><ul>
+	<li><a href="/category/swift">Swift</a></li>
+	<li><a href="/category/swiftui">SwiftUI</a></li>
+	<li><a href="/category/swift-testing">Swift Testing</a></li>
+	<li><a href="/category/concurrency">Concurrency</a></li>
+	<li><a href="/category/xcode">Xcode</a></li>
+	<li><a href="/category/debugging">Debugging</a></li>
+</ul></div></div><div class="widget_text site-footer-widget"><h3>Socials</h3><div class="textwidget custom-html-widget"><ul>
+		<li><a href="https://www.youtube.com/@avanderlee?sub_confirmation=1" class="plausible-event-name=Go+To+YouTube">YouTube</a></li>
+		<li><a href="https://nl.linkedin.com/in/ajvanderlee" class="plausible-event-name=Go+To+LinkedIn">LinkedIn</a></li>
+	<li><a href="https://www.twitter.com/twannl">Twitter</a></li>
+	<li><a href="https://bsky.app/profile/avanderlee.com">Bluesky</a></li>
+		<li><a href="https://www.instagram.com/swiftlee_">Instagram</a></li>
+	<li><a href="https://www.tiktok.com/@avanderlee">TikTok</a></li>
+		<li><a href="https://www.github.com/avdlee">GitHub</a></li>
+</ul></div></div><div class="widget_text site-footer-widget"><h3>Info</h3><div class="textwidget custom-html-widget"><ul>
+			<li><a href="https://www.avanderlee.com/swiftlee-weekly-subscribe/">Newsletter</a></li>
+			<li><a href="/feed">RSS</a></li>
+	<li><a href="/about">About</a></li>
+	<li><a href="https://shop.spreadshirt.nl/swiftlee/">Shop</a></li>
+	<li><a href="/sponsor">Sponsor</a></li>
+		<li><a href="/cdn-cgi/l/email-protection#bdded2d3c9dcdec9fddccbdcd3d9d8cfd1d8d893ded2d0">Contact</a></li>
+			<li><a href="https://intro.co/antoinevanderlee?utm_source=swiftlee&utm_medium=blog&utm_campaign=site-footer">Book a 1:1 with Antoine</a></li>
+</ul></div></div>					</div>
+				</div><!-- #primary-sidebar -->
+					    <section class="copyright">
+		    	Copyright &copy; 2015-2026 <a href="https://www.avanderlee.com">SwiftLee</a>. All Rights Reserved. 
+		    </section>
+		</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+</main><!-- /#content -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/casper\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+		<div  id="hollerbox-popup-content">
+					</div>
+		<!-- YouTube Feeds JS -->
+<script type="text/javascript">
+
+</script>
+<link rel='stylesheet' id='ez-toc-css' href='https://www.avanderlee.com/wp-content/plugins/easy-table-of-contents/assets/css/screen.min.css?ver=2.0.75' type='text/css' media='all' />
+<style id='ez-toc-inline-css' type='text/css'>
+div#ez-toc-container .ez-toc-title {font-size: 100%;}div#ez-toc-container .ez-toc-title {font-weight: 500;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-size: 95%;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-weight: 500;}div#ez-toc-container nav ul ul li {font-size: 90%;}
+</style>
+<link rel='stylesheet' id='sby_styles-css' href='https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/css/sb-youtube.min.css?ver=2.6.0' type='text/css' media='all' />
+<script type="text/javascript" id="hollerbox-popups-js-before">
+/* <![CDATA[ */
+HollerBox = {"cookie_lifetime":2678400,"active":[],"home_url":"https:\/\/www.avanderlee.com","nav":{"home":"https:\/\/www.avanderlee.com","login":"https:\/\/www.avanderlee.com\/login\/","lost_password":"https:\/\/www.avanderlee.com\/login\/?action=lostpassword","register":"https:\/\/www.avanderlee.com\/login\/?action=register","privacy_page":""},"is_preview":false,"is_frontend":true,"is_builder_preview":false,"is_user_logged_in":false,"routes":{"root":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox","conversion":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/conversion","impression":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/impression","submit":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/submit","closed":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/closed"},"nonces":{"_wprest":"8e427daab5"},"settings":{"credit_disabled":false,"gdpr_enabled":false,"gdpr_text":"<p>I consent to the terms and conditions.<\/p>","cookie_compliance":false,"cookie_name":"viewed_cookie_policy","cookie_value":"yes","script_debug_mode":false,"stacked_delay":5}}
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/holler-box/assets/js/popups.min.js?ver=2.3.10.1" id="hollerbox-popups-js" data-rocket-defer defer></script>
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/tag/aEkjjq.js?ver=1766476932" id="ck-insights-js" data-rocket-defer defer></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/wp-smush-pro/app/assets/js/smush-lazy-load.min.js?ver=3.20.0" id="smush-lazy-load-js" data-rocket-defer defer></script>
+<script type="text/javascript" id="sby_scripts-js-extra">
+/* <![CDATA[ */
+var sbyOptions = {"isAdmin":"","adminAjaxUrl":"https:\/\/www.avanderlee.com\/wp-admin\/admin-ajax.php","placeholder":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/placeholder.png","placeholderNarrow":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/placeholder-narrow.png","lightboxPlaceholder":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/lightbox-placeholder.png","lightboxPlaceholderNarrow":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/lightbox-placeholder-narrow.png","autoplay":"1","semiEagerload":"","eagerload":"","nonce":"eab78924c5","isPro":"1","isCustomizer":""};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/js/sb-youtube.min.js?ver=2.6.0" id="sby_scripts-js" data-rocket-defer defer></script>
+<script id="ocvars">var ocSiteMeta = {plugins: {"a3e4aa5d9179da09d8af9b6802f861a8": 1,"b904efd4c2b650207df23db3e5b40c86": 1}}</script></body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

@@ -1,0 +1,171 @@
+{
+  "topic_slug": "swift-concurrency-6",
+  "generated_at": "2026-05-01T00:00:00Z",
+  "sources": [
+    {
+      "id": "src-1",
+      "url": "https://developer.apple.com/documentation/swift/concurrency",
+      "title": "Concurrency | Apple Developer Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Swift concurrency uses async and await to make functions non-blocking, allowing other work to run while waiting for data like network requests; in Swift's concurrency model, there is a global actor called the main actor that coordinates all operations on the main thread.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-2",
+      "url": "https://developer.apple.com/documentation/swift/updating_an_app_to_use_swift_concurrency",
+      "title": "Updating an App to Use Swift Concurrency | Apple Developer Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "A guide on updating apps to use Swift concurrency by refactoring code to take advantage of asynchronous functions.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-3",
+      "url": "https://developer.apple.com/documentation/swift/adoptingswift6",
+      "title": "Adopting strict concurrency in Swift 6 apps | Apple Developer Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Enable strict concurrency checking to find data races at compile time - Adopting Swift 6 strict concurrency documentation.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-4",
+      "url": "https://developer.apple.com/documentation/swift/sendable",
+      "title": "Sendable | Apple Developer Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "The Sendable protocol defines a thread-safe type whose values can be shared across arbitrary concurrent contexts without introducing a risk of data races.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-5",
+      "url": "https://developer.apple.com/documentation/swift/task",
+      "title": "Task | Apple Developer Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "A unit of asynchronous work — Task documentation in Apple Developer Documentation.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-6",
+      "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/",
+      "title": "Concurrency - Documentation | Swift.org",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "The official Concurrency chapter from The Swift Programming Language book on docs.swift.org, covering Swift's concurrency features as part of the official language guide.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-7",
+      "url": "https://www.swift.org/migration/documentation/migrationguide/",
+      "title": "Migrating to Swift 6 | Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "The official 'Migrating to Swift 6' documentation is available at swift.org/migration/documentation/migrationguide/.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-8",
+      "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/migrationstrategy/",
+      "title": "Migration Strategy | Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Specific Migration Topics — Migration Strategy guide for Swift 6 concurrency migration.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-9",
+      "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/swift6mode/",
+      "title": "Enabling The Swift 6 Language Mode | Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Specific Migration Topics — Enabling The Swift 6 Language Mode guide on swift.org.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-10",
+      "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/incrementaladoption/",
+      "title": "Incremental Adoption | Documentation",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Specific Migration Topics — Incremental Adoption guide on swift.org for Swift 6 concurrency migration.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-11",
+      "url": "https://www.swift.org/blog/swift-6.2-released/",
+      "title": "Swift 6.2 Released | Swift.org",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Swift 6.2 includes migration tooling to help identify source incompatibility through warnings and automate code changes with fix-its to update your code and preserve its existing behavior.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-12",
+      "url": "https://www.swift.org/blog/announcing-swift-6/",
+      "title": "Announcing Swift 6 | Swift.org",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Swift.org announcement post for Swift 6, the release that introduced the Swift 6 language mode and complete data-race safety.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-13",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/visions/approachable-concurrency.md",
+      "title": "swift-evolution/visions/approachable-concurrency.md at main · swiftlang/swift-evolution",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Swift's built-in support for concurrency has three goals: extend memory safety guarantees to low-level data races, maintain progressive disclosure for non-concurrent code, and make basic use of concurrency simple and easy.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-14",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md",
+      "title": "swift-evolution/proposals/0461-async-function-isolation.md at main · swiftlang/swift-evolution",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "SE-0461 enables nonisolated asynchronous functions to execute on the calling actor when the NonisolatedNonsendingByDefault feature is enabled, or when explicitly opted-into using the nonisolated(nonsending) keywords.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-15",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md",
+      "title": "swift-evolution/proposals/0466-control-default-actor-isolation.md at main · swiftlang/swift-evolution",
+      "type": "official-docs",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Default Actor Isolation is a new Swift compiler setting that alters the default behavior of concurrency isolation; instead of assuming no isolation, it now assumes that your code should run on the @MainActor unless you say otherwise.",
+      "requires_auth": false,
+      "transcript_url": null
+    }
+  ]
+}

@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?51172657083" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?54232608030" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?54232608030" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?45232608030"></script>
+<script src="/assets/scripts/settings.js?45232608030"></script>
+<script src="/assets/scripts/language-locales.js?45232608030"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?45232608030"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?45232608030"></script>
+
+<script async src="/assets/scripts/retinate.js?45232608030"></script>
+<script src="/assets/scripts/global-logout.js?45232608030"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?22232621120"></script>
+<link rel="stylesheet" href="https://sf-saas.cdn-apple.com/2.4.0-beta.0/animations/all.css" type="text/css" />
+
+
+
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Meet async/await in Swift - WWDC21 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Meet async/await in Swift - WWDC21 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Swift now supports asynchronous functions — a pattern commonly known as async/await. Discover how the new syntax can make your code...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2021/10132/" />
+	<meta property="og:title" content="Meet async/await in Swift - WWDC21 - Videos - Apple Developer" />
+	<meta property="og:description" content="Swift now supports asynchronous functions — a pattern commonly known as async/await. Discover how the new syntax can make your code..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10132/5/33A0E99C-1E53-4143-8A63-809D2E6CBA66/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10132/5/33A0E99C-1E53-4143-8A63-809D2E6CBA66/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/119/5033/5033_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2021-06-08">
+	<meta itemprop="uploadDate" content="2021-06-08">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2021/10132/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2021/10132/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2021/10132/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2021/10132/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2021/10132/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2021/10132/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2021/10132/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2021/10132/" />
+
+</head>
+<body class="view-play " >
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?54232608030" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?03162626057"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?48212635068" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?01172638057"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/119/5033/5033_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10132/5/33A0E99C-1E53-4143-8A63-809D2E6CBA66/cmaf.m3u8" data-id="wwdc2021-10132" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/119/5033/5033_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/119/5033/5033_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab" data-supplement-id="details" data-language-code="en" data-video-id="wwdc2021-10132" ><a href="#"><span class="smaller">About</span></a></li>
+						
+						
+												<li class="tab" data-supplement-id="transcript" data-language-code="en" data-video-id="wwdc2021-10132"><a href="#"><span class="smaller">Transcript</span></a></li>
+																		<li class="tab" data-supplement-id="sample-code" data-language-code="en" data-video-id="wwdc2021-10132"><a href="#"><span class="smaller">Code</span></a></li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+														<h1>Meet async/await in Swift</h1>
+							</div>
+
+							<p>Swift now supports asynchronous functions — a pattern commonly known as async/await. Discover how the new syntax can make your code easier to read and understand. Learn what happens when a function suspends, and find out how to adapt existing completion handlers to asynchronous functions.</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://github.com/apple/swift-evolution/blob/main/proposals/0310-effectful-readonly-properties.md" target="_blank">SE-0310: Effectful read-only properties</a></li>
+																																							<li class="document"><a href="https://github.com/apple/swift-evolution/blob/main/proposals/0300-continuation.md" target="_blank">SE-0300: Continuations for interfacing async tasks with synchronous code</a></li>
+																																							<li class="document"><a href="https://github.com/apple/swift-evolution/blob/main/proposals/0297-concurrency-objc.md" target="_blank">SE-0297: Concurrency Interoperability with Objective-C</a></li>
+																																							<li class="document"><a href="https://github.com/apple/swift-evolution/blob/main/proposals/0296-async-await.md" target="_blank">SE-0296: Async/await</a></li>
+																																							<li class="guide"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank">The Swift Programming Language: Concurrency</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10132/5/33A0E99C-1E53-4143-8A63-809D2E6CBA66/downloads/wwdc2021-10132_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2021/10132/5/33A0E99C-1E53-4143-8A63-809D2E6CBA66/downloads/wwdc2021-10132_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC22</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/10142">Efficiency awaits: Background tasks in SwiftUI</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110351">Eliminate data races using Swift Concurrency</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110360">Use Xcode for server-side development</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110350">Visualize and optimize Swift concurrency</a>
+										</li>
+																	</ul>
+														<h4>WWDC21</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10017">Bring Core Data concurrency to Swift and SwiftUI</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10296">Diagnose unreliable code with test repetitions</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10019">Discover concurrency in SwiftUI</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10134">Explore structured concurrency in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10325">Friday@WWDC21</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10058">Meet AsyncSequence</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10321">Monday@WWDC21</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10133">Protect mutable state with Swift actors</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10254">Swift concurrency: Behind the scenes</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10194">Swift concurrency: Update a sample app</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10095">Use async/await with URLSession</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10054">What's new in AppKit</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10086">What's new in CloudKit</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10192">What‘s new in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10146">What’s new in AVFoundation</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2021/10132/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="0.0"> </span></span><span class="sentence"><span data-start="3.0">♪ ♪ </span></span><span class="sentence"><span data-start="9.0">Hi, I’m Nate, an engineer on the Swift team here at Apple. </span></span><span class="sentence"><span data-start="13.0">Today my colleague Robert </span></span><span class="sentence"><span data-start="14.0">and I will tell you about async/await in Swift. </span></span><span class="sentence"><span data-start="18.0">Asynchronous programming is a regular activity </span></span><span class="sentence"><span data-start="20.0">for many of you. </span></span><span class="sentence"><span data-start="21.0">So you know it’s all too easy to write asynchronous code </span></span><span class="sentence"><span data-start="24.0">that’s verbose, complex, and even incorrect. </span></span><span class="sentence"><span data-start="28.0">Async/await in Swift can help out. </span></span><span class="sentence"><span data-start="31.0">Using it, you can write asynchronous code </span></span><span class="sentence"><span data-start="33.0">just as easily as you write regular code. </span></span><span class="sentence"><span data-start="36.0">And when you do, your code will better reflect your ideas. </span></span><span class="sentence"><span data-start="40.0">It’ll be safer too. </span></span><span class="sentence"><span data-start="42.0">On top of that, the SDK has hundreds </span></span><span class="sentence"><span data-start="44.0">of awaitable methods available for you to use. </span></span><span class="sentence"><span data-start="48.0">For example, UIKit provides functionality </span></span><span class="sentence"><span data-start="51.0">to form a thumbnail from a UIImage. </span></span><span class="sentence"><span data-start="53.0">In fact, it provides both synchronous </span></span><span class="sentence"><span data-start="55.0">and asynchronous functions to complete that task.</p><p></span></span><span class="sentence"><span data-start="59.0">As a quick reminder, </span></span><span class="sentence"><span data-start="61.0">when you call a function that is synchronous-- </span></span><span class="sentence"><span data-start="63.0">that is, a regular old function-- </span></span><span class="sentence"><span data-start="65.0">your thread is blocked, waiting for that function to finish. </span></span><span class="sentence"><span data-start="69.0">So if your fetchThumbnail function </span></span><span class="sentence"><span data-start="71.0">calls preparingThumbnail-- the synchronous function </span></span><span class="sentence"><span data-start="74.0">UIKit provides-- until it finishes, </span></span><span class="sentence"><span data-start="76.0">your thread can’t do anything else. </span></span><span class="sentence"><span data-start="79.0">In contrast, if you call </span></span><span class="sentence"><span data-start="81.0">prepareThumbnail (of:completionHandler:)-- </span></span><span class="sentence"><span data-start="83.0">the asynchronous version of that function-- </span></span><span class="sentence"><span data-start="86.0">while it runs, your thread is free to do other work. </span></span><span class="sentence"><span data-start="90.0">When it’s done, it will notify you by calling </span></span><span class="sentence"><span data-start="93.0">its completion handler. </span></span><span class="sentence"><span data-start="95.0">The SDK provides many asynchronous functions. </span></span><span class="sentence"><span data-start="98.0">They let you know that they’ve completed </span></span><span class="sentence"><span data-start="100.0">in a few different ways. </span></span><span class="sentence"><span data-start="102.0">Some use a completion handler like this. </span></span><span class="sentence"><span data-start="104.0">Others rely on delegate callbacks. </span></span><span class="sentence"><span data-start="107.0">And many are marked async and just return a value.</p><p></span></span><span class="sentence"><span data-start="110.0">What these asynchronous functions all have in common </span></span><span class="sentence"><span data-start="113.0">is this: when you call one, it unblocks your thread quickly, </span></span><span class="sentence"><span data-start="117.0">having kicked off its work. </span></span><span class="sentence"><span data-start="119.0">That allows the thread to do other things </span></span><span class="sentence"><span data-start="121.0">while that long running work completes. </span></span><span class="sentence"><span data-start="124.0">To see that difference, let’s take a look </span></span><span class="sentence"><span data-start="126.0">at an example that may be familiar to many of you.</p><p></span></span><span class="sentence"><span data-start="130.0">In the app Robert and I are building together, </span></span><span class="sentence"><span data-start="132.0">we have a list of items, each row of which displays </span></span><span class="sentence"><span data-start="135.0">a thumbnail of an image stored on a server. </span></span><span class="sentence"><span data-start="138.0">When it’s time to get a thumbnail ready to be </span></span><span class="sentence"><span data-start="140.0">displayed in that list, in our view model, </span></span><span class="sentence"><span data-start="143.0">the fetchThumbnail method is called. </span></span><span class="sentence"><span data-start="145.0">It transforms a string </span></span><span class="sentence"><span data-start="147.0">to a UIImage via a series of steps. </span></span><span class="sentence"><span data-start="150.0">First, the view model’s thumbnailURLRequest method </span></span><span class="sentence"><span data-start="153.0">creates a URLRequest from the string. </span></span><span class="sentence"><span data-start="156.0">Next, URLSession’s dataTask method gets </span></span><span class="sentence"><span data-start="160.0">the data for that request. </span></span><span class="sentence"><span data-start="162.0">Then UIImage initWithData creates an image from that data, </span></span><span class="sentence"><span data-start="165.0">and finally, UIImage’s prepareThumbnail </span></span><span class="sentence"><span data-start="168.0">method renders a thumbnail from the original image. </span></span><span class="sentence"><span data-start="171.0">Each of these operations depends on the previous one’s result. </span></span><span class="sentence"><span data-start="175.0">That means they must be performed in sequence.</p><p></span></span><span class="sentence"><span data-start="179.0">Some of these operations return values quickly-- </span></span><span class="sentence"><span data-start="182.0">both constructing a URLRequest from a string and a UIImage </span></span><span class="sentence"><span data-start="186.0">from data are like this-- so it’s fine to run them </span></span><span class="sentence"><span data-start="189.0">on whatever thread the function happens to be on </span></span><span class="sentence"><span data-start="192.0">and for these to be synchronous calls. </span></span><span class="sentence"><span data-start="195.0">However, some of them take time. </span></span><span class="sentence"><span data-start="197.0">It takes awhile to download all the data that makes up an image. </span></span><span class="sentence"><span data-start="201.0">And rendering a nice-looking thumbnail from it requires </span></span><span class="sentence"><span data-start="204.0">a device to do some expensive work. </span></span><span class="sentence"><span data-start="207.0">That’s why the SDK provides asynchronous functions </span></span><span class="sentence"><span data-start="210.0">to complete those tasks. </span></span><span class="sentence"><span data-start="212.0">So these calls should be asynchronous.</p><p></span></span><span class="sentence"><span data-start="215.0">Before Robert and I took async/await out for a spin, </span></span><span class="sentence"><span data-start="219.0">we were writing the function using completion handlers.</p><p></span></span><span class="sentence"><span data-start="223.0">The function takes as its arguments a string, </span></span><span class="sentence"><span data-start="225.0">the input to the first operation and a completion handler, </span></span><span class="sentence"><span data-start="229.0">used to give the output back to the caller. </span></span><span class="sentence"><span data-start="232.0">When fetchThumbnail is called, </span></span><span class="sentence"><span data-start="234.0">we first call thumbnailURLRequest. </span></span><span class="sentence"><span data-start="237.0">This method is synchronous, so it doesn’t need </span></span><span class="sentence"><span data-start="239.0">a completion handler. </span></span><span class="sentence"><span data-start="242.0">Next we call dataTask </span></span><span class="sentence"><span data-start="244.0">on the shared URLSession instance, </span></span><span class="sentence"><span data-start="246.0">passing that URLRequest </span></span><span class="sentence"><span data-start="248.0">and a completion handler. </span></span><span class="sentence"><span data-start="250.0">It synchronously produces a URLSessionDataTask </span></span><span class="sentence"><span data-start="253.0">which must be resumed to kick off the asynchronous work. </span></span><span class="sentence"><span data-start="257.0">FetchThumbnail then returns, and the thread is </span></span><span class="sentence"><span data-start="260.0">free to do other work. </span></span><span class="sentence"><span data-start="262.0">That’s really important because downloading </span></span><span class="sentence"><span data-start="265.0">an image takes time, and you don’t want </span></span><span class="sentence"><span data-start="267.0">to block a thread waiting for data to stream in. </span></span><span class="sentence"><span data-start="272.0">Eventually either the image finishes downloading </span></span><span class="sentence"><span data-start="275.0">or something goes wrong. </span></span><span class="sentence"><span data-start="277.0">Either way, the request completes </span></span><span class="sentence"><span data-start="279.0">and the completion handler passed to dataTask is invoked </span></span><span class="sentence"><span data-start="283.0">with several optional values: </span></span><span class="sentence"><span data-start="285.0">the data, a response, and an error.</p><p></span></span><span class="sentence"><span data-start="290.0">If something does go wrong, then we need to invoke </span></span><span class="sentence"><span data-start="293.0">the completion handler and pass the error along. </span></span><span class="sentence"><span data-start="297.0">If everything worked out, then we create an image </span></span><span class="sentence"><span data-start="299.0">from the data using UIImage’s initWithData. </span></span><span class="sentence"><span data-start="303.0">Because it’s synchronous, we get to write normal </span></span><span class="sentence"><span data-start="305.0">straight-line code to handle the results. </span></span><span class="sentence"><span data-start="308.0">If no image is produced, we’re done. </span></span><span class="sentence"><span data-start="311.0">And if an image was produced, then finally we call </span></span><span class="sentence"><span data-start="314.0">UIKit’s method prepareThumbnail on it </span></span><span class="sentence"><span data-start="316.0">and pass a completion handler. </span></span><span class="sentence"><span data-start="319.0">While its work completes, the thread is unblocked </span></span><span class="sentence"><span data-start="322.0">and freed up to do other work.</p><p></span></span><span class="sentence"><span data-start="325.0">After the thumbnail is prepared, </span></span><span class="sentence"><span data-start="327.0">that completion handler is invoked with an image </span></span><span class="sentence"><span data-start="330.0">if preparing a thumbnail succeeds or else nil. </span></span><span class="sentence"><span data-start="334.0">If it does succeed, then we call our completion handler </span></span><span class="sentence"><span data-start="338.0">and pass along the image.</p><p></span></span><span class="sentence"><span data-start="341.0">But as Robert pointed out to me, there’s a problem. </span></span><span class="sentence"><span data-start="344.0">FetchThumbnail’s caller expects to be notified </span></span><span class="sentence"><span data-start="347.0">when fetchThumbnail finishes its work, even if it fails. </span></span><span class="sentence"><span data-start="351.0">And currently, we’re leaving the caller in the lurch. </span></span><span class="sentence"><span data-start="355.0">I’m so used to writing “guard else return” </span></span><span class="sentence"><span data-start="357.0">that I forgot to invoke the completion handler twice. </span></span><span class="sentence"><span data-start="361.0">So if creating a UIImage from data </span></span><span class="sentence"><span data-start="364.0">or preparing a thumbnail fails, </span></span><span class="sentence"><span data-start="366.0">the caller of fetchThumbnail will never be notified </span></span><span class="sentence"><span data-start="369.0">and the row will never be updated. </span></span><span class="sentence"><span data-start="371.0">It’ll just show a spinner forever.</p><p></span></span><span class="sentence"><span data-start="375.0">That’s why it’s so important for us, </span></span><span class="sentence"><span data-start="377.0">the authors of fetchThumbnail, </span></span><span class="sentence"><span data-start="379.0">to notify our callers no matter what happens. </span></span><span class="sentence"><span data-start="382.0">So every path through the function </span></span><span class="sentence"><span data-start="384.0">should notify them. </span></span><span class="sentence"><span data-start="386.0">To do that, we need to invoke our completion handler </span></span><span class="sentence"><span data-start="388.0">if an error occurs and pass the error along. </span></span><span class="sentence"><span data-start="392.0">A normal function gives an error back </span></span><span class="sentence"><span data-start="394.0">to its caller by throwing it. </span></span><span class="sentence"><span data-start="396.0">And Swift ensures that no matter how execution </span></span><span class="sentence"><span data-start="399.0">proceeds through the function, </span></span><span class="sentence"><span data-start="401.0">if a value isn’t returned, an error is thrown. </span></span><span class="sentence"><span data-start="404.0">But we can’t use Swift’s usual error handling mechanism here. </span></span><span class="sentence"><span data-start="408.0">We can’t just throw an error from within </span></span><span class="sentence"><span data-start="410.0">these completion handlers if we run into a problem. </span></span><span class="sentence"><span data-start="412.0">That’s unfortunate because it means </span></span><span class="sentence"><span data-start="414.0">Swift can’t check our work. </span></span><span class="sentence"><span data-start="417.0">To Swift, a completion handler </span></span><span class="sentence"><span data-start="419.0">like fetchThumbnails is just a closure. </span></span><span class="sentence"><span data-start="422.0">While we want to be sure that it’s always invoked, </span></span><span class="sentence"><span data-start="425.0">in Swift there’s no way to enforce that it is. </span></span><span class="sentence"><span data-start="428.0">That’s why I didn’t get a compilation error </span></span><span class="sentence"><span data-start="430.0">when I just returned from those two guards. </span></span><span class="sentence"><span data-start="433.0">It took Robert pointing out that there was </span></span><span class="sentence"><span data-start="435.0">a problem for me to fix it. </span></span><span class="sentence"><span data-start="438.0">So it’s up to you to make sure that your completion handler </span></span><span class="sentence"><span data-start="440.0">eventually gets called. </span></span><span class="sentence"><span data-start="443.0">When the two of us sat down to write this function, </span></span><span class="sentence"><span data-start="446.0">we just wanted to do a few operations one after the next. </span></span><span class="sentence"><span data-start="450.0">Two were synchronous and two were asynchronous, </span></span><span class="sentence"><span data-start="452.0">taking completion handlers. </span></span><span class="sentence"><span data-start="455.0">We succeeded, but we ended up with around 20 lines of code </span></span><span class="sentence"><span data-start="459.0">containing five opportunities for subtle bugs to creep in. </span></span><span class="sentence"><span data-start="463.0">What we wanted was to perform </span></span><span class="sentence"><span data-start="465.0">those four operations in sequence, </span></span><span class="sentence"><span data-start="467.0">but what we got is hard to follow, </span></span><span class="sentence"><span data-start="469.0">hard to get right, and obscures our intent.</p><p></span></span><span class="sentence"><span data-start="473.0">Now, there are ways we could have made this a bit safer. </span></span><span class="sentence"><span data-start="476.0">For example, we could’ve used </span></span><span class="sentence"><span data-start="479.0">the standard library’s result type. </span></span><span class="sentence"><span data-start="481.0">And while this is a little safer, it also adds ceremony, </span></span><span class="sentence"><span data-start="485.0">making our code uglier and slightly longer. </span></span><span class="sentence"><span data-start="488.0">People have also used techniques like futures </span></span><span class="sentence"><span data-start="491.0">to improve asynchronous code in other ways. </span></span><span class="sentence"><span data-start="494.0">But none of these approaches give us </span></span><span class="sentence"><span data-start="496.0">code that is simple, easy, and safe. </span></span><span class="sentence"><span data-start="499.0">With async/await, we can do better. </span></span><span class="sentence"><span data-start="502.0">Robert and I rewrote the function </span></span><span class="sentence"><span data-start="504.0">that performs those four steps. </span></span><span class="sentence"><span data-start="506.0">And this time, we used async/await.</p><p></span></span><span class="sentence"><span data-start="510.0">The function still takes a string as an argument. </span></span><span class="sentence"><span data-start="513.0">But while last time, a completion handler was passed </span></span><span class="sentence"><span data-start="515.0">as well, this time instead, the function is async. </span></span><span class="sentence"><span data-start="520.0">When you mark a function async, the keyword should go just </span></span><span class="sentence"><span data-start="523.0">before “throws” in the function signature, like this, </span></span><span class="sentence"><span data-start="526.0">or before the arrow if the function doesn’t throw. </span></span><span class="sentence"><span data-start="530.0">Marking the function async allows it </span></span><span class="sentence"><span data-start="533.0">and its signature to be simpler. </span></span><span class="sentence"><span data-start="536.0">If an image is thumbnailed successfully, </span></span><span class="sentence"><span data-start="539.0">that thumbnail is simply returned. </span></span><span class="sentence"><span data-start="541.0">And if an error is encountered, it’s just thrown. </span></span><span class="sentence"><span data-start="545.0">When fetchThumbnail is called, just like before, </span></span><span class="sentence"><span data-start="548.0">it starts off by calling thumbnailURLRequest. </span></span><span class="sentence"><span data-start="552.0">This function is synchronous, so the thread </span></span><span class="sentence"><span data-start="554.0">is blocked, doing its work.</p><p></span></span><span class="sentence"><span data-start="557.0">Next, it starts downloading data by calling data(for: request) </span></span><span class="sentence"><span data-start="561.0">on the shared URLSession. </span></span><span class="sentence"><span data-start="563.0">Like dataTask, this method is also provided </span></span><span class="sentence"><span data-start="566.0">by Foundation and is also asynchronous. </span></span><span class="sentence"><span data-start="569.0">But unlike dataTask, the data method is awaitable. </span></span><span class="sentence"><span data-start="573.0">So after it’s called, it suspends itself quickly, </span></span><span class="sentence"><span data-start="576.0">unblocking the thread. </span></span><span class="sentence"><span data-start="578.0">The thread is then free to do other work.</p><p></span></span><span class="sentence"><span data-start="582.0">“Try” is here because the data method is marked “throws.” </span></span><span class="sentence"><span data-start="585.0">In the earlier version, remember how we had to check for an error </span></span><span class="sentence"><span data-start="589.0">and then explicitly call our completion handler with it? </span></span><span class="sentence"><span data-start="592.0">Here in the awaitable version, all of that code is </span></span><span class="sentence"><span data-start="595.0">boiled down to just the try keyword. </span></span><span class="sentence"><span data-start="599.0">Just like “try” is needed to call functions </span></span><span class="sentence"><span data-start="601.0">that are marked “throws,” </span></span><span class="sentence"><span data-start="602.0">“await” is needed to call functions </span></span><span class="sentence"><span data-start="604.0">that are marked “async.” </span></span><span class="sentence"><span data-start="606.0">If an expression has multiple async function calls in it, </span></span><span class="sentence"><span data-start="610.0">you only need to write “await” once, </span></span><span class="sentence"><span data-start="612.0">just like you only need one “try” </span></span><span class="sentence"><span data-start="614.0">for an expression with multiple throwing function calls. </span></span><span class="sentence"><span data-start="618.0">All told, the function call is marked “try await.” </span></span><span class="sentence"><span data-start="622.0">When dealing with an async expression that throws, </span></span><span class="sentence"><span data-start="625.0">you’ll need to put try before await, like this.</p><p></span></span><span class="sentence"><span data-start="630.0">Eventually, when the data finishes downloading, </span></span><span class="sentence"><span data-start="633.0">the data method will resume and return to fetchThumbnail. </span></span><span class="sentence"><span data-start="638.0">At that point, the values the data method returns </span></span><span class="sentence"><span data-start="641.0">or error it throws will flow in. </span></span><span class="sentence"><span data-start="644.0">If it threw an error, then fetchThumbnail </span></span><span class="sentence"><span data-start="646.0">will throw that error in turn itself. </span></span><span class="sentence"><span data-start="649.0">Otherwise, the data and response variables will be defined. </span></span><span class="sentence"><span data-start="654.0">This is similar to what happened in the earlier version </span></span><span class="sentence"><span data-start="656.0">of fetchThumbnail when the completion handler </span></span><span class="sentence"><span data-start="658.0">passed to URLSession’s dataTask method was invoked.</p><p></span></span><span class="sentence"><span data-start="662.0">In both versions, values and errors that were </span></span><span class="sentence"><span data-start="665.0">produced by URLSession’s asynchronous method flowed in. </span></span><span class="sentence"><span data-start="668.0">But the awaitable version is so much simpler. </span></span><span class="sentence"><span data-start="672.0">It says exactly what we mean. </span></span><span class="sentence"><span data-start="674.0">Make this request and assign the values </span></span><span class="sentence"><span data-start="676.0">we get back to variables so we can use them. </span></span><span class="sentence"><span data-start="680.0">And if we happen to run into a problem, throw an error.</p><p></span></span><span class="sentence"><span data-start="684.0">Next, fetchThumbnail will try to create </span></span><span class="sentence"><span data-start="687.0">a UIImage from the data it downloaded. </span></span><span class="sentence"><span data-start="690.0">If that succeeds, then a thumbnail will be rendered </span></span><span class="sentence"><span data-start="693.0">for that image by accessing its thumbnail property. </span></span><span class="sentence"><span data-start="697.0">While the thumbnail is formed, the thread is free to do </span></span><span class="sentence"><span data-start="700.0">other things until the thumbnail property eventually resumes </span></span><span class="sentence"><span data-start="703.0">and returns to fetchThumbnail.</p><p></span></span><span class="sentence"><span data-start="708.0">If a thumbnail is rendered, fetchThumbnail will return it. </span></span><span class="sentence"><span data-start="712.0">Otherwise, it’ll throw an error.</p><p></span></span><span class="sentence"><span data-start="714.0">In contrast to the completion handler version, </span></span><span class="sentence"><span data-start="717.0">if no thumbnail is rendered, </span></span><span class="sentence"><span data-start="719.0">Swift ensures that we throw an error here or return a value. </span></span><span class="sentence"><span data-start="723.0">But we can’t just silently fail. </span></span><span class="sentence"><span data-start="726.0">And that’s it. That’s the all code we need. </span></span><span class="sentence"><span data-start="730.0">The function does exactly what the completion </span></span><span class="sentence"><span data-start="732.0">handler version did before. </span></span><span class="sentence"><span data-start="734.0">But instead of 20 lines of code, it just has 6. </span></span><span class="sentence"><span data-start="737.0">And it’s all straight-line code.</p><p></span></span><span class="sentence"><span data-start="740.0">The four operations that need to be performed </span></span><span class="sentence"><span data-start="742.0">in sequence are listed one after the next. </span></span><span class="sentence"><span data-start="745.0">And Swift makes sure that the function always </span></span><span class="sentence"><span data-start="747.0">notifies its caller when it’s done, </span></span><span class="sentence"><span data-start="749.0">either by returning or by throwing if a problem comes up. </span></span><span class="sentence"><span data-start="753.0">This is just one example of how using async/await can transform </span></span><span class="sentence"><span data-start="758.0">your asynchronous Swift code, making it safer, shorter, </span></span><span class="sentence"><span data-start="763.0">and making it better reflect your intent.</p><p></span></span><span class="sentence"><span data-start="766.0">Let’s dig in to some of the details </span></span><span class="sentence"><span data-start="767.0">of how fetchThumbnail is implemented. </span></span><span class="sentence"><span data-start="770.0">On the second-to-last line, even though there’s </span></span><span class="sentence"><span data-start="772.0">no function call, the expression that kicks off </span></span><span class="sentence"><span data-start="775.0">rendering the thumbnail is marked with “await.” </span></span><span class="sentence"><span data-start="778.0">That’s because the thumbnail property is async. </span></span><span class="sentence"><span data-start="781.0">Not just functions can be async. </span></span><span class="sentence"><span data-start="783.0">Properties can be too, so can initializers. </span></span><span class="sentence"><span data-start="788.0">Now, the thumbnail property is not part of the SDK. </span></span><span class="sentence"><span data-start="791.0">It’s actually one that Robert added. </span></span><span class="sentence"><span data-start="793.0">Let’s take a look at it.</p><p></span></span><span class="sentence"><span data-start="796.0">He defined this property in an extension on UIImage, </span></span><span class="sentence"><span data-start="800.0">and its implementation is short. </span></span><span class="sentence"><span data-start="802.0">It forms a CGSize and awaits the result </span></span><span class="sentence"><span data-start="805.0">of passing it along to byPreparingThumbnail(ofSize). </span></span><span class="sentence"><span data-start="809.0">By the way, this method on self is </span></span><span class="sentence"><span data-start="811.0">the awaitable version of the method we used earlier.</p><p></span></span><span class="sentence"><span data-start="815.0">There are a couple things to notice. </span></span><span class="sentence"><span data-start="818.0">First, it has an explicit getter. </span></span><span class="sentence"><span data-start="820.0">This is required to mark a property async. </span></span><span class="sentence"><span data-start="824.0">As of Swift 5.5, property getters can also throw. </span></span><span class="sentence"><span data-start="828.0">And like with async function signatures, </span></span><span class="sentence"><span data-start="831.0">if a property is both async and throws, </span></span><span class="sentence"><span data-start="834.0">the async keyword goes right before throws.</p><p></span></span><span class="sentence"><span data-start="838.0">Second, the property has no setter. </span></span><span class="sentence"><span data-start="841.0">Only read-only properties can be async.</p><p></span></span><span class="sentence"><span data-start="845.0">In functions, properties, and initializers, </span></span><span class="sentence"><span data-start="848.0">await can be used on expressions to indicate </span></span><span class="sentence"><span data-start="850.0">where the function might unblock the thread. </span></span><span class="sentence"><span data-start="853.0">There’s another place that await can be used as well: </span></span><span class="sentence"><span data-start="856.0">in for loops to iterate over async sequences. </span></span><span class="sentence"><span data-start="860.0">An async sequence is just like a normal sequence </span></span><span class="sentence"><span data-start="863.0">except that it vends its elements asynchronously. </span></span><span class="sentence"><span data-start="866.0">So fetching the next item must be marked </span></span><span class="sentence"><span data-start="869.0">with the await keyword, indicating that it’s async.</p><p></span></span><span class="sentence"><span data-start="873.0">As the function iterates over the async sequence, </span></span><span class="sentence"><span data-start="876.0">over and over, it may unblock the thread </span></span><span class="sentence"><span data-start="878.0">while awaiting the next element and then resume </span></span><span class="sentence"><span data-start="882.0">either with the next element into the body of the loop </span></span><span class="sentence"><span data-start="885.0">or, if there are no elements left, after the loop.</p><p></span></span><span class="sentence"><span data-start="890.0">To learn more about AsyncSequence, </span></span><span class="sentence"><span data-start="893.0">watch the “Meet AsyncSequence” session. </span></span><span class="sentence"><span data-start="895.0">And if you’re interested in running </span></span><span class="sentence"><span data-start="897.0">many asynchronous tasks in parallel, </span></span><span class="sentence"><span data-start="899.0">check out the “Structured concurrency in Swift” session.</p><p></span></span><span class="sentence"><span data-start="903.0">So there are a lot of places where you can use await. </span></span><span class="sentence"><span data-start="906.0">The keyword indicates </span></span><span class="sentence"><span data-start="908.0">that your async function might suspend there. </span></span><span class="sentence"><span data-start="911.0">What does it mean for an async function to suspend? </span></span><span class="sentence"><span data-start="915.0">To answer that, let’s think about what happens </span></span><span class="sentence"><span data-start="917.0">when you call a function.</p><p></span></span><span class="sentence"><span data-start="919.0">When you call any function, you hand control of the thread </span></span><span class="sentence"><span data-start="923.0">your function’s running on over to that function. </span></span><span class="sentence"><span data-start="927.0">If it’s a normal function you’re calling, </span></span><span class="sentence"><span data-start="929.0">like thumbnailURLRequest here, </span></span><span class="sentence"><span data-start="931.0">then the thread will be fully occupied doing work </span></span><span class="sentence"><span data-start="934.0">on behalf of that one function until it finishes.</p><p></span></span><span class="sentence"><span data-start="939.0">That work might be in the body of the function itself </span></span><span class="sentence"><span data-start="942.0">or in other functions that it calls. </span></span><span class="sentence"><span data-start="945.0">Eventually, that function will finish, </span></span><span class="sentence"><span data-start="947.0">either by returning a value or throwing an error. </span></span><span class="sentence"><span data-start="951.0">When it does, it hands control back to your function. </span></span><span class="sentence"><span data-start="955.0">That’s the only way that a normal function </span></span><span class="sentence"><span data-start="957.0">can give up control of a thread: by finishing. </span></span><span class="sentence"><span data-start="960.0">And your function is the only one it can give control to. </span></span><span class="sentence"><span data-start="964.0">If it’s an async function you’re calling, things are different. </span></span><span class="sentence"><span data-start="969.0">Like a normal function, when it’s done, </span></span><span class="sentence"><span data-start="971.0">it will finish and return control to your function. </span></span><span class="sentence"><span data-start="974.0">But unlike a normal function, it can give up control </span></span><span class="sentence"><span data-start="977.0">of the thread in an entirely different way: by suspending.</p><p></span></span><span class="sentence"><span data-start="982.0">Just like a normal function, when you call an async function, </span></span><span class="sentence"><span data-start="985.0">you give control of the thread to it.</p><p></span></span><span class="sentence"><span data-start="988.0">Once it’s running, an async function can suspend. </span></span><span class="sentence"><span data-start="992.0">When it does, it gives up control of the thread. </span></span><span class="sentence"><span data-start="995.0">But rather than giving control back to your function, </span></span><span class="sentence"><span data-start="998.0">it instead gives control of the thread to the system. </span></span><span class="sentence"><span data-start="1001.0">When that happens, your function is suspended too. </span></span><span class="sentence"><span data-start="1006.0">Suspending is the function’s way of telling the system, </span></span><span class="sentence"><span data-start="1009.0">“I know you have a lot of work to do. </span></span><span class="sentence"><span data-start="1011.0">You decide what’s most important.” </span></span><span class="sentence"><span data-start="1013.0">How cooperative is that? </span></span><span class="sentence"><span data-start="1015.0">So once the function suspends itself, </span></span><span class="sentence"><span data-start="1018.0">the system is free to use the thread to do other work. </span></span><span class="sentence"><span data-start="1022.0">At some point, the system will decide that the most </span></span><span class="sentence"><span data-start="1025.0">important work to be done is to continue running </span></span><span class="sentence"><span data-start="1028.0">the async function that had suspended itself earlier. </span></span><span class="sentence"><span data-start="1031.0">At that point, the system will resume it. </span></span><span class="sentence"><span data-start="1034.0">That async function is then back in control </span></span><span class="sentence"><span data-start="1038.0">of the thread and able to keep going about its work.</p><p></span></span><span class="sentence"><span data-start="1041.0">And if it wants, it can suspend itself again. </span></span><span class="sentence"><span data-start="1045.0">In fact, it can suspend itself as many times as it needs to.</p><p></span></span><span class="sentence"><span data-start="1049.0">On the other hand, it may not need to suspend itself at all. </span></span><span class="sentence"><span data-start="1053.0">While an async function may suspend, </span></span><span class="sentence"><span data-start="1056.0">just because it’s marked async </span></span><span class="sentence"><span data-start="1057.0">doesn’t necessarily mean that it will suspend. </span></span><span class="sentence"><span data-start="1061.0">And by the same token, just because you see an “await” </span></span><span class="sentence"><span data-start="1064.0">doesn’t mean the function will definitely suspend there. </span></span><span class="sentence"><span data-start="1069.0">But eventually, whether without ever suspending </span></span><span class="sentence"><span data-start="1072.0">or after resuming for the last time, </span></span><span class="sentence"><span data-start="1075.0">the function will finish, handing control of the thread </span></span><span class="sentence"><span data-start="1078.0">back to your function, along with a value or an error.</p><p></span></span><span class="sentence"><span data-start="1082.0">Let’s take another look at fetchThumbnail to see </span></span><span class="sentence"><span data-start="1085.0">what can happen when it suspends.</p><p></span></span><span class="sentence"><span data-start="1087.0">When fetchThumbnail calls URLSession’s async data method, </span></span><span class="sentence"><span data-start="1091.0">the data method stops executing on the thread in the special way </span></span><span class="sentence"><span data-start="1095.0">that only async functions can: by suspending. </span></span><span class="sentence"><span data-start="1099.0">It gives control of the thread to the system and asks </span></span><span class="sentence"><span data-start="1101.0">the system to schedule the work for URLSession’s data method.</p><p></span></span><span class="sentence"><span data-start="1106.0">But at this point, the system is in control, </span></span><span class="sentence"><span data-start="1109.0">and that work may not be started immediately. </span></span><span class="sentence"><span data-start="1112.0">The thread can be used for other things instead. </span></span><span class="sentence"><span data-start="1115.0">Let’s see how that might happen. </span></span><span class="sentence"><span data-start="1118.0">Suppose that after fetchThumbnail </span></span><span class="sentence"><span data-start="1119.0">has been called, the user taps a button </span></span><span class="sentence"><span data-start="1122.0">which will upload some data. </span></span><span class="sentence"><span data-start="1124.0">Say, for example, that they react to a post. </span></span><span class="sentence"><span data-start="1127.0">Then the system is free to execute the work </span></span><span class="sentence"><span data-start="1130.0">to post the user’s reaction </span></span><span class="sentence"><span data-start="1132.0">before the previously queued-up work.</p><p></span></span><span class="sentence"><span data-start="1135.0">Once that late-breaking work has completed, </span></span><span class="sentence"><span data-start="1137.0">URLSession’s data method may be resumed. </span></span><span class="sentence"><span data-start="1141.0">Or the system might execute other work instead. </span></span><span class="sentence"><span data-start="1144.0">Finally, once the data method finishes, </span></span><span class="sentence"><span data-start="1147.0">it will return to fetchThumbnail. </span></span><span class="sentence"><span data-start="1151.0">The fact that other work can be performed </span></span><span class="sentence"><span data-start="1153.0">while a function is suspended is why Swift insists </span></span><span class="sentence"><span data-start="1156.0">that you mark async calls with the await keyword. </span></span><span class="sentence"><span data-start="1159.0">You need to be aware that the state of your app </span></span><span class="sentence"><span data-start="1161.0">can change dramatically when your function suspends.</p><p></span></span><span class="sentence"><span data-start="1165.0">Now, this is also true </span></span><span class="sentence"><span data-start="1167.0">when you use completion handlers. </span></span><span class="sentence"><span data-start="1169.0">But because you don’t have all the ceremony </span></span><span class="sentence"><span data-start="1171.0">and indentation they entail in async/await code, </span></span><span class="sentence"><span data-start="1175.0">the await keyword is how you notice that a block </span></span><span class="sentence"><span data-start="1178.0">of code doesn’t execute as one transaction. </span></span><span class="sentence"><span data-start="1182.0">The function may suspend, and other things may happen </span></span><span class="sentence"><span data-start="1185.0">while it’s suspended between the lines of the function.</p><p></span></span><span class="sentence"><span data-start="1189.0">More than that, the function may resume </span></span><span class="sentence"><span data-start="1191.0">onto an entirely different thread. </span></span><span class="sentence"><span data-start="1194.0">To learn about these issues, see the “Protect mutable </span></span><span class="sentence"><span data-start="1196.0">state with Swift actors” session. </span></span><span class="sentence"><span data-start="1200.0">Here are a few important things to remember about async/await. </span></span><span class="sentence"><span data-start="1203.0">First, when you mark a function async, </span></span><span class="sentence"><span data-start="1206.0">you’re allowing it to suspend. </span></span><span class="sentence"><span data-start="1208.0">And when a function suspends itself, </span></span><span class="sentence"><span data-start="1210.0">it suspends its callers too. </span></span><span class="sentence"><span data-start="1212.0">So its callers must be async as well.</p><p></span></span><span class="sentence"><span data-start="1215.0">Second, to point out where in an async function it might </span></span><span class="sentence"><span data-start="1218.0">suspend one or many times, the await keyword is used.</p><p></span></span><span class="sentence"><span data-start="1224.0">Third, while an async function is suspended, </span></span><span class="sentence"><span data-start="1227.0">the thread is not blocked. </span></span><span class="sentence"><span data-start="1228.0">So the system is free to schedule other work. </span></span><span class="sentence"><span data-start="1231.0">Even work that gets kicked off later can be executed first. </span></span><span class="sentence"><span data-start="1235.0">That means your app’s state can change a great deal </span></span><span class="sentence"><span data-start="1238.0">while the function is suspended. </span></span><span class="sentence"><span data-start="1240.0">Finally, when an async function resumes, </span></span><span class="sentence"><span data-start="1243.0">the results returned from the async function it called </span></span><span class="sentence"><span data-start="1247.0">flow back into the original function, </span></span><span class="sentence"><span data-start="1249.0">and execution continues right where it left off. </span></span><span class="sentence"><span data-start="1252.0">You’ve seen how async/await works in Swift. </span></span><span class="sentence"><span data-start="1256.0">Now Robert will show you how to start using it </span></span><span class="sentence"><span data-start="1258.0">in your own projects. </span></span><span class="sentence"><span data-start="1260.0">Thanks, Nate. </span></span><span class="sentence"><span data-start="1262.0">Earlier, Nate showed you the app we’re building together. </span></span><span class="sentence"><span data-start="1265.0">The thumbnail function he converted </span></span><span class="sentence"><span data-start="1267.0">to adopt async/await was called in a few places, </span></span><span class="sentence"><span data-start="1270.0">so we’ll need to migrate them to adopt concurrency as well. </span></span><span class="sentence"><span data-start="1275.0">Let’s start with something critical </span></span><span class="sentence"><span data-start="1276.0">to modern software development: testing. </span></span><span class="sentence"><span data-start="1280.0">We wanted testing async code to be just as easy </span></span><span class="sentence"><span data-start="1283.0">as testing synchronous code, </span></span><span class="sentence"><span data-start="1285.0">so XCTest supports async out of the box. </span></span><span class="sentence"><span data-start="1289.0">What used to be a tedious process </span></span><span class="sentence"><span data-start="1291.0">of setting up an expectation, calling the API under test, </span></span><span class="sentence"><span data-start="1295.0">fulfilling the expectation, and then making sure to wait </span></span><span class="sentence"><span data-start="1299.0">for an arbitrary amount of time becomes as easy as adding </span></span><span class="sentence"><span data-start="1303.0">the async keyword to the test function, </span></span><span class="sentence"><span data-start="1306.0">removing the XCTest expectations, </span></span><span class="sentence"><span data-start="1308.0">its fulfillment, and the explicit await, </span></span><span class="sentence"><span data-start="1311.0">and instead awaiting the results of calling the new asynchronous </span></span><span class="sentence"><span data-start="1316.0">fetchThumbnail function that Nate showed you earlier.</p><p></span></span><span class="sentence"><span data-start="1321.0">Now that our tests are settled, </span></span><span class="sentence"><span data-start="1322.0">let’s zoom in on the application code itself. </span></span><span class="sentence"><span data-start="1326.0">In particular, the SwiftUI code behind </span></span><span class="sentence"><span data-start="1329.0">the thumbnail views in each of row of this list.</p><p></span></span><span class="sentence"><span data-start="1333.0">An image cell is created with a post, </span></span><span class="sentence"><span data-start="1335.0">and each post has an ID that we pass to the viewModel </span></span><span class="sentence"><span data-start="1339.0">so it can asynchronously retrieve the thumbnail. </span></span><span class="sentence"><span data-start="1342.0">You’ve already seen how to transform this call </span></span><span class="sentence"><span data-start="1345.0">from the testing code, so let’s give it a shot. </span></span><span class="sentence"><span data-start="1349.0">First we remove the completion handler, </span></span><span class="sentence"><span data-start="1352.0">then “try” is added to handle any errors, </span></span><span class="sentence"><span data-start="1356.0">and “await” to complete the call to an async function. </span></span><span class="sentence"><span data-start="1360.0">But when we try to build this code, something goes wrong. </span></span><span class="sentence"><span data-start="1364.0">The Swift compiler is telling us </span></span><span class="sentence"><span data-start="1366.0">that we cannot call async functions </span></span><span class="sentence"><span data-start="1368.0">in contexts that aren’t themselves async. </span></span><span class="sentence"><span data-start="1372.0">Here, the onAppear modifier takes a plain, </span></span><span class="sentence"><span data-start="1376.0">non-async closure, so there needs to be a way to bridge </span></span><span class="sentence"><span data-start="1380.0">the gap between the synchronous and the asynchronous worlds.</p><p></span></span><span class="sentence"><span data-start="1385.0">The solution is to use the async task function. </span></span><span class="sentence"><span data-start="1389.0">An async task packages up the work in the closure </span></span><span class="sentence"><span data-start="1392.0">and sends it to the system for immediate execution </span></span><span class="sentence"><span data-start="1394.0">on the next available thread, </span></span><span class="sentence"><span data-start="1396.0">like the async function on a global dispatch queue.</p><p></span></span><span class="sentence"><span data-start="1400.0">Its main benefit here is that async code can be </span></span><span class="sentence"><span data-start="1403.0">called from inside of sync contexts.</p><p></span></span><span class="sentence"><span data-start="1407.0">After another rebuild, the compiler is satisfied. </span></span><span class="sentence"><span data-start="1411.0">Async tasks are part of a family of APIs </span></span><span class="sentence"><span data-start="1414.0">that allow you to build rich concurrent Swift code </span></span><span class="sentence"><span data-start="1417.0">in a familiar and naturally structured style.</p><p></span></span><span class="sentence"><span data-start="1421.0">To learn more, </span></span><span class="sentence"><span data-start="1422.0">See “Explore structured concurrency in Swift.” </span></span><span class="sentence"><span data-start="1425.0">And to learn how you can take full advantage of async code </span></span><span class="sentence"><span data-start="1428.0">in SwiftUI apps, see “Discover concurrency in SwiftUI.” </span></span><span class="sentence"><span data-start="1434.0">We’ve finished up migrating all the places we were </span></span><span class="sentence"><span data-start="1437.0">calling the fetchThumbnail function. </span></span><span class="sentence"><span data-start="1439.0">But our app has a lot more opportunities </span></span><span class="sentence"><span data-start="1441.0">to adopt async/await. </span></span><span class="sentence"><span data-start="1443.0">To get up and running quickly, we recommend starting small </span></span><span class="sentence"><span data-start="1446.0">with an async alternative to an existing API. </span></span><span class="sentence"><span data-start="1451.0">The SDK offers hundreds of APIs that take completion handlers </span></span><span class="sentence"><span data-start="1456.0">because they do work on your behalf </span></span><span class="sentence"><span data-start="1458.0">in an asynchronous manner. </span></span><span class="sentence"><span data-start="1460.0">When these APIs are lined up side by side, </span></span><span class="sentence"><span data-start="1464.0">patterns begin to emerge.</p><p></span></span><span class="sentence"><span data-start="1467.0">Even though they may have different names </span></span><span class="sentence"><span data-start="1469.0">and different purposes, all of these functions </span></span><span class="sentence"><span data-start="1472.0">have the same essential API contract. </span></span><span class="sentence"><span data-start="1475.0">You call them, and they call you back with the provided </span></span><span class="sentence"><span data-start="1478.0">completion handlers, passing the result they obtained. </span></span><span class="sentence"><span data-start="1482.0">Earlier, Nate showed you that you could </span></span><span class="sentence"><span data-start="1484.0">await the results of asynchronous functions </span></span><span class="sentence"><span data-start="1487.0">to write more natural-looking code. </span></span><span class="sentence"><span data-start="1489.0">Wouldn’t it be awesome if we could turn </span></span><span class="sentence"><span data-start="1491.0">these callback blocks </span></span><span class="sentence"><span data-start="1493.0">into these async functions? </span></span><span class="sentence"><span data-start="1497.0">As of Swift 5.5, this is exactly what happens. </span></span><span class="sentence"><span data-start="1502.0">The Swift compiler automatically takes </span></span><span class="sentence"><span data-start="1504.0">a look at completion handler code imported from Objective-C </span></span><span class="sentence"><span data-start="1507.0">and provides an async alternative. </span></span><span class="sentence"><span data-start="1510.0">But we didn’t stop there. </span></span><span class="sentence"><span data-start="1512.0">Many delegate APIs also include methods </span></span><span class="sentence"><span data-start="1515.0">that pass a completion handler to you. </span></span><span class="sentence"><span data-start="1518.0">Calling the handler cooperatively </span></span><span class="sentence"><span data-start="1520.0">informs the framework </span></span><span class="sentence"><span data-start="1521.0">when an asynchronous task has completed. </span></span><span class="sentence"><span data-start="1524.0">Take this ClockKit complication data source </span></span><span class="sentence"><span data-start="1527.0">that calls fetchThumbnail </span></span><span class="sentence"><span data-start="1528.0">to display a timeline entry for a given post.</p><p></span></span><span class="sentence"><span data-start="1532.0">Just as before, we have to make sure </span></span><span class="sentence"><span data-start="1534.0">to call the completion handler on all paths, </span></span><span class="sentence"><span data-start="1537.0">and there’s a lot of extra noise here because of the closure.</p><p></span></span><span class="sentence"><span data-start="1541.0">With async await, this no longer needs to be the case. </span></span><span class="sentence"><span data-start="1545.0">This delegate method has an async alternative </span></span><span class="sentence"><span data-start="1548.0">we can use instead. </span></span><span class="sentence"><span data-start="1550.0">First, the async alternative’s name is used </span></span><span class="sentence"><span data-start="1554.0">which drops the leading “get.” </span></span><span class="sentence"><span data-start="1556.0">We recommend that async functions </span></span><span class="sentence"><span data-start="1558.0">omit leading words like “get” that communicate </span></span><span class="sentence"><span data-start="1561.0">when the results of a call are not directly returned. </span></span><span class="sentence"><span data-start="1565.0">After all, since this is an async </span></span><span class="sentence"><span data-start="1568.0">alternative function, it returns a timeline entry directly. </span></span><span class="sentence"><span data-start="1573.0">Now that there is an async context set up, </span></span><span class="sentence"><span data-start="1575.0">we call the async version of fetchThumbnail. </span></span><span class="sentence"><span data-start="1579.0">Finally, we return a timeline entry from this method </span></span><span class="sentence"><span data-start="1583.0">rather than calling the now-deleted completion block.</p><p></span></span><span class="sentence"><span data-start="1587.0">The async APIs we’ve highlighted here barely scratch the surface.</p><p></span></span><span class="sentence"><span data-start="1592.0">To learn more, see these sessions </span></span><span class="sentence"><span data-start="1595.0">which go into much greater detail about the APIs themselves </span></span><span class="sentence"><span data-start="1599.0">and how you can use them when adopting async/await.</p><p></span></span><span class="sentence"><span data-start="1603.0">All of these are examples of situations </span></span><span class="sentence"><span data-start="1605.0">where Swift will create async alternatives on your behalf. </span></span><span class="sentence"><span data-start="1609.0">But there will inevitably be places in your code </span></span><span class="sentence"><span data-start="1612.0">where you will need to create an async alternative yourself.</p><p></span></span><span class="sentence"><span data-start="1616.0">Let’s see what this looks like in practice.</p><p></span></span><span class="sentence"><span data-start="1619.0">In our app, we use this getPersistentPosts function </span></span><span class="sentence"><span data-start="1623.0">to retrieve any posts we persisted </span></span><span class="sentence"><span data-start="1625.0">to our Core Data store. </span></span><span class="sentence"><span data-start="1627.0">This function is called in a lot more places in our app </span></span><span class="sentence"><span data-start="1630.0">than the async thumbnail function was, so it would be </span></span><span class="sentence"><span data-start="1633.0">a really big change to just use async everywhere. </span></span><span class="sentence"><span data-start="1638.0">And since we’re using NSAsynchronousFetchRequest, </span></span><span class="sentence"><span data-start="1641.0">it seems like this function is a perfect candidate </span></span><span class="sentence"><span data-start="1644.0">for an async alternative. </span></span><span class="sentence"><span data-start="1646.0">First, we make an async function and convert the return value. </span></span><span class="sentence"><span data-start="1651.0">Since this function can yield an error, </span></span><span class="sentence"><span data-start="1654.0">we mark this function “throws” as well.</p><p></span></span><span class="sentence"><span data-start="1657.0">Next, we call the completion handler version </span></span><span class="sentence"><span data-start="1660.0">of getPersistentPosts and, well, now we’re stuck.</p><p></span></span><span class="sentence"><span data-start="1666.0">We need to return the result </span></span><span class="sentence"><span data-start="1667.0">from the callback back to the places awaiting </span></span><span class="sentence"><span data-start="1669.0">calls to the async persistentPosts function. </span></span><span class="sentence"><span data-start="1673.0">Not only that, those callers are in a suspended state. </span></span><span class="sentence"><span data-start="1677.0">We need to make sure to resume them </span></span><span class="sentence"><span data-start="1679.0">at the right point in time and with the right data </span></span><span class="sentence"><span data-start="1681.0">so that they can get on with the rest of their work.</p><p></span></span><span class="sentence"><span data-start="1685.0">Earlier, Nate showed you how Swift and the system </span></span><span class="sentence"><span data-start="1688.0">cooperate to take care of resuming async code for us. </span></span><span class="sentence"><span data-start="1692.0">Let’s dive a little deeper </span></span><span class="sentence"><span data-start="1694.0">into how this suspend/resume process works to see if we can </span></span><span class="sentence"><span data-start="1698.0">come up with a similar solution for our problem.</p><p></span></span><span class="sentence"><span data-start="1702.0">When the async version of persistentPosts </span></span><span class="sentence"><span data-start="1704.0">is called, it calls into Core Data. </span></span><span class="sentence"><span data-start="1707.0">At some later time, Core Data calls the completion handler </span></span><span class="sentence"><span data-start="1711.0">and passes the result of the fetch request. </span></span><span class="sentence"><span data-start="1714.0">This situation looks almost identical to the one </span></span><span class="sentence"><span data-start="1717.0">Nate showed you earlier when our fetchThumbnail function </span></span><span class="sentence"><span data-start="1720.0">asked the system, not Core Data, </span></span><span class="sentence"><span data-start="1722.0">to resume a suspended async function call.</p><p></span></span><span class="sentence"><span data-start="1726.0">All that’s missing is a bridge to await the completion handler </span></span><span class="sentence"><span data-start="1730.0">and resume with the fetch request’s results.</p><p></span></span><span class="sentence"><span data-start="1733.0">This pattern comes up all the time, </span></span><span class="sentence"><span data-start="1735.0">and it has a name: a continuation. </span></span><span class="sentence"><span data-start="1739.0">Throughout this session, Nate and I have already </span></span><span class="sentence"><span data-start="1741.0">showed you lots of examples of continuations: </span></span><span class="sentence"><span data-start="1744.0">methods that take completion blocks.</p><p></span></span><span class="sentence"><span data-start="1747.0">The caller of the method awaits the result of the function call </span></span><span class="sentence"><span data-start="1751.0">and provides a closure to specify what to do next. </span></span><span class="sentence"><span data-start="1755.0">When the function call completes, </span></span><span class="sentence"><span data-start="1757.0">it calls the completion handler to resume </span></span><span class="sentence"><span data-start="1759.0">whatever the caller wanted to do with the result. </span></span><span class="sentence"><span data-start="1763.0">This kind of cooperative execution </span></span><span class="sentence"><span data-start="1765.0">is exactly the way async functions in Swift work.</p><p></span></span><span class="sentence"><span data-start="1769.0">To make this explicit, Swift provides a feature </span></span><span class="sentence"><span data-start="1772.0">so that you can create, manage, </span></span><span class="sentence"><span data-start="1774.0">and resume continuations in a high-level and safe way.</p><p></span></span><span class="sentence"><span data-start="1780.0">Let’s return to our example </span></span><span class="sentence"><span data-start="1781.0">to see how continuations can help us finish </span></span><span class="sentence"><span data-start="1784.0">writing our async alternative.</p><p></span></span><span class="sentence"><span data-start="1787.0">The withCheckedThrowingContinuation </span></span><span class="sentence"><span data-start="1789.0">function lifts completion blocks with errors </span></span><span class="sentence"><span data-start="1792.0">up to throwing async Swift functions. </span></span><span class="sentence"><span data-start="1796.0">It has a counterpart called </span></span><span class="sentence"><span data-start="1797.0">withCheckedContinuations for the situations </span></span><span class="sentence"><span data-start="1800.0">where you know a function will never throw an error. </span></span><span class="sentence"><span data-start="1804.0">These functions are the way </span></span><span class="sentence"><span data-start="1805.0">to gain access to a continuation value </span></span><span class="sentence"><span data-start="1808.0">you can use to resume a suspended async function. </span></span><span class="sentence"><span data-start="1812.0">This also builds the first part of the bridge </span></span><span class="sentence"><span data-start="1814.0">by allowing us to await calls to getPersistentPosts.</p><p></span></span><span class="sentence"><span data-start="1819.0">Let’s finish building the bridge. </span></span><span class="sentence"><span data-start="1822.0">The continuation value provides a resume function </span></span><span class="sentence"><span data-start="1825.0">into which we place the results from the completion handler. </span></span><span class="sentence"><span data-start="1829.0">Not only that, but resume provides </span></span><span class="sentence"><span data-start="1832.0">the missing link we need to unsuspend any calls </span></span><span class="sentence"><span data-start="1835.0">awaiting the result of the persistentPosts function. </span></span><span class="sentence"><span data-start="1838.0">And there, in one neat package, is our finished bridge </span></span><span class="sentence"><span data-start="1842.0">from completion handlers to async functions.</p><p></span></span><span class="sentence"><span data-start="1846.0">Continuations provide a powerful way </span></span><span class="sentence"><span data-start="1848.0">to manually take control </span></span><span class="sentence"><span data-start="1850.0">over the execution of an async function, </span></span><span class="sentence"><span data-start="1853.0">but there are some things to keep in mind. </span></span><span class="sentence"><span data-start="1856.0">Continuations have a simple but important contract. </span></span><span class="sentence"><span data-start="1860.0">Resume must be called exactly once on every path. </span></span><span class="sentence"><span data-start="1864.0">But don’t worry. Swift has your back here.</p><p></span></span><span class="sentence"><span data-start="1868.0">If the continuation is discarded without resume being called, </span></span><span class="sentence"><span data-start="1872.0">the Swift runtime will log a warning </span></span><span class="sentence"><span data-start="1874.0">since this will result in async calls never unsuspending.</p><p></span></span><span class="sentence"><span data-start="1878.0">If a continuation is resumed multiple times </span></span><span class="sentence"><span data-start="1881.0">in the same function, however, </span></span><span class="sentence"><span data-start="1883.0">this is a more serious error as it can corrupt program data. </span></span><span class="sentence"><span data-start="1887.0">To combat this, the Swift runtime will detect </span></span><span class="sentence"><span data-start="1890.0">attempts to call resume multiple times and will ensure </span></span><span class="sentence"><span data-start="1893.0">a fatal error occurs at the second resumption point.</p><p></span></span><span class="sentence"><span data-start="1897.0">With this in mind, let’s highlight one more </span></span><span class="sentence"><span data-start="1900.0">important place you might use checked continuations.</p><p></span></span><span class="sentence"><span data-start="1904.0">Many APIs are event driven. </span></span><span class="sentence"><span data-start="1907.0">They provide delegate callbacks to notify </span></span><span class="sentence"><span data-start="1909.0">our application at specific critical points </span></span><span class="sentence"><span data-start="1912.0">and allow it to respond appropriately. </span></span><span class="sentence"><span data-start="1915.0">In order to properly adopt async/await, </span></span><span class="sentence"><span data-start="1917.0">we’ll have to store the continuation </span></span><span class="sentence"><span data-start="1919.0">and resume it later. </span></span><span class="sentence"><span data-start="1922.0">As before, we create a checked continuation.</p><p></span></span><span class="sentence"><span data-start="1927.0">Then we save it and kick off the work.</p><p></span></span><span class="sentence"><span data-start="1932.0">To respect the API contract </span></span><span class="sentence"><span data-start="1934.0">of checked continuations, we make sure to resume </span></span><span class="sentence"><span data-start="1937.0">the active continuation, and finally nil it out </span></span><span class="sentence"><span data-start="1942.0">so we’re protected from calling it more than once.</p><p></span></span><span class="sentence"><span data-start="1945.0">Always remember: the checked continuation value here </span></span><span class="sentence"><span data-start="1949.0">represents the ability to manually resume </span></span><span class="sentence"><span data-start="1951.0">any async calls to this API, </span></span><span class="sentence"><span data-start="1954.0">so it must be called on all paths.</p><p></span></span><span class="sentence"><span data-start="1957.0">If your delegate API is called many times or not at all </span></span><span class="sentence"><span data-start="1960.0">in certain circumstances, it is critical to resume </span></span><span class="sentence"><span data-start="1964.0">any active continuations exactly once.</p><p></span></span><span class="sentence"><span data-start="1969.0">To learn more about the lower-level details </span></span><span class="sentence"><span data-start="1971.0">of Swift concurrency, including continuations, </span></span><span class="sentence"><span data-start="1974.0">see the “Swift concurrency: Behind the scenes” session.</p><p></span></span><span class="sentence"><span data-start="1978.0">This has been a whirlwind tour of async/await in Swift. </span></span><span class="sentence"><span data-start="1983.0">We’ve shown you just how the async and await keywords </span></span><span class="sentence"><span data-start="1986.0">work at runtime and how you can adopt them </span></span><span class="sentence"><span data-start="1988.0">in your applications and frameworks. </span></span><span class="sentence"><span data-start="1991.0">To get you started, we gave you a sampling of the async APIs </span></span><span class="sentence"><span data-start="1994.0">available in the SDK and showed you how to bridge </span></span><span class="sentence"><span data-start="1997.0">your existing code from the synchronous world </span></span><span class="sentence"><span data-start="2000.0">to the async world.</p><p></span></span><span class="sentence"><span data-start="2003.0">Async/await is the foundation </span></span><span class="sentence"><span data-start="2005.0">of a whole universe of Swift concurrency features. </span></span><span class="sentence"><span data-start="2008.0">We’re excited to see what you build with them. </span></span><span class="sentence"><span data-start="2011.0">Thank you for watching.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>3:43 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=223" data-start-time="223">Writing a function using completion handlers</a></p>
+										<pre class="code-source"><code><span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">fetchThumbnail</span>(<span class="syntax-params">for</span> <span class="syntax-params">id</span>: <span class="syntax-type">String</span>, <span class="syntax-params">completion</span>: <span class="syntax-keyword">@escaping</span> (<span class="syntax-type">UIImage</span>?, <span class="syntax-type">Error</span>?) -&gt; <span class="syntax-type">Void</span>)</span> {
+    <span class="syntax-keyword">let</span> request <span class="syntax-operator">=</span> thumbnailURLRequest(for: id)
+    <span class="syntax-keyword">let</span> task <span class="syntax-operator">=</span> <span class="syntax-type">URLSession</span>.shared.dataTask(with: request) { data, response, error <span class="syntax-keyword">in</span>
+        <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> error <span class="syntax-operator">=</span> error {
+            completion(<span class="syntax-literal">nil</span>, error)
+        } <span class="syntax-keyword">else</span> <span class="syntax-keyword">if</span> (response <span class="syntax-keyword">as?</span> <span class="syntax-type">HTTPURLResponse</span>)<span class="syntax-operator">?</span>.statusCode <span class="syntax-operator">!=</span> <span class="syntax-number">200</span> {
+            completion(<span class="syntax-literal">nil</span>, <span class="syntax-type">FetchError</span>.badID)
+        } <span class="syntax-keyword">else</span> {
+            <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> image <span class="syntax-operator">=</span> <span class="syntax-type">UIImage</span>(data: data<span class="syntax-operator">!</span>) <span class="syntax-keyword">else</span> {
+                completion(<span class="syntax-literal">nil</span>, <span class="syntax-type">FetchError</span>.badImage)
+                <span class="syntax-keyword">return</span>
+            }
+            image.prepareThumbnail(of: <span class="syntax-type">CGSize</span>(width: <span class="syntax-number">40</span>, height: <span class="syntax-number">40</span>)) { thumbnail <span class="syntax-keyword">in</span>
+                <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> thumbnail <span class="syntax-keyword">else</span> {
+                    completion(<span class="syntax-literal">nil</span>, <span class="syntax-type">FetchError</span>.badImage)
+                    <span class="syntax-keyword">return</span>
+                }
+                completion(thumbnail, <span class="syntax-literal">nil</span>)
+            }
+        }
+    }
+    task.resume()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:00 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=480" data-start-time="480">Using completion handlers with the Result type</a></p>
+										<pre class="code-source"><code><span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">fetchThumbnail</span>(<span class="syntax-params">for</span> <span class="syntax-params">id</span>: <span class="syntax-type">String</span>, <span class="syntax-params">completion</span>: <span class="syntax-keyword">@escaping</span> (<span class="syntax-type">Result</span>&lt;<span class="syntax-type">UIImage</span>, <span class="syntax-type">Error</span>&gt;) -&gt; <span class="syntax-type">Void</span>)</span> {
+    <span class="syntax-keyword">let</span> request <span class="syntax-operator">=</span> thumbnailURLRequest(for: id)
+    <span class="syntax-keyword">let</span> task <span class="syntax-operator">=</span> <span class="syntax-type">URLSession</span>.shared.dataTask(with: request) { data, response, error <span class="syntax-keyword">in</span>
+        <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> error <span class="syntax-operator">=</span> error {
+            completion(.failure(error))
+        } <span class="syntax-keyword">else</span> <span class="syntax-keyword">if</span> (response <span class="syntax-keyword">as?</span> <span class="syntax-type">HTTPURLResponse</span>)<span class="syntax-operator">?</span>.statusCode <span class="syntax-operator">!=</span> <span class="syntax-number">200</span> {
+            completion(.failure(<span class="syntax-type">FetchError</span>.badID))
+        } <span class="syntax-keyword">else</span> {
+            <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> image <span class="syntax-operator">=</span> <span class="syntax-type">UIImage</span>(data: data<span class="syntax-operator">!</span>) <span class="syntax-keyword">else</span> {
+                completion(.failure(<span class="syntax-type">FetchError</span>.badImage))
+                <span class="syntax-keyword">return</span>
+            }
+            image.prepareThumbnail(of: <span class="syntax-type">CGSize</span>(width: <span class="syntax-number">40</span>, height: <span class="syntax-number">40</span>)) { thumbnail <span class="syntax-keyword">in</span>
+                <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> thumbnail <span class="syntax-keyword">else</span> {
+                    completion(.failure(<span class="syntax-type">FetchError</span>.badImage))
+                    <span class="syntax-keyword">return</span>
+                }
+                completion(.success(thumbnail))
+            }
+        }
+    }
+    task.resume()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:30 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=510" data-start-time="510">Using async/await</a></p>
+										<pre class="code-source"><code><span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">fetchThumbnail</span>(<span class="syntax-params">for</span> <span class="syntax-params">id</span>: <span class="syntax-type">String</span>)</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">UIImage</span> {
+    <span class="syntax-keyword">let</span> request <span class="syntax-operator">=</span> thumbnailURLRequest(for: id)  
+    <span class="syntax-keyword">let</span> (data, response) <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-type">URLSession</span>.shared.data(for: request)
+    <span class="syntax-keyword">guard</span> (response <span class="syntax-keyword">as?</span> <span class="syntax-type">HTTPURLResponse</span>)<span class="syntax-operator">?</span>.statusCode <span class="syntax-operator">==</span> <span class="syntax-number">200</span> <span class="syntax-keyword">else</span> { <span class="syntax-keyword">throw</span> <span class="syntax-type">FetchError</span>.badID }
+    <span class="syntax-keyword">let</span> maybeImage <span class="syntax-operator">=</span> <span class="syntax-type">UIImage</span>(data: data)
+    <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> maybeImage<span class="syntax-operator">?</span>.thumbnail <span class="syntax-keyword">else</span> { <span class="syntax-keyword">throw</span> <span class="syntax-type">FetchError</span>.badImage }
+    <span class="syntax-keyword">return</span> thumbnail
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=795" data-start-time="795">Async properties</a></p>
+										<pre class="code-source"><code><span class="syntax-class"><span class="syntax-keyword">extension</span> <span class="syntax-title">UIImage</span> </span>{
+    <span class="syntax-keyword">var</span> thumbnail: <span class="syntax-type">UIImage</span>? {
+        <span class="syntax-keyword">get</span> <span class="syntax-keyword">async</span> {
+            <span class="syntax-keyword">let</span> size <span class="syntax-operator">=</span> <span class="syntax-type">CGSize</span>(width: <span class="syntax-number">40</span>, height: <span class="syntax-number">40</span>)
+            <span class="syntax-keyword">return</span> <span class="syntax-keyword">await</span> <span class="syntax-keyword">self</span>.byPreparingThumbnail(ofSize: size)
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:17 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=857" data-start-time="857">Async sequences</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">for</span> <span class="syntax-keyword">await</span> id <span class="syntax-keyword">in</span> staticImageIDsURL.lines {
+    <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> fetchThumbnail(for: id)
+    collage.add(thumbnail)
+}
+<span class="syntax-keyword">let</span> result <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> collage.draw()</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>21:22 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1282" data-start-time="1282">Testing using XCTestExpectation</a></p>
+										<pre class="code-source"><code><span class="syntax-class"><span class="syntax-keyword">class</span> <span class="syntax-title">MockViewModelSpec</span>: <span class="syntax-title">XCTestCase</span> </span>{
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">testFetchThumbnails</span>()</span> <span class="syntax-keyword">throws</span> {
+        <span class="syntax-keyword">let</span> expectation <span class="syntax-operator">=</span> <span class="syntax-type">XCTestExpectation</span>(description: <span class="syntax-string">&quot;mock thumbnails completion&quot;</span>)
+        <span class="syntax-keyword">self</span>.mockViewModel.fetchThumbnail(for: mockID) { result, error <span class="syntax-keyword">in</span>
+            <span class="syntax-type">XCTAssertNil</span>(error)
+            expectation.fulfill()
+        }
+        wait(for: [expectation], timeout: <span class="syntax-number">5.0</span>)
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>21:56 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1316" data-start-time="1316">Testing using async/await</a></p>
+										<pre class="code-source"><code><span class="syntax-class"><span class="syntax-keyword">class</span> <span class="syntax-title">MockViewModelSpec</span>: <span class="syntax-title">XCTestCase</span> </span>{
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">testFetchThumbnails</span>()</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+        <span class="syntax-type">XCTAssertNoThrow</span>(<span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-keyword">self</span>.mockViewModel.fetchThumbnail(for: mockID))
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>22:30 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1350" data-start-time="1350">Bridging from sync to async</a></p>
+										<pre class="code-source"><code><span class="syntax-class"><span class="syntax-keyword">struct</span> <span class="syntax-title">ThumbnailView</span>: <span class="syntax-title">View</span> </span>{
+    <span class="syntax-meta">@ObservedObject</span> <span class="syntax-keyword">var</span> viewModel: <span class="syntax-type">ViewModel</span>
+    <span class="syntax-keyword">var</span> post: <span class="syntax-type">Post</span>
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> image: <span class="syntax-type">UIImage</span>?
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+        <span class="syntax-type">Image</span>(uiImage: <span class="syntax-keyword">self</span>.image <span class="syntax-operator">??</span> placeholder)
+            .onAppear {
+                <span class="syntax-type">Task</span> {
+                    <span class="syntax-keyword">self</span>.image <span class="syntax-operator">=</span> <span class="syntax-keyword">try?</span> <span class="syntax-keyword">await</span> <span class="syntax-keyword">self</span>.viewModel.fetchThumbnail(for: post.id)
+                }
+            }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>25:56 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1556" data-start-time="1556">Async APIs in the SDK</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">import</span> ClockKit
+
+<span class="syntax-class"><span class="syntax-keyword">extension</span> <span class="syntax-title">ComplicationController</span>: <span class="syntax-title">CLKComplicationDataSource</span> </span>{
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">currentTimelineEntry</span>(<span class="syntax-params">for</span> <span class="syntax-params">complication</span>: <span class="syntax-type">CLKComplication</span>)</span> <span class="syntax-keyword">async</span> -&gt; <span class="syntax-type">CLKComplicationTimelineEntry</span>? {
+        <span class="syntax-keyword">let</span> date <span class="syntax-operator">=</span> <span class="syntax-type">Date</span>()
+        <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> <span class="syntax-keyword">try?</span> <span class="syntax-keyword">await</span> <span class="syntax-keyword">self</span>.viewModel.fetchThumbnail(for: post.id)
+        <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> thumbnail <span class="syntax-operator">=</span> thumbnail <span class="syntax-keyword">else</span> {
+            <span class="syntax-keyword">return</span> <span class="syntax-literal">nil</span>
+        }
+
+        <span class="syntax-keyword">let</span> entry <span class="syntax-operator">=</span> <span class="syntax-keyword">self</span>.createTimelineEntry(for: thumbnail, date: date)
+        <span class="syntax-keyword">return</span> entry
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>26:59 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1619" data-start-time="1619">Async alternatives and continuations</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// Existing function</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">getPersistentPosts</span>(<span class="syntax-params">completion</span>: <span class="syntax-keyword">@escaping</span> ([<span class="syntax-type">Post</span>], <span class="syntax-type">Error</span>?) -&gt; <span class="syntax-type">Void</span>)</span> {       
+    <span class="syntax-keyword">do</span> {
+        <span class="syntax-keyword">let</span> req <span class="syntax-operator">=</span> <span class="syntax-type">Post</span>.fetchRequest()
+        req.sortDescriptors <span class="syntax-operator">=</span> [<span class="syntax-type">NSSortDescriptor</span>(key: <span class="syntax-string">&quot;date&quot;</span>, ascending: <span class="syntax-literal">true</span>)]
+        <span class="syntax-keyword">let</span> asyncRequest <span class="syntax-operator">=</span> <span class="syntax-type">NSAsynchronousFetchRequest</span>&lt;<span class="syntax-type">Post</span>&gt;(fetchRequest: req) { result <span class="syntax-keyword">in</span>
+            completion(result.finalResult <span class="syntax-operator">??</span> [], <span class="syntax-literal">nil</span>)
+        }
+        <span class="syntax-keyword">try</span> <span class="syntax-keyword">self</span>.managedObjectContext.execute(asyncRequest)
+    } <span class="syntax-keyword">catch</span> {
+        completion([], error)
+    }
+}
+
+<span class="syntax-comment">// Async alternative</span>
+<span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">persistentPosts</span>()</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Post</span>] {       
+    <span class="syntax-keyword">typealias</span> <span class="syntax-type">PostContinuation</span> <span class="syntax-operator">=</span> <span class="syntax-type">CheckedContinuation</span>&lt;[<span class="syntax-type">Post</span>], <span class="syntax-type">Error</span>&gt;
+    <span class="syntax-keyword">return</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> withCheckedThrowingContinuation { (continuation: <span class="syntax-type">PostContinuation</span>) <span class="syntax-keyword">in</span>
+        <span class="syntax-keyword">self</span>.getPersistentPosts { posts, error <span class="syntax-keyword">in</span>
+            <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> error <span class="syntax-operator">=</span> error { 
+                continuation.resume(throwing: error) 
+            } <span class="syntax-keyword">else</span> {
+                continuation.resume(returning: posts)
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>31:44 - <a class="jump-to-time-sample" href="/videos/play/wwdc2021/10132/?time=1904" data-start-time="1904">Storing the continuation for delegate callbacks</a></p>
+										<pre class="code-source"><code><span class="syntax-class"><span class="syntax-keyword">class</span> <span class="syntax-title">ViewController</span>: <span class="syntax-title">UIViewController</span> </span>{
+    <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> activeContinuation: <span class="syntax-type">CheckedContinuation</span>&lt;[<span class="syntax-type">Post</span>], <span class="syntax-type">Error</span>&gt;?
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">sharedPostsFromPeer</span>()</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Post</span>] {
+        <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> withCheckedThrowingContinuation { continuation <span class="syntax-keyword">in</span>
+            <span class="syntax-keyword">self</span>.activeContinuation <span class="syntax-operator">=</span> continuation
+            <span class="syntax-keyword">self</span>.peerManager.syncSharedPosts()
+        }
+    }
+}
+
+<span class="syntax-class"><span class="syntax-keyword">extension</span> <span class="syntax-title">ViewController</span>: <span class="syntax-title">PeerSyncDelegate</span> </span>{
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">peerManager</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">manager</span>: <span class="syntax-type">PeerManager</span>, <span class="syntax-params">received</span> <span class="syntax-params">posts</span>: [<span class="syntax-type">Post</span>])</span> {
+        <span class="syntax-keyword">self</span>.activeContinuation<span class="syntax-operator">?</span>.resume(returning: posts)
+        <span class="syntax-keyword">self</span>.activeContinuation <span class="syntax-operator">=</span> <span class="syntax-literal">nil</span> <span class="syntax-comment">// guard against multiple calls to resume</span>
+    }
+
+    <span class="syntax-function"><span class="syntax-keyword">func</span> <span class="syntax-title">peerManager</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">manager</span>: <span class="syntax-type">PeerManager</span>, <span class="syntax-params">hadError</span> <span class="syntax-params">error</span>: <span class="syntax-type">Error</span>)</span> {
+        <span class="syntax-keyword">self</span>.activeContinuation<span class="syntax-operator">?</span>.resume(throwing: error)
+        <span class="syntax-keyword">self</span>.activeContinuation <span class="syntax-operator">=</span> <span class="syntax-literal">nil</span> <span class="syntax-comment">// guard against multiple calls to resume</span>
+    }
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC21" 
+		data-event-id="wwdc2021-10132" 
+		data-session-id="10132" 
+		data-video-name="Meet async/await in Swift" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?54232608030">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+		
+		<developer-breadcrumbs>
+			<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+				<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2021/">WWDC21</a></li>				<li class="footer-breadcrumbs-item">Meet async/await in Swift</li>
+			
+		</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?54232608030">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?45232608030"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?49002609080"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?17232610030"></script>
+	<script src="/videos/scripts/hls/hls.min.js?17152648117"></script>
+	
+</body>
+</html>

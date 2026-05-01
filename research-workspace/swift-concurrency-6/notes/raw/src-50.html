@@ -1,0 +1,401 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<meta name="fediverse:creator" content="@mattiem@mastodon.social" />
+		<meta name="author" content="Matt Massicotte" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content="massicotte.org" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://massicotte.org/step-by-step-conforming-to-protocols/" />
+
+		<link rel="stylesheet" href="/style.css?v=1">
+		<link type="application/atom+xml" rel="alternate" href="https://www.massicotte.org/atom.xml" title="massicotte.org"/>
+
+		<title>Concurrency Step-by-Step: Conforming to Protocols</title>
+		<meta property="description" content="Protocols are all over the place, but mixing them with isolated types can be tricky." />
+		<meta property="og:description" content="Protocols are all over the place, but mixing them with isolated types can be tricky." />
+
+	</head>
+	<body>
+		<header>
+			<div id="logo">
+				<h1><a href="/">Matt Massicotte</a></h1>
+				<ol class="socials">
+					<li>
+						<a rel="me" href="https://mastodon.social/@mattiem" target="_blank" title="Mastodon">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#mastodon"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://bsky.app/profile/massicotte.org" target="_blank" title="Bluesky">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#bluesky"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.linkedin.com/in/mattmassicotte/" target="_blank" title="LinkedIn">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#linkedin"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/mattmassicotte" target="_blank" title="GitHub">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#github"></use>
+							</svg>
+						</a>
+					</li>
+				</ol>
+			</div>
+			<ol class="links">
+				<li><a href="/blog">blog</a></li>
+				<li><a href="/about">about</a></li>
+				<li><a href="/consulting">hire me</a></li>
+			</ol>
+		</header>
+		<div id="content">
+			
+
+<div class="post">
+	
+<h1>Concurrency Step-by-Step: Conforming to Protocols</h1>
+
+<div>
+	<p>October 25, 2025</p>
+
+	
+</div>
+
+<p>If there's one topic that I find intimidating, it's protocols. They are very powerful and in extremely wide use. But I'm sitting here, trying to figure out how to lead into this discussion and I'm already getting overwhelmed. That's because protocols can be incredibly complicated.</p>
+<p>There are just so many different kinds of problems that can come up with them. I won't be able to cover them all in one post. So, I'm going to focus on one small (heh) part: adding a conformance.</p>
+<p>This is the fourth in a series all about trying to explore and understand concurrency from a more practical and foundational perspective. The last one was about <a href="/step-by-step-stateful-systems">stateful systems</a>.</p>
+<h2 id="getting-set-up">Getting set up</h2>
+<p>I wish it weren't the case, but we haven't even gotten started and already we have a problem. As of Swift 6.2, the meaning of code can potentially be ambiguous without also knowing compiler settings. This will be <strong>particularly</strong> relevant for this topic. So, I'm going to do my best to be very clear about what settings, if any, I'm relying on.</p>
+<p>We're also going to follow a similar pattern to all the previous posts in the series by making a small SwiftUI app.</p>
+<h2 id="a-view-and-a-model">A View and a Model</h2>
+<p>Here's the entirety of our application. One SwiftUI view and an <code>Observable</code> that holds some state.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: MainActor</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: enabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-meta z-import z-swift"><span class="z-keyword z-other z-import z-swift">import</span> <span class="z-support z-type z-module z-import z-swift">SwiftUI</span></span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> state: <span class="z-support z-type z-swift">Bool</span> <span class="z-keyword z-operator z-assignment z-swift">=</span> <span class="z-keyword z-constant z-boolean z-swift">true</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> imageName: <span class="z-support z-type z-swift">String</span> {
+</span><span class="z-source z-swift">		state <span class="z-keyword z-operator z-ternary z-swift">?</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span> <span class="z-keyword z-operator z-ternary z-swift">:</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">.</span><span class="z-string z-quoted z-double z-swift">f</span><span class="z-string z-quoted z-double z-swift">i</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">toggle</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		state<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">struct</span> ContentView: View {
+</span><span class="z-source z-swift">	<span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>State</span> <span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> model <span class="z-keyword z-operator z-assignment z-swift">=</span> ImageModel()
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> body: some View {
+</span><span class="z-source z-swift">		Image(systemName: model<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>imageName)
+</span><span class="z-source z-swift">			<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>imageScale(<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>large)
+</span><span class="z-source z-swift">			<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>foregroundStyle(<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>tint)
+</span><span class="z-source z-swift">			<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>onTapGesture {
+</span><span class="z-source z-swift">				model<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span><span class="z-source z-swift">			}
+</span><span class="z-source z-swift">			<span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>padding()
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>This is a super boring application. But it will work for what we're trying to do. Probably the most interesting part of this entire thing are the two comments at the top.</p>
+<h2 id="approachable-concurrency">"Approachable Concurrency"</h2>
+<p>These are the default settings you get with Xcode 26. Note that I am not using the term "Approachable Concurrency" here. That is actually an Xcode-specific build setting that controls a group of compiler flags. I think it's important you are at least aware that, from the Swift compiler's perspective, there is no such thing as "Approachable Concurrency". I'm indicating the actual compiler flags that matter to us here explicitly.</p>
+<p>In the Swift 6 language mode, there are only <strong>two</strong> flags "Approachable Concurrency" changes: <code>InferIsolatedConformances</code> and <code>NonisolatedNonsendingByDefault</code>. It switches on more stuff in 5 mode, but those will not affect this material.</p>
+<p>I also want to be extremely clear that a default isolation of <code>MainActor</code> and the settings in "Approachable Concurrency" are <strong>completely</strong> independent. I fear we are getting close as a community to internalizing the idea that these things are the same, or maybe at least interchangeable.</p>
+<p><strong>They are neither</strong>.</p>
+<p>Ok. Back to the problem at hand.</p>
+<h2 id="equality">Equality</h2>
+<p>I frequently try to make model-like types I work with conform to <a href="https://developer.apple.com/documentation/swift/equatable"><code>Equatable</code></a>. It can make them easier to test.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Test</span>
+</span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">toggleTwiceResets</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-storage z-type z-swift">let</span> modelA <span class="z-keyword z-operator z-assignment z-swift">=</span> ImageModel()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-storage z-type z-swift">let</span> modelB <span class="z-keyword z-operator z-assignment z-swift">=</span> ImageModel()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	modelA<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	modelA<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	#expect(modelA <span class="z-keyword z-operator z-comparative z-swift">==</span> modelB)
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span></code></pre>
+<p>May I remind you that it is <strong>incredibly</strong> difficult to come up with example code that is simultaneously illustrative, simple, and interesting. This test is pretty dumb, but I hope you can at least see where I'm going with it.</p>
+<p>Let's zoom in on the <code>ImageModel</code> type here and add an <code>Equatable</code> conformance so we can make this test code work.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: MainActor</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: enabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> state: <span class="z-support z-type z-swift">Bool</span> <span class="z-keyword z-operator z-assignment z-swift">=</span> <span class="z-keyword z-constant z-boolean z-swift">true</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> imageName: <span class="z-support z-type z-swift">String</span> {
+</span><span class="z-source z-swift">		state <span class="z-keyword z-operator z-ternary z-swift">?</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span> <span class="z-keyword z-operator z-ternary z-swift">:</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">.</span><span class="z-string z-quoted z-double z-swift">f</span><span class="z-string z-quoted z-double z-swift">i</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">toggle</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		state<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>There's the <code>Equatable</code> conformance, added via an extension. All is well!</p>
+<p>(<strong>Update!</strong> <a href="https://portfolio-mathis-three.vercel.app">Mathias</a> helped to remind me of something very confusing I forgot to mention! If you switch the default isolation to <code>MainActor</code>, the compiler will unconditionally enable <code>InferIsolatedConformances</code> implicitly.)</p>
+<h2 id="is-all-well">Is all well?</h2>
+<p>This code works. But, the <strong>only</strong> reason it works is because we're (perhaps unknowingly) making use of a very powerful new feature of Swift 6.2: <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0470-isolated-conformances.md">isolated conformances</a>.</p>
+<p>To better understand the issue it is solving, we're going to change our settings so our code has the same semantics as 6.1 and earlier.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: nonisolated</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: disabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> state: <span class="z-support z-type z-swift">Bool</span> <span class="z-keyword z-operator z-assignment z-swift">=</span> <span class="z-keyword z-constant z-boolean z-swift">true</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> imageName: <span class="z-support z-type z-swift">String</span> {
+</span><span class="z-source z-swift">		state <span class="z-keyword z-operator z-ternary z-swift">?</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span> <span class="z-keyword z-operator z-ternary z-swift">:</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">.</span><span class="z-string z-quoted z-double z-swift">f</span><span class="z-string z-quoted z-double z-swift">i</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">toggle</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		state<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>I've made exactly three changes. First, I switched off the <code>MainActor</code> default isolation. Second, I have disabled the <code>InferIsolatedConformances</code> setting. And third, I have made the static isolation explicit so the type remains <code>MainActor</code>-isolated.</p>
+<p>It's important to note that <code>ImageModel</code> was <code>MainActor</code>-isolated before too, we were just using the default.</p>
+<p>With this configuration, the code now fails to compile.</p>
+<pre class="z-code"><code><span class="z-text z-plain">Conformance of &#39;ImageModel&#39; to protocol &#39;Equatable&#39; crosses into main actor-isolated code and can cause data races
+</span></code></pre>
+<h2 id="nonisolated-protocols">Nonisolated protocols</h2>
+<p>Before we look at the possible solutions to this problem, we have to understand what's going on. What we are seeing here is <strong>extremely</strong> common. So common, it has an <a href="https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems#Protocol-Conformance-Isolation-Mismatch">entire section</a> within the "Common Compiler Errors" page of the Swift 6 migration guide. There have been <strong>two</strong> evolution proposals (<a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0423-dynamic-actor-isolation.md">SE-0423</a> and <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0470-isolated-conformances.md">SE-0470</a>) specifically targeting the issue.</p>
+<p>What I'm trying to say is it comes up a lot.</p>
+<p>But we are going to figure this out. Let's start by looking at the <code>Equatable</code> protocol.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-keyword z-other z-access-level-modifier z-swift">public</span> <span class="z-storage z-type z-swift">protocol</span> Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: <span class="z-keyword z-other z-statement z-swift">Self</span>, rhs: <span class="z-keyword z-other z-statement z-swift">Self</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span>
+</span></span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-meta z-function-result z-swift">}
+</span></span></span></code></pre>
+<p><code>Equatable</code> actually has a fair bit going on. It's all about defining the meaning of the <code>==</code> operator, so that you can compare two instances of the conforming type. However, this protocol is relying on something subtle and implicit.</p>
+<p>This protocol wants to be able to invoke <code>==</code> on a type, synchronously, from any thread at any time. It has no notion of "thread-safety". Why would it? <code>Equatable</code> is about checking for equality and that's all. Thread-safety is entirely out of the scope of what it is trying to do.</p>
+<p>Swift's concurrency system has a way to express this idea. Something that does not require the protection of an actor is <code>nonisolated</code>. This is what the <code>Equatable</code> protocol looks like with that made explicit.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-keyword z-other z-access-level-modifier z-swift">public</span> <span class="z-storage z-type z-swift">protocol</span> Equatable {
+</span><span class="z-source z-swift">	nonisolated <span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: <span class="z-keyword z-other z-statement z-swift">Self</span>, rhs: <span class="z-keyword z-other z-statement z-swift">Self</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span>
+</span></span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-meta z-function-result z-swift">}
+</span></span></span></code></pre>
+<p>The idea that <code>nonisolated</code> should be the default for all declarations is actually very reasonable. Prior to Swift 5.5, the language had no way to express thread-safety. There was no such thing as isolation. No declarations had the protection of an actor, and that's exactly what <code>nonisolated</code> means. Thread-safety, if even required at all, has to come from somewhere else.</p>
+<h2 id="conformance-mismatch">Conformance Mismatch</h2>
+<p>Now, let's review our code. I'm going to trim out a little bit just to keep things manageable.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: nonisolated</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: disabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	<span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>Our type is <code>MainActor</code>. We have declared that this type is only safe to access on the main thread. And the compiler has inferred that if the type is <code>MainActor</code>, by default all its methods should be <code>MainActor</code> too. I've just annotated it explicitly to make that really clear.</p>
+<p>But, <code>Equatable</code> has no such restriction. It describes types that can be compared from <strong>anywhere</strong>. It wants a nonisolated <code>==</code>, but we have one that is only usable from the <code>MainActor</code>. We cannot have a method that is both usable from anywhere and also only usable from the <code>MainActor</code>.</p>
+<p>This is known as a "protocol conformance isolation mismatch". We are very <strong>close</strong> to conforming to <code>Equatable</code>, but these differing requirements are in conflict.</p>
+<h2 id="dynamic-isolation">Dynamic isolation</h2>
+<p>The issue is <code>Equatable</code> needs this method to be <code>nonisolated</code>. So let's at least get that part sorted out.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	nonisolated <span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>We're going to cut off the <code>MainActor</code> inference by declaring our function <code>nonisolated</code>. This now perfectly matches what <code>Equatable</code> wants. Except now we have a <strong>different</strong> problem, inside the implementation.</p>
+<pre class="z-code"><code><span class="z-text z-plain">Main actor-isolated property &#39;state&#39; can not be referenced from a nonisolated context
+</span></code></pre>
+<p>This is happening because <code>ImageModel</code> is marked <code>@MainActor</code>. We asked the compiler "make sure I only access this type on the MainActor" and it's doing exactly that right here.</p>
+<p>The thing to remember here is that keywords and annotations are all part of our source. They are <strong>statically</strong> defined. These are things the compiler understands and can reason about. However, the compiler does not know how these types will actually be <strong>used</strong>, it is just considering their declarations. Maybe we know better!</p>
+<p>And we do. We can see the entirety of this program, and there are no unsafe uses of this type anywhere. This is a false positive.</p>
+<p>Let's tell the compiler: "can you please just chill out I know what I'm doing".</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	nonisolated <span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		MainActor<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>assumeIsolated {
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">			lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>We start by matching the isolation requirement of <code>Equatable</code>. And then, we go and promise the compiler that, despite this function being <strong>possible</strong> to call from any thread, that won't actually happen at runtime. The compiler will trust us, but it will also verify. The <code>assumeIsolated</code> function will check that it is actually invoked on the main thread and will crash if not.</p>
+<p>Static isolation is all about the stuff outside of function bodies. We are using a tool here called <a href="/dynamic-isolation">dynamic isolation</a>. It's more about what's happening inside them.</p>
+<p>This is necessary when we, the programmer, know something that the compiler is unable to determine from the type system alone. This comes up frequently when working with APIs that haven't been (or cannot ever be) correctly annotated for concurrency. And it's handy here too. Where we're working with an isolated type that needs to interact with systems not specifically designed to match.</p>
+<h2 id="the-downsides">The downsides</h2>
+<p>This <code>nonisolated</code>-<code>assumeIsolated</code> dance was really the only option before Swift 6.0. However, it has some very serious drawbacks. The most obvious one is it's verbose. Our protocol here has only one requirement, but you can imagine how annoying this could get with something more complex.</p>
+<p>However that's not the worst of it.</p>
+<p>The big problem here is we are intentionally trying to side-step the type system. And you just cannot do that easily. Being a <code>nonisolated</code> function, the compiler will be perfectly happy with you calling <code>==</code> off the <code>MainActor</code>. That will crash.</p>
+<p>Further, as far as the compiler is concerned, there is an actor boundary both going into and returning from <code>assumeIsolated</code>. This means you cannot work with non-<code>Sendable</code> data here and that can be an enormous pain.</p>
+<p>This is just not a great way to solve the problem. Thankfully, we have other options.</p>
+<h2 id="preconcurrency-conformance">Preconcurrency conformance</h2>
+<p>This problem with protocol conformance isolation mismatches was so wide-spread and so frustrating that Swift 6.0 introduced a new tool: the preconcurrency conformance.</p>
+<p>(I've written both about it <a href="/concurrency-swift-6-se-0423">specifically</a> as well as <a href="/preconcurrency">preconcurrency</a> more generally.)</p>
+<p>Using this feature, we can transform this into a much nicer form.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>preconcurrency</span> Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>A preconcurrency conformance addresses <strong>many</strong> of the limitations of the <code>nonisolated</code>-<code>assumeIsolation</code> approach. The compiler will no longer allow you to call <code>==</code> off the <code>MainActor</code>. There are no longer <code>Sendable</code> checks getting in the way. And, no more boilerplate!</p>
+<h2 id="but-it-s-kinda-weird">But it's ... kinda weird?</h2>
+<p>Unfortunately, this technique is imperfect. Because, as the name perhaps implies, this was invented to express the idea that a protocol actually <strong>should</strong> be isolated, but just hasn't been updated yet. And while there are no doubt many protocols out there that are in this situation, <code>Equatable</code> isn't one.</p>
+<p>When we write <code>@preconcurrency Equatable</code>, we are telling the compiler that the problem is with <code>Equatable</code>. It thinks the definition should really look like this:</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-keyword z-other z-access-level-modifier z-swift">public</span> <span class="z-storage z-type z-swift">protocol</span> Equatable {
+</span><span class="z-source z-swift">	<span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: <span class="z-keyword z-other z-statement z-swift">Self</span>, rhs: <span class="z-keyword z-other z-statement z-swift">Self</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span>
+</span></span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-meta z-function-result z-swift">}
+</span></span></span></code></pre>
+<p>So while this technique does work and is very useful, it <strong>feels</strong> kinda wrong. There's nothing "preconcurrency" about <code>Equatable</code>, and it definitely should not actually only work for <code>MainActor</code> types.</p>
+<h2 id="isolated-conformances">Isolated Conformances</h2>
+<p>Before Swift 6.0, dynamic isolation was the only option. And before Swift 6.2, I think that preconcurrency conformances were the best tool for handling protocol isolation mismatches. They address pretty much all of the weakness of the <code>nonisolated</code>-<code>assumeIsolated</code> thing. But they just feel funny.</p>
+<p>And they feel that way because they are <strong>semantically backwards</strong>.</p>
+<p>What we really want is to express something different. We have a <code>MainActor</code> type. And we want it to be <code>Equatable</code>, but <strong>only</strong> from that isolation. We could imagine such a protocol, like we defined above, with a name like "MainActorEquatable". Except no one wants do that for every possible protocol and global actor.</p>
+<p>And that's where <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0470-isolated-conformances.md">isolated conformances</a> come in.</p>
+<p>Swift 6.2 allows us to express this idea directly, by constraining a conformance to be valid only for a particular global actor.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: nonisolated</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: disabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>What we now have is exactly what we want. A <code>MainActor</code> type that is <code>Equatable</code> in that context <strong>only</strong>. This is not the same as a true, unconstrainted <code>Equatable</code>, because those work everywhere. It's a little like defining a new, special variant of that protocol right in line at the conformance declaration site.</p>
+<p>The awareness of both the compiler and runtime about what's going on here goes quite deep. This can be particularly relevant for generic code, including from libraries you are using. I'm not going to get into it all here, but there is <a href="https://docs.swift.org/compiler/documentation/diagnostics/sendable-metatypes/">documentation</a> on the underlying type system concept,  <a href="https://developer.apple.com/documentation/Swift/SendableMetatype"><code>SendableMetatype</code></a>, if you want to go further.</p>
+<p>One important thing to keep in mind about isolated conformances is, despite them being super-cool, they do have a downside. Not all protocols are compatible with them. Some protocols have concurrent behaviors in their nature and cannot handle being constrained to a single global actor like this.</p>
+<h2 id="implicit-too">Implicit too</h2>
+<p>Isolated conformances are a powerful and useful feature. And, we can even make it the default for global actor isolated types! Note the <code>InferIsolatedConformances</code> change required, which is part of that "Approchable Concurrency" group.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: nonisolated</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: enabled</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>That's it. We just declare a type, add the extension, and we are done. This is something I find feels extremely natural. You might not even <strong>realize</strong> this is happening (which has pros and cons). I think that's particularly likely to be true when using a default isolation of <code>MainActor</code>, like we were at the very beginning.</p>
+<p>But remember, not all protocols are compatible. And making this entire thing implicit makes the problems even more surprising. Don't get me wrong, I <strong>really</strong> like isolated conformances and am very happy to see them come to the language. But they are not a magic bullet (and neither is <code>MainActor</code>-by-default).</p>
+<h2 id="no-isolation-at-all">No isolation at all!</h2>
+<p>We've now looked at a bunch of ways of handling a protocol conformance isolation mismatch. We let everything happen automagically by combining the default <code>MainActor</code> isolation with implicit isolated conformances. We looked at how to do that all explicitly. And we learned about <code>@preconcurrency</code> and even dynamic isolation along the way.</p>
+<p>That was <strong>a lot</strong>! And it is all pretty complicated stuff.</p>
+<p>But now, oh boy, I've got something really special to show you. I can hardly wait!</p>
+<p>We're going to get rid of <strong>absolutely everything</strong> and just make this a plain old, normal, totally thread-unsafe class.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> default-isolation: doesn&#39;t matter!</span>
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> InferIsolatedConformances: doesn&#39;t matter!</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Observable</span>
+</span><span class="z-source z-swift">nonisolated <span class="z-storage z-type z-swift">class</span> ImageModel {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> state: <span class="z-support z-type z-swift">Bool</span> <span class="z-keyword z-operator z-assignment z-swift">=</span> <span class="z-keyword z-constant z-boolean z-swift">true</span>
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> imageName: <span class="z-support z-type z-swift">String</span> {
+</span><span class="z-source z-swift">		state <span class="z-keyword z-operator z-ternary z-swift">?</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span> <span class="z-keyword z-operator z-ternary z-swift">:</span> <span class="z-meta z-literal z-string z-swift"><span class="z-string z-quoted z-double z-swift">&quot;</span><span class="z-string z-quoted z-double z-swift">s</span><span class="z-string z-quoted z-double z-swift">t</span><span class="z-string z-quoted z-double z-swift">a</span><span class="z-string z-quoted z-double z-swift">r</span><span class="z-string z-quoted z-double z-swift">.</span><span class="z-string z-quoted z-double z-swift">f</span><span class="z-string z-quoted z-double z-swift">i</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">l</span><span class="z-string z-quoted z-double z-swift">&quot;</span></span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">toggle</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		state<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>toggle()
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">extension</span> ImageModel: Equatable {
+</span><span class="z-source z-swift">	<span class="z-keyword z-other z-declaration-modifier z-swift">static</span> <span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">==</span> <span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span>lhs: ImageModel, rhs: ImageModel<span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-meta z-function-result z-swift"><span class="z-keyword z-operator z-function-result z-swift">-&gt;</span> <span class="z-support z-type z-swift">Bool</span> </span><span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		lhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state <span class="z-keyword z-operator z-comparative z-swift">==</span> rhs<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>state
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>I want you to take a moment to think about this. I've added an explicit <code>nonisolated</code> to this type to make sure that the code is settings-independent.</p>
+<p>The conformance works because <code>==</code> wants <code>nonisolated</code> and that's what we have. In fact, that <code>MainActor</code> we originally had wasn't just unnecessary, it was actively <strong>problematic</strong>. Isolation is a constraint. If that constraint isn't getting us anything, why have it?</p>
+<p>But but but! Isn't this type now unsafe??</p>
+<h2 id="sneak-peek-non-sendable-first-design">Sneak peek: Non-Sendable First Design</h2>
+<p>You probably thought I was just making a dumb joke with this whole "I can hardly wait" stuff. But I was actually being serious!</p>
+<p>I've been slowly creeping my way towards this concept for a long time now. I cannot decide if it is a mind-set, strategy, or design pattern. But I often refer to it as "Non-Sendable First Design". And while I do not have a dedicated post on the topic yet, the idea is so powerful and so useful I want to give you a little glimpse of it now.</p>
+<p>Let's look back now at where we actually make one of these <code>ImageModel</code> things.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">struct</span> ContentView: View {
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> this is actually MainActor</span>
+</span><span class="z-source z-swift">	<span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>State</span> <span class="z-keyword z-other z-access-level-modifier z-swift">private</span> <span class="z-storage z-type z-swift">var</span> model <span class="z-keyword z-operator z-assignment z-swift">=</span> ImageModel()
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> body: some View {
+</span><span class="z-source z-swift">		<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ...</span>
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>Because this is all within a <code>View</code> type, that <code>model</code> property of ours is <code>MainActor</code> too. We've made an instance of <code>ImageModel</code> here on the <code>MainActor</code>.</p>
+<p>And it's now <strong>stuck</strong> there.</p>
+<p>It's stuck because <code>ImageModel</code> is <a href="/non-sendable">non-<code>Sendable</code></a>. Remember how these kinds of types work. The compiler will not permit a non-<code>Sendable</code> type to leave an isolated context.</p>
+<p>There's no need for any special protocol conformance tricks or features or whatever because this nonisolated type doesn't need them! And if that wasn't enough, it's more flexible too! This type can be used from <strong>any</strong> actor, because we have not hard-coded the isolation into the type itself.</p>
+<p>This is not just limited to a single instance either. Entire <strong>networks</strong> of objects can all work together with a non-<code>Sendable</code> first approach.</p>
+<p>However, there is a big catch. Non-<code>Sendable</code> types can be <strong>extraordinarily</strong> difficult to use if they themselves need to make use of concurrency features internally. <code>NonisolatedNonsendingByDefault</code> helps <strong>a lot</strong> here, but there can still some very challenging aspects.</p>
+<p>I have a <a href="/blog/non-sendable-first-design">dedicated post</a> for this one. This concept has been hugely influential on my own work. I think it's good.</p>
+<h2 id="i-told-you-so">I told you so</h2>
+<p>I opened by talking about how complex protocols are. And this was only adding a simple conformance! However because of the complexity, there's really no possible "best practice". You need to understand the situation and options to pick something appropriate, as they all come with trade-offs.</p>
+<p>So let's recap.</p>
+<p>If you have a global actor isolated type, you <strong>probably</strong> want an isolated conformance. But, it's not a certainty! There are systems that are incompatible with isolated conformances. And unfortunately, even <strong>recognizing</strong> this incompatibility can be challenging, forget dealing with it.</p>
+<p>Don't discount the power of the <a href="/preconcurrency">preconcurrency</a> conformance! It is immune to most (possibly all?) of the compatibility issues with isolated conformances, at the cost of some compile-time safety. Yes, it does feel weird, but it is functionally very similar to what an isolated conformance does anyways. Keep it in your toolbox.</p>
+<p>I'm honestly not sure I want to recommend attempting a nonisolated type - this "non-Sendable first" nonsense. It <strong>can</strong> be the simplest option or the most complex, depending on what's going on inside. But I think at least being aware of the idea is important, because it is, in my opinion, a big deal.</p>
+<p>I do think, however, at that this point there aren't many reasons to use <code>nonisolated</code>-<code>assumeIsolated</code>. They do work with non-global actor types, so that's something.</p>
+<p>My preferred ordering:</p>
+<ul>
+<li>nonisolated type</li>
+<li>isolated conformance</li>
+<li>preconcurrency conformance</li>
+<li><code>nonisolated</code>-<code>assumeIsolated</code></li>
+</ul>
+<p>So, uhhh, wow. This got long. But I hope this gives you some insight into how to better handle protocol conformances. If you have questions, or find typos/mistakes please let me know. I'd love to hear from you!</p>
+
+</div><hr />
+
+<p class="reminder">
+Did you know that I do consulting for concurrency and Swift 6 migrations? If you think I could help, <a href="/consulting">get in touch</a>.
+</p>
+
+
+		</div>
+		<footer>
+			<div class="copyright">
+				<div>Copyright 2026 Matt Massicotte</div>
+			</div>
+		</footer>
+	</body>
+</html>

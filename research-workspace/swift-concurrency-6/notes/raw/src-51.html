@@ -1,0 +1,127 @@
+<!DOCTYPE html><html ontouchstart lang="en"><head><meta charset="UTF-8"/><meta property="og:site_name" content="Swift by Sundell"/><link rel="canonical" href="https://www.swiftbysundell.com/articles/connecting-async-await-with-other-swift-code"/><meta name="twitter:url" content="https://www.swiftbysundell.com/articles/connecting-async-await-with-other-swift-code"/><meta property="og:url" content="https://www.swiftbysundell.com/articles/connecting-async-await-with-other-swift-code"/><title>Connecting async/await to other Swift code | Swift by Sundell</title><meta name="twitter:title" content="Connecting async/await to other Swift code | Swift by Sundell"/><meta property="og:title" content="Connecting async/await to other Swift code | Swift by Sundell"/><meta name="description" content="Let’s explore a few ways to “bridge the gap” between the new world of async/await and other kinds of asynchronous Swift code."/><meta name="twitter:description" content="Let’s explore a few ways to “bridge the gap” between the new world of async/await and other kinds of asynchronous Swift code."/><meta property="og:description" content="Let’s explore a few ways to “bridge the gap” between the new world of async/await and other kinds of asynchronous Swift code."/><meta name="twitter:card" content="summary_large_image"/><link rel="stylesheet" href="/styles.css?v=87" type="text/css"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="shortcut icon" href="/images/favicon.png" type="image/png"/><link rel="alternate" href="/rss" type="application/rss+xml" title="Subscribe to Swift by Sundell"/><meta name="twitter:image" content="https://www.swiftbysundell.com/images/articles/connecting-async-await-with-other-swift-code.png"/><meta property="og:image" content="https://www.swiftbysundell.com/images/articles/connecting-async-await-with-other-swift-code.png"/><meta name="theme-color" content="#ff644e"/></head><body class="v3"><header><div class="wrapper"><a href="/"><img src="/images/logo.png" alt="Swift by Sundell" class="logo"/></a><p>Articles and podcasts about Swift development, by <span class="inline-block"><a href="https://mastodon.social/@johnsundell" rel="nofollow" target="_blank">John Sundell</a>.</span></p><nav><ul><li class="selected"><a href="/articles">Articles</a></li><li><a href="/podcast">Podcast</a></li><li><a href="/archive">Archive</a></li><li class="hiddenOnMobile"><a href="/subscribe">Subscribe</a></li><li class="hiddenOnMobile"><a href="/about">About</a></li><li class="search"><a href="/search">Search</a></li></ul></nav></div></header><a href="https://geniusscansdk.com/swiftbysundell?utm_content=top_bar" class="top-bar"><div class="hstack inline"><img src="/images/supporters/geniusScan-topBar.png" alt="Genius Scan SDK"/><p>Presented by the <u>Genius Scan SDK</u></p></div></a><article class="page wrapper article"><div class="archive-notice"><p>This article has been archived, as it was published several years ago, so some of its information might now be outdated. For more recent articles, please visit the <a href="/">main article feed</a>.</p></div><h1>Connecting async/await to other Swift code</h1><div class="metadata"><ul class="tags"><li class="variant-a"><a href="/tags/concurrency">concurrency</a></li><li class="swift-version">Swift 5.5</li></ul><span class="date">Published on 21 Jun 2021</span></div><a href="/discover/concurrency" class="discover recommendation" style="background-color: #611D00;"><b>Discover page available:</b> Concurrency</a><div class="content"><p>Swift 5.5’s new suite of concurrency features definitely played a major role at this year’s edition of WWDC. Particularly, the newly introduced async/await pattern could not just be seen in the more Swift-focused sessions and announcements, but all over the new APIs and features that were unveiled at the conference.</p><p>While async/await is very likely to become the primary way to write asynchronous code on Apple’s platforms going forward, like with all <a href="/articles/shifting-paradigms-in-swift">major technology transitions</a>, it’s going to take a while for us to get there. So, in this article, let’s explore a few ways to “bridge the gap” between the new world of async/await and other kinds of asynchronous Swift code.</p><a class="supporter hstack long-text" href="https://geniusscansdk.com/swiftbysundell?utm_content=inline_ad" rel="nofollow" target="_blank"><img class="main" src="/images/supporters/geniusScan-image.png" alt="Genius Scan SDK"/><div><p>Swift by Sundell is brought to you by the <strong>Genius Scan SDK</strong> — Add a powerful document scanner to any mobile app, and turn scans into high-quality PDFs with one line of code. <u>Try it today</u>.</p></div></a><h2><a id="whats-asyncawait" href="#whats-asyncawait">What’s async/await?</a></h2><p>Let’s start with a quick recap what async/await actually is. I’ll go into much more detail in future articles as I gain more hands-on experience with this new pattern and the way it’s integrated into Apple’s SDKs, but — at the most basic level — async/await enables us to annotate asynchronous functions (or computed properties) with the <code>async</code> keyword, which in turn requires us to use the <code>await</code> keyword when calling them. At that point, the system will automatically manage all of the complexity that’s involved in waiting for such an asynchronous call to complete, without blocking any other, outside code from executing.</p><p>For example, the following <code>DocumentLoader</code> has an <code>async</code>-marked <code>loadDocument</code> method, which uses Foundation’s <code>URLSession</code> API to perform an asynchronous network call by <em>awaiting</em> the data that was downloaded from a given URL:</p><pre class="splash"><code><span class="s-keyword">struct</span> DocumentLoader {
+    <span class="s-keyword">var</span> urlSession = <span class="s-type">URLSession</span>.<span class="s-property">shared</span>
+    <span class="s-keyword">var</span> decoder = <span class="s-type">JSONDecoder</span>()
+
+    <span class="s-keyword">func</span> loadDocument(withID id: <span class="s-type">Document</span>.<span class="s-type">ID</span>) <span class="highlight"><span class="s-keyword">async</span></span> <span class="s-keyword">throws</span> -&gt; <span class="s-type">Document</span> {
+        <span class="s-keyword">let</span> url = <span class="s-call">urlForForLoadingDocument</span>(withID: id)
+        <span class="s-keyword">let</span> (data, <span class="s-keyword">_</span>) = <span class="s-keyword">try</span> <span class="highlight"><span class="s-keyword">await</span></span> urlSession.<span class="s-call">data</span>(from: url)
+        <span class="s-keyword">return try</span> decoder.<span class="s-call">decode</span>(<span class="s-type">Document</span>.<span class="s-keyword">self</span>, from: data)
+    }
+
+    ...
+}</code></pre><p>So <code>async</code>-marked functions can, in turn, call other asynchronous functions just by prefixing those calls with the <code>await</code> keyword. At that point, the local execution will be suspended until that nested <code>await</code> completes, again without blocking any other code from being executed in the meantime.</p><h2><a id="calling-async-functions-from-a-synchronous-context" href="#calling-async-functions-from-a-synchronous-context">Calling async functions from a synchronous context</a></h2><p>But then the question is — how do we call an <code>async</code>-marked function from within a context that’s <em>not itself asynchronous</em>? For example, what if we wanted to use the above <code>DocumentLoader</code> within something like a UIKit-based view controller? That’s where <em>tasks</em> come in. What we’ll need to do is to wrap our call to <code>loadDocument</code> in a <code>Task</code>, within which we can perform our asynchronous calls — like this:</p><pre class="splash"><code><span class="s-keyword">class</span> DocumentViewController: <span class="s-type">UIViewController</span> {
+    <span class="s-keyword">private let</span> documentID: <span class="s-type">Document</span>.<span class="s-type">ID</span>
+    <span class="s-keyword">private let</span> loader: <span class="s-type">DocumentLoader</span>
+    
+    ...
+
+    <span class="s-keyword">private func</span> loadDocument() {
+        <span class="highlight"><span class="s-type">Task</span></span> {
+            <span class="s-keyword">do</span> {
+                <span class="s-keyword">let</span> document = <span class="s-keyword">try</span> <span class="highlight"><span class="s-keyword">await</span></span> loader.<span class="s-call">loadDocument</span>(withID: documentID)
+                <span class="s-call">display</span>(document)
+            } <span class="s-keyword">catch</span> {
+                <span class="s-call">display</span>(error)
+            }
+        }
+    }
+
+    <span class="s-keyword">private func</span> display(<span class="s-keyword">_</span> document: <span class="s-type">Document</span>) {
+        ...
+    }
+
+    <span class="s-keyword">private func</span> display(<span class="s-keyword">_</span> error: <span class="s-type">Error</span>) {
+        ...
+    }
+}</code></pre><p>What’s really neat about the above pattern is that we can now use Swift’s default <code>do/try/catch</code> <a href="/basics/error-handling">error handling mechanism</a> even when performing asynchronous calls. We also no longer have to do any kind of “weak self-dance” in order to avoid retain cycles, and we don’t even need to manually dispatch our UI updates on the main queue, since that’s now being taken care of for us by the <em><a href="/articles/the-main-actor-attribute">main actor</a></em>.</p><h2><a id="retrofitting-existing-apis-with-asyncawait-support" href="#retrofitting-existing-apis-with-asyncawait-support">Retrofitting existing APIs with async/await support</a></h2><p>Next, let’s take a look at how we can go the other way — that is, how we can make some of our existing asynchronous code compatible with the new async/await pattern.</p><p>As an example, let’s say that our app contains the following <code>CommentLoader</code> type that lets us load all of the comments that have been attached to a given document using a completion handler-based API:</p><pre class="splash"><code><span class="s-keyword">struct</span> CommentLoader {
+    ...
+
+    <span class="s-keyword">func</span> loadCommentsForDocument(
+        withID id: <span class="s-type">Document</span>.<span class="s-type">ID</span>,
+        then handler: <span class="s-keyword">@escaping</span> (<span class="s-type">Result</span>&lt;[<span class="s-type">Comment</span>], <span class="s-type">Error</span>&gt;) -&gt; <span class="s-type">Void</span>
+    ) {
+        ...
+    }
+}</code></pre><p>Initially, it might seem like we’ll need to significantly change the above API in order to make it async/await-compatible, but that’s not actually the case. All that we really have to do is to use the new <code>withCheckedThrowingContinuation</code> function to wrap a call to our existing method within an <code>async</code>-marked version of it — like this:</p><pre class="splash"><code><span class="s-keyword">extension</span> <span class="s-type">CommentLoader</span> {
+    <span class="s-keyword">func</span> loadCommentsForDocument(
+        withID id: <span class="s-type">Document</span>.<span class="s-type">ID</span>
+    ) <span class="s-keyword">async throws</span> -&gt; [<span class="s-type">Comment</span>] {
+        <span class="s-keyword">try await</span> <span class="s-call highlight">withCheckedThrowingContinuation</span> { continuation <span class="s-keyword">in</span>
+            <span class="s-call">loadCommentsForDocument</span>(withID: id) { result <span class="s-keyword">in</span>
+                continuation.<span class="s-call">resume</span>(with: result)
+            }
+        }
+    }
+}</code></pre><p class="info">Note that the <code>continuation</code> that’s passed into our wrapping closure can only be called once. If we accidentally call it twice, that’ll result in a fatal error. In this case, there’s zero chance of that happening, though, since our completion handler is only called once, but it’s definitely something that’s worth keeping in mind when using this technique. To learn more, check out my friend Vincent’s <a href="https://wwdcbysundell.com/2021/wrapping-completion-handlers-into-async-apis">WWDC article about this topic</a>.</p><p>With the above in place, we can now easily call our <code>loadCommentsForDocument</code> method using the <code>await</code> keyword, just like when calling system-provided asynchronous APIs. For example, here’s how we could update our <code>DocumentLoader</code> to now automatically fetch the comments for each document that it loads:</p><pre class="splash"><code><span class="s-keyword">struct</span> DocumentLoader {
+    <span class="s-keyword">var</span> commentLoader: <span class="s-type">CommentLoader</span>
+    <span class="s-keyword">var</span> urlSession = <span class="s-type">URLSession</span>.<span class="s-property">shared</span>
+    <span class="s-keyword">var</span> decoder = <span class="s-type">JSONDecoder</span>()
+
+    <span class="s-keyword">func</span> loadDocument(withID id: <span class="s-type">Document</span>.<span class="s-type">ID</span>) <span class="s-keyword">async throws</span> -&gt; <span class="s-type">Document</span> {
+        <span class="s-keyword">let</span> url = <span class="s-call">urlForForLoadingDocument</span>(withID: id)
+        <span class="s-keyword">let</span> (data, <span class="s-keyword">_</span>) = <span class="s-keyword">try await</span> urlSession.<span class="s-call">data</span>(from: url)
+        <span class="s-keyword">var</span> document = <span class="s-keyword">try</span> decoder.<span class="s-call">decode</span>(<span class="s-type">Document</span>.<span class="s-keyword">self</span>, from: data)
+        <span class="highlight">document.<span class="s-property">comments</span> = <span class="s-keyword">try await</span> commentLoader.<span class="s-call">loadCommentsForDocument</span>(
+    withID: id
+)</span>
+        <span class="s-keyword">return</span> document
+    }
+}</code></pre><p>What’s really nice about async/await is that even as we add additional, nested calls, our code doesn’t really grow much in complexity. It keeps looking more or less just like good old fashioned synchronous code, plus a few <code>await</code> keywords.</p><h2><a id="adapting-single-output-combine-publishers" href="#adapting-single-output-combine-publishers">Adapting single-output Combine publishers</a></h2><p>Finally, let’s also take a look at a way to make certain Combine-powered code async/await-compatible as well. While Swift’s new concurrency system includes other, more “Combine-like” ways to emit dynamic streams of values over time (such as <a href="/articles/async-sequences-streams-and-combine">async sequences and streams</a>), if all that we’re looking to do is to await a single asynchronous output value from a Combine pipeline, then there are a few quick ways that we could make that happen.</p><p>One way would be to use the same <code>continuation</code>-based technique that we used earlier in order to extend Combine’s <code>Publisher</code> protocol with a <code>singleOutput</code> method that’ll resume our continuation with the first value that was emitted by that publisher. We’ll also use Swift’s <a href="/articles/swifts-closure-capturing-mechanics">closure capturing mechanics</a> to retain our Combine subscription’s <code>AnyCancellable</code> instance until our operation has been completed — like this:</p><pre class="splash"><code><span class="s-keyword">extension</span> <span class="s-type">Publishers</span> {
+    <span class="s-keyword">struct</span> MissingOutputError: <span class="s-type">Error</span> {}
+}
+
+<span class="s-keyword">extension</span> <span class="s-type">Publisher</span> {
+    <span class="s-keyword">func</span> singleOutput() <span class="s-keyword">async throws</span> -&gt; <span class="s-type">Output</span> {
+        <span class="s-keyword">var</span> cancellable: <span class="s-type">AnyCancellable</span>?
+        <span class="s-keyword">var</span> didReceiveValue = <span class="s-keyword">false
+
+        return try await</span> <span class="s-call">withCheckedThrowingContinuation</span> { continuation <span class="s-keyword">in</span>
+            cancellable = <span class="s-call">sink</span>(
+                receiveCompletion: { completion <span class="s-keyword">in
+                    switch</span> completion {
+                    <span class="s-keyword">case</span> .<span class="s-dotAccess">failure</span>(<span class="s-keyword">let</span> error):
+                        continuation.<span class="s-call">resume</span>(throwing: error)
+                    <span class="s-keyword">case</span> .<span class="s-dotAccess">finished</span>:
+                        <span class="s-keyword">if</span> !didReceiveValue {
+                            continuation.<span class="s-call">resume</span>(
+                                throwing: <span class="s-type">Publishers</span>.<span class="s-type">MissingOutputError</span>()
+                            )
+                        }
+                    }
+                },
+                receiveValue: { value <span class="s-keyword">in
+                    guard</span> !didReceiveValue <span class="s-keyword">else</span> { <span class="s-keyword">return</span> }
+
+                    didReceiveValue = <span class="s-keyword">true</span>
+                    cancellable?.<span class="s-call">cancel</span>()
+                    continuation.<span class="s-call">resume</span>(returning: value)
+                }
+            )
+        }
+    }
+}</code></pre><p>If we’re working on an app that uses iOS 15, macOS Monterey, or any of Apple’s other 2021 operating systems as its minimum deployment target, then we could also choose to implement a simpler version of the above extension — which uses the <code>Publisher</code> protocol’s new <code>values</code> property to convert the current publisher into an <a href="/articles/async-sequences-streams-and-combine">async sequence</a>:</p><pre class="splash"><code><span class="s-keyword">extension</span> <span class="s-type">Publisher</span> {
+    <span class="s-keyword">func</span> singleOutput() <span class="s-keyword">async throws</span> -&gt; <span class="s-type">Output</span> {
+        <span class="s-keyword">for</span> <span class="highlight"><span class="s-keyword">try await</span> output <span class="s-keyword">in</span> values</span> {
+            <span class="s-comment">// Since we're immediately returning upon receiving
+            // the first output value, that'll cancel our
+            // subscription to the current publisher:</span>
+            <span class="s-keyword">return</span> output
+        }
+
+        <span class="s-keyword">throw</span> <span class="s-type">Publishers</span>.<span class="s-type">MissingOutputError</span>()
+    }
+}</code></pre><p>With either of the above two extensions in place, if we now imagine that the <code>CommentLoader</code> that we used earlier instead had a Combine-powered API (rather than a closure-based one), then we could now easily use async/await to call it using our new <code>singleOutput</code> method:</p><pre class="splash"><code><span class="s-keyword">struct</span> CommentLoader {
+    ...
+
+    <span class="s-keyword">func</span> loadCommentsForDocument(
+        withID id: <span class="s-type">Document</span>.<span class="s-type">ID</span>
+    ) -&gt; <span class="highlight"><span class="s-type">AnyPublisher</span>&lt;[<span class="s-type">Comment</span>], <span class="s-type">Error</span>&gt;</span> {
+        ...    
+    }
+}
+
+...
+
+<span class="s-keyword">let</span> comments = <span class="s-keyword">try await</span> loader
+    .<span class="s-call">loadCommentsForDocument</span>(withID: documentID)
+    <span class="highlight">.<span class="s-call">singleOutput</span>()</span></code></pre><p>Of course, like its name implies, our new <code>singleOutput</code> method will only return the first output value that a given Combine publisher emitted, so it should only be used on publishers which aren’t expected to produce multiple values over time (unless we’re only interested in the very first value).</p><a class="supporter hstack long-text" href="https://geniusscansdk.com/swiftbysundell?utm_content=inline_ad" rel="nofollow" target="_blank"><img class="main" src="/images/supporters/geniusScan-image.png" alt="Genius Scan SDK"/><div><p>Swift by Sundell is brought to you by the <strong>Genius Scan SDK</strong> — Add a powerful document scanner to any mobile app, and turn scans into high-quality PDFs with one line of code. <u>Try it today</u>.</p></div></a><h2><a id="conclusion" href="#conclusion">Conclusion</a></h2><p>Async/await offers an exciting new way to write asynchronous code in Swift, and is likely to become a very key part of Apple’s overall API design going forward. However, since it’s not backward compatible with older operating system versions, and since we’ll very likely also need to interact with other code that doesn’t yet use async/await, finding ways to connect such code with Swift’s new concurrency system is going to be incredibly important for many teams.</p><p>Hopefully, this article has given you a few ideas on how to do just that, and if you have any questions, comments, or feedback, then feel free to reach out via either <a href="https://twitter.com/johnsundell">Twitter</a> or <a href="/contact">email</a>.</p><p>Thanks for reading!</p></div><ul class="actions"></ul><div class="related-content"><div class="float-container"><h2>More on similar topics</h2><a href="/tags" class="browse-all">Browse all content by tag</a></div><ul class="item-list grid compact"><li><a href="/articles/a-deep-dive-into-grand-central-dispatch-in-swift" aria-label="A deep dive into Grand Central Dispatch in Swift"><article class="article"><span class="type">Article</span><h1>A deep dive into Grand Central Dispatch in Swift</h1></article></a></li><li><a href="/articles/building-custom-combine-publishers-in-swift" aria-label="Building custom Combine publishers in Swift"><article class="article"><span class="type">Article</span><h1>Building custom Combine publishers in Swift</h1></article></a></li><li><a href="/articles/using-tokens-to-handle-async-swift-code" aria-label="Using tokens to handle async Swift code"><article class="article"><span class="type">Article</span><h1>Using tokens to handle async Swift code</h1></article></a></li></ul></div></article><a href="/articles/customizing-how-a-type-is-encoded-or-decoded" aria-label="Customizing how an external Swift type is encoded or decoded" class="pagination next"><b>Next:</b> Customizing how an external Swift type is encoded or decoded</a><a href="/articles/the-main-actor-attribute" aria-label="Using the MainActor attribute to automatically dispatch UI updates on the main queue" class="pagination previous"><b>Previous:</b> Using the MainActor attribute to automatically dispatch UI updates on the main queue</a><footer><p>Copyright © Sundell sp. z o.o. 2025.</p><p>Built in Swift using <a href="https://github.com/johnsundell/publish">Publish</a>.</p><p><a href="https://mastodon.social/@johnsundell" rel="nofollow" target="_blank">Mastodon</a> | <a href="/subscribe">RSS</a> | <a href="/contact">Contact</a></p></footer></body></html>

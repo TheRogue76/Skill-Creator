@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="theme-color" content="#ee4e3a">
+
+<title>Swift 6: What’s New and How to Migrate</title>
+<link crossorigin data-rocket-preconnect href="https://www.youtube.com" rel="preconnect">
+<link crossorigin data-rocket-preconnect href="https://static.ads-twitter.com" rel="preconnect">
+<link crossorigin data-rocket-preconnect href="https://segabc.avanderlee.com" rel="preconnect"><link rel="preload" data-rocket-preload as="image" href="https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp" fetchpriority="high">
+
+<link rel="profile" href="https://gmpg.org/xfn/11">
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+	<!-- This site is optimized with the Yoast SEO Premium plugin v25.7.1 (Yoast SEO v25.7) - https://yoast.com/wordpress/plugins/seo/ -->
+	<meta name="description" content="What&#039;s new in Swift 6 and how do you migrate your projects and packages? Learn how to apply incremental migration and why you should update." />
+	<link rel="canonical" href="https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Swift 6: What’s New and How to Migrate" />
+	<meta property="og:description" content="What&#039;s new in Swift 6 and how do you migrate your projects and packages? Learn how to apply incremental migration and why you should update." />
+	<meta property="og:url" content="https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/" />
+	<meta property="og:site_name" content="SwiftLee" />
+	<meta property="article:published_time" content="2025-02-17T08:53:56+00:00" />
+	<meta property="article:modified_time" content="2025-02-17T08:54:03+00:00" />
+	<meta property="og:image" content="https://swiftlee-banners.herokuapp.com/imagegenerator.php?title=Swift+6%3A+What%E2%80%99s+New+and+How+to+Migrate" />
+	<meta property="og:image:width" content="2048" />
+	<meta property="og:image:height" content="1262" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Antoine van der Lee" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://swiftlee-banners.herokuapp.com/imagegenerator.php?title=Swift+6%3A+What%E2%80%99s+New+and+How+to+Migrate" />
+	<meta name="twitter:creator" content="@twannl" />
+	<meta name="twitter:site" content="@twannl" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Antoine van der Lee" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="11 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#article","isPartOf":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/"},"author":{"name":"Antoine van der Lee","@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"headline":"Swift 6: What’s New and How to Migrate","datePublished":"2025-02-17T08:53:56+00:00","dateModified":"2025-02-17T08:54:03+00:00","mainEntityOfPage":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/"},"wordCount":2185,"publisher":{"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"image":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#primaryimage"},"thumbnailUrl":"https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-1024x631.png","keywords":["concurrency"],"articleSection":["Concurrency"],"inLanguage":"en-US"},{"@type":["WebPage","FAQPage"],"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/","url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/","name":"Swift 6: What’s New and How to Migrate","isPartOf":{"@id":"https://www.avanderlee.com/#website"},"primaryImageOfPage":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#primaryimage"},"image":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#primaryimage"},"thumbnailUrl":"https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-1024x631.png","datePublished":"2025-02-17T08:53:56+00:00","dateModified":"2025-02-17T08:54:03+00:00","description":"What's new in Swift 6 and how do you migrate your projects and packages? Learn how to apply incremental migration and why you should update.","breadcrumb":{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#breadcrumb"},"mainEntity":[{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777388881"},{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777411753"},{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777428707"},{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777436281"},{"@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777443135"}],"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#primaryimage","url":"https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption.png","contentUrl":"https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption.png","width":2048,"height":1262,"caption":"You can incrementally adopt Swift 6 by enabling upcoming features one by one."},{"@type":"BreadcrumbList","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SwiftLee","item":"https://www.avanderlee.com/"},{"@type":"ListItem","position":2,"name":"Concurrency","item":"https://www.avanderlee.com/category/concurrency/"},{"@type":"ListItem","position":3,"name":"Swift 6: What’s New and How to Migrate"}]},{"@type":"WebSite","@id":"https://www.avanderlee.com/#website","url":"https://www.avanderlee.com/","name":"SwiftLee - Learn SwiftUI & Swift Programming","description":"A weekly blog about Swift, SwiftUI and Xcode Tips and Tricks","publisher":{"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625"},"alternateName":"SwiftLee","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.avanderlee.com/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":["Person","Organization"],"@id":"https://www.avanderlee.com/#/schema/person/37e483f0475f992424966c4ddbc86625","name":"Antoine van der Lee","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.avanderlee.com/#/schema/person/image/","url":"https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp","contentUrl":"https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp","width":360,"height":360,"caption":"Antoine van der Lee"},"logo":{"@id":"https://www.avanderlee.com/#/schema/person/image/"},"description":"iOS Developer since 2010, former Staff iOS Engineer at WeTransfer and currently full-time Indie Developer & Founder at SwiftLee. Writing a new blog post every week related to Swift, iOS and Xcode. Regular speaker and workshop host.","sameAs":["https://www.avanderlee.com","https://x.com/twannl"],"knowsAbout":["Swift","SwiftUI","app development","iOS","macOS","watchOS","Xcode","RocketSim"],"jobTitle":"App Developer & Software Engineer","worksFor":"SwiftLee B.V."},{"@type":"Question","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777388881","position":1,"url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777388881","name":"Can I only adopt Swift 6 if all my dependencies are migrated?","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"No, all projects, packages, and dependencies can migrate independently. That also means that you can migrate your projects before any 3rd party dependencies do.","inLanguage":"en-US"},"inLanguage":"en-US"},{"@type":"Question","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777411753","position":2,"url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777411753","name":"What if a dependency updates to Swift 6 and my project didn't migrate yet?","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"Even in this case, you won't notice anything. You can migrate your project when you are ready, independently from any dependencies.","inLanguage":"en-US"},"inLanguage":"en-US"},{"@type":"Question","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777428707","position":3,"url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777428707","name":"Isn't Swift 6 all about async/await?","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"It's essential to understand it's not only about getting rid of closures in favor of async/await. By using the concurrency framework, you'll allow the compiler to validate your code for thread safety. The concurrency strictness warnings will indicate which types must become <a href=\"https://www.avanderlee.com/swift/sendable-protocol-closures/\" target=\"_blank\" rel=\"noreferrer noopener\">sendable</a>, preventing you from creating <a href=\"https://www.avanderlee.com/swift/race-condition-vs-data-race/\">data races and runtime exceptions</a>.","inLanguage":"en-US"},"inLanguage":"en-US"},{"@type":"Question","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777436281","position":4,"url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777436281","name":"How do existentials relate to Swift 6?","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"As described in <a href=\"https://www.avanderlee.com/swift/existential-any/#enforced-starting-from-swift-6\" target=\"_blank\" rel=\"noreferrer noopener\">my article about existential any</a>, Swift 6 will eventually force you to use any in front of existentials to indicate the impact on performance. I recommend reading up on existentials and deciding whether you want to start using an explicit indication of existentials today using the upcoming language feature.","inLanguage":"en-US"},"inLanguage":"en-US"},{"@type":"Question","@id":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777443135","position":5,"url":"https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/#faq-question-1739777443135","name":"When was Swift 6 released?","answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"Swift 6 was released during WWDC 2024 on June 11th and became officially available with Xcode 16.","inLanguage":"en-US"},"inLanguage":"en-US"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//insights-tag.convertkit.com' />
+
+<link rel='preconnect' href='https://insights-tag.convertkit.com' />
+<link rel="alternate" type="application/rss+xml" title="SwiftLee &raquo; Feed" href="https://www.avanderlee.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="SwiftLee &raquo; Comments Feed" href="https://www.avanderlee.com/comments/feed/" />
+<script type="text/javascript" id="wpp-js" src="https://www.avanderlee.com/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js?ver=7.3.3" data-sampling="0" data-sampling-rate="100" data-api-url="https://www.avanderlee.com/wp-json/wordpress-popular-posts" data-post-id="158831" data-token="8e427daab5" data-lang="0" data-debug="0" defer="defer"></script>
+<link rel='stylesheet' id='pt-cv-public-style-css' href='https://www.avanderlee.com/wp-content/plugins/content-views-query-and-display-post-page/public/assets/css/cv.css?ver=4.1' type='text/css' media='all' />
+<link rel='stylesheet' id='pt-cv-public-pro-style-css' href='https://www.avanderlee.com/wp-content/plugins/pt-content-views-pro/public/assets/css/cvpro.min.css?ver=7.1' type='text/css' media='all' />
+<style id='wp-emoji-styles-inline-css' type='text/css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.avanderlee.com/wp-includes/css/dist/block-library/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<link rel='stylesheet' id='wp-components-css' href='https://www.avanderlee.com/wp-includes/css/dist/components/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-preferences-css' href='https://www.avanderlee.com/wp-includes/css/dist/preferences/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-block-editor-css' href='https://www.avanderlee.com/wp-includes/css/dist/block-editor/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-reusable-blocks-css' href='https://www.avanderlee.com/wp-includes/css/dist/reusable-blocks/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-patterns-css' href='https://www.avanderlee.com/wp-includes/css/dist/patterns/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-editor-css' href='https://www.avanderlee.com/wp-includes/css/dist/editor/style.min.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='sticky_block-css-css' href='https://www.avanderlee.com/wp-content/plugins/sticky-block/dist/blocks.style.build.css?ver=1.11.1' type='text/css' media='all' />
+<style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='mkaz-code-syntax-prism-css-css' href='https://www.avanderlee.com/wp-content/themes/casper/assets/prism/prism.css?ver=1635438754' type='text/css' media='all' />
+<link rel='stylesheet' id='rss-retriever-css' href='https://www.avanderlee.com/wp-content/plugins/wp-rss-retriever/inc/css/rss-retriever.css?ver=1.6.10' type='text/css' media='all' />
+<link rel='stylesheet' id='ivory-search-styles-css' href='https://www.avanderlee.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.11' type='text/css' media='all' />
+<link rel='stylesheet' id='hollerbox-popups-css' href='https://www.avanderlee.com/wp-content/plugins/holler-box/assets/css/popups.css?ver=2.3.10.1' type='text/css' media='all' />
+<link rel='stylesheet' id='add-anchor-links-style-css' href='https://www.avanderlee.com/wp-content/plugins/add-anchor-links/assets/css/add-anchor-links.css?ver=1.0.2' type='text/css' media='all' />
+<link rel='stylesheet' id='casper-style-css' href='https://www.avanderlee.com/wp-content/themes/casper/style.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='swiftleestyles-css' href='https://www.avanderlee.com/wp-content/themes/casper/swiftlee-style.css?ver=6.8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='swiftlee-course-landingspage-styles-css' href='https://www.avanderlee.com/wp-content/themes/casper/course-landingspage-style.css?ver=1777295102' type='text/css' media='all' />
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/themes/casper/js/prism.js?ver=1766476932" id="modified-code-syntax-prism-js-js" defer="defer" data-wp-strategy="defer"></script>
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/plugins/stop-user-enumeration/frontend/js/frontend.js?ver=1766476932" id="stop-user-enumeration-js" defer="defer" data-wp-strategy="defer"></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" data-rocket-defer defer></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" data-rocket-defer defer></script>
+<link rel="https://api.w.org/" href="https://www.avanderlee.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.avanderlee.com/wp-json/wp/v2/posts/158831" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.avanderlee.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.8.5" />
+<link rel='shortlink' href='https://www.avanderlee.com/?p=158831' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.avanderlee.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fswift-6-migrating-xcode-projects-packages%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.avanderlee.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fswift-6-migrating-xcode-projects-packages%2F&#038;format=xml" />
+
+<!-- This site is using AdRotate Professional v5.14.2 to display their advertisements - https://ajdg.solutions/ -->
+<!-- AdRotate CSS -->
+<style type="text/css" media="screen">
+	.gotngnp { margin:0px; padding:0px; overflow:hidden; line-height:1; zoom:1; }
+	.gotngnp img { height:auto; }
+	.gotngnp-col { position:relative; float:left; }
+	.gotngnp-col:first-child { margin-left: 0; }
+	.gotngnp-col:last-child { margin-right: 0; }
+	.woocommerce-page .gotngnp, .bbpress-wrapper .gotngnp { margin: 20px auto; clear:both; }
+	@media only screen and (max-width: 480px) {
+		.gotngnp-col, .gotngnp-dyn, .gotngnp-single { width:100%; margin-left:0; margin-right:0; }
+		.woocommerce-page .gotngnp, .bbpress-wrapper .gotngnp { margin: 10px auto; }
+	}
+</style>
+<!-- /AdRotate CSS -->
+
+<style>[class*=" icon-oc-"],[class^=icon-oc-]{speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.icon-oc-one-com-white-32px-fill:before{content:"901"}.icon-oc-one-com:before{content:"900"}#one-com-icon,.toplevel_page_onecom-wp .wp-menu-image{speak:none;display:flex;align-items:center;justify-content:center;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.onecom-wp-admin-bar-item>a,.toplevel_page_onecom-wp>.wp-menu-name{font-size:16px;font-weight:400;line-height:1}.toplevel_page_onecom-wp>.wp-menu-name img{width:69px;height:9px;}.wp-submenu-wrap.wp-submenu>.wp-submenu-head>img{width:88px;height:auto}.onecom-wp-admin-bar-item>a img{height:7px!important}.onecom-wp-admin-bar-item>a img,.toplevel_page_onecom-wp>.wp-menu-name img{opacity:.8}.onecom-wp-admin-bar-item.hover>a img,.toplevel_page_onecom-wp.wp-has-current-submenu>.wp-menu-name img,li.opensub>a.toplevel_page_onecom-wp>.wp-menu-name img{opacity:1}#one-com-icon:before,.onecom-wp-admin-bar-item>a:before,.toplevel_page_onecom-wp>.wp-menu-image:before{content:'';position:static!important;background-color:rgba(240,245,250,.4);border-radius:102px;width:18px;height:18px;padding:0!important}.onecom-wp-admin-bar-item>a:before{width:14px;height:14px}.onecom-wp-admin-bar-item.hover>a:before,.toplevel_page_onecom-wp.opensub>a>.wp-menu-image:before,.toplevel_page_onecom-wp.wp-has-current-submenu>.wp-menu-image:before{background-color:#76b82a}.onecom-wp-admin-bar-item>a{display:inline-flex!important;align-items:center;justify-content:center}#one-com-logo-wrapper{font-size:4em}#one-com-icon{vertical-align:middle}.imagify-welcome{display:none !important;}</style><link rel="apple-touch-icon" sizes="180x180" href="/wp-content/uploads/fbrfg/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/wp-content/uploads/fbrfg/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/wp-content/uploads/fbrfg/favicon-16x16.png?v=2">
+<link rel="manifest" href="/wp-content/uploads/fbrfg/site.webmanifest?v=2">
+<link rel="mask-icon" href="/wp-content/uploads/fbrfg/safari-pinned-tab.svg?v=2" color="#ee4e3a">
+<link rel="shortcut icon" href="/wp-content/uploads/fbrfg/favicon.ico?v=2">
+<meta name="msapplication-TileColor" content="#ee4e3a">
+<meta name="msapplication-config" content="/wp-content/uploads/fbrfg/browserconfig.xml?v=2">
+<meta name="theme-color" content="#ffffff">		<style id="hollerbox-frontend-styles">
+
+            .no-click {
+                cursor: not-allowed;
+                /*pointer-events: none;*/
+            }
+
+					</style>
+		            <style id="wpp-loading-animation-styles">@-webkit-keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}@keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}.wpp-widget-block-placeholder,.wpp-shortcode-placeholder{margin:0 auto;width:60px;height:3px;background:#dd3737;background:linear-gradient(90deg,#dd3737 0%,#571313 10%,#dd3737 100%);background-size:200% auto;border-radius:3px;-webkit-animation:bgslide 1s infinite linear;animation:bgslide 1s infinite linear}</style>
+            		<script>
+			document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+		</script>
+		
+   	<style type="text/css">
+					.blog-title a, .blog-description, .social-icons a { color: #fafafa; }
+		
+								    .site-head { background-color: #ee4e3a; }
+		                
+		
+					a:hover, body .blog-title a:hover, body .social-icons a:hover { color: #ee4e3a; }
+							.main-navigation a { color: ; }
+		                        			.blog-logo img {
+				-webkit-border-radius: 50%;
+			    -moz-border-radius: 50%;
+			    border-radius: 50%;
+			}
+                			.blog-logo img {
+			    border: 3px solid white;
+			    -webkit-box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			    -moz-box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			    box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+			}
+                			.site-head:after {
+			    display: none;
+			}
+            </style>
+    <script data-nowprocket>/* <![CDATA[ */window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }/* ]]> */</script><script defer data-nowprocket data-domain="avanderlee.com" data-api="/qwerty/abc" src="/qwerty/def"></script><script data-minify="1" defer data-cfasync="false" src="https://www.avanderlee.com/wp-content/cache/min/1/wp-content/themes/casper/js/forms.js?ver=1766476932"></script>	<script type="text/javascript">
+	var _segq = _segq || [];
+	var _segs = _segs || {};
+	(function () {var dc = document.createElement('script');dc.type = 'text/javascript';dc.async = true;dc.src = '//segabc.avanderlee.com/tag/aEkjjq.js';var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(dc,s);})();
+	</script>
+    	<style type="text/css">
+			.site-title a,
+		.site-description {
+			color: #fafafa;
+		}
+		</style>
+				<style type="text/css">
+					</style>
+					<script id='ivory-search-js-extras'>
+			var IvoryAjaxVars = {"ajaxurl":"https:\/\/www.avanderlee.com\/wp-admin\/admin-ajax.php","ajax_nonce":"12387a4535"};
+							var IvorySearchVars = {"is_analytics_enabled":"1"};
+							</script>
+			<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.20.0.3" data-wpr-features="wpr_defer_js wpr_minify_js wpr_preconnect_external_domains wpr_automatic_lazy_rendering wpr_oci wpr_image_dimensions wpr_desktop" /></head>
+
+<body class="wp-singular post-template-default single single-post postid-158831 single-format-standard wp-theme-casper casper">
+
+ 
+    <!-- <div class="giveaway-banner giveaway-banner-desktop">
+        <a href="https://www.avanderlee.com/giveaway-ioskonf-2026" target="_blank" onclick="plausible('Giveaway Banner');">Free iOSKonf ticket up for grabs, enter in 10 seconds. Go to the giveaway →</a>
+    </div>
+    <div class="giveaway-banner giveaway-banner-mobile">
+        <a href="https://www.avanderlee.com/giveaway-ioskonf-2026" target="_blank" onclick="plausible('Giveaway Banner');">Giveaway: Free iOSKonf ticket up for grabs.</a>
+    </div> -->
+    <header id="masthead" role="banner" class="site-head site-header" >
+                <nav id="site-navigation" class="main-navigation" role="navigation">
+            <div class="menu-main-menu-container"><ul id="menu-main-menu" class="menu"><li id="menu-item-202545" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-202545"><a href="https://courses.avanderlee.com">Courses</a></li>
+<li id="menu-item-202977" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-202977"><a href="https://swiftlee-weekly.com/join-for-free">Newsletter</a></li>
+<li id="menu-item-802" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-802"><a href="https://www.avanderlee.com/about/">About</a></li>
+<li id="menu-item-2028" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2028"><a href="https://www.avanderlee.com/sponsor/">Sponsorship</a></li>
+</ul></div>        </nav><!-- #site-navigation -->
+                            <!-- HOMEPAGE RENEWED LANDINGSPAGE (CENTERED TEXT ONLY) -->
+            <div  id="centered_header_container" class="header-container">
+                                        <a class="profile-picture blog-logo" href='https://www.avanderlee.com/' rel='home'><img fetchpriority="high" width="360" height="360" src='https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp' alt='SwiftLee'></a>
+                                <h2 class="blog-title"><a class="blog-logo" href=https://www.avanderlee.com/ rel="home">SwiftLee</a></h2>                
+                <!-- <h2>Swift is moving fast.</h2>
+                <h3>How do you stay current?</h3> -->
+                
+                <h2>The Swift Concurrency Playbook</h2>
+                <p class="header-description">A <strong>FREE 5-day email course</strong> revealing the <strong>5 biggest mistakes</strong> iOS developers make with async/await that lead to App Store rejections And migration projects taking months instead of days (even if you've been writing Swift for years)</p>
+
+                <div  class="newsletter_subscribe_form">
+                    <form action="https://app.kit.com/forms/8604816/subscriptions" method="POST" accept-charset="utf-8">
+                        <div class="form-fields">
+                            <input class="newsletter-email" type="email" name="email_address" placeholder="Your email address" required="">
+                            <input type="submit" value="Send me lesson #1"/>
+                        </div>
+                        <input type="hidden" name="source" value="regular-header" style="display:none">                        
+                    </form>
+                </div>
+                                <p class="form-caption">5 lessons | 100% free | For iOS developers</p>
+            </div>
+            </header><!-- #masthead -->
+<main  id="content" class="content" role="main">
+     
+    <div  class="rocketsim_upsell" data-dd-action-name="rocketsim_button_c">
+        <a href="https://www.rocketsim.app?utm_source=swiftlee&utm_medium=web&utm_campaign=rocketsim-sticky" target="_blank" data-dd-action-name="rocketsim_button" onclick="plausible('RocketSim Sticky Button');">
+            <img data-src="https://www.avanderlee.com/wp-content/themes/casper/img/rocketsim_icon.png" width="48" height="48" alt="Give your simulator superpowers" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 48px; --smush-placeholder-aspect-ratio: 48/48;" />
+            <p data-dd-action-name="rocketsim_button_p"><strong>RocketSim:</strong> An Essential Developer Tool<br/>as recommended by Apple</p>
+        </a>
+    </div>
+    
+    		<p id="breadcrumbs" class="breadcrumbs hentry"><span><span><a href="https://www.avanderlee.com/">SwiftLee</a></span> &gt; <span><a href="https://www.avanderlee.com/category/concurrency/">Concurrency</a></span> &gt; <span class="breadcrumb_last" aria-current="page">Swift 6: What’s New and How to Migrate</span></span></p>
+		
+			<article  id="post-158831" class="post-158831 post type-post status-publish format-standard hentry category-concurrency tag-concurrency">
+	<div  class="post-actions">
+		<a href="https://twitter.com/intent/tweet?via=twannl&hashtags=swiftlee,ios,swiftlang&url=https%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fswift-6-migrating-xcode-projects-packages%2F&text=Swift+6%3A+What%E2%80%99s+New+and+How+to+Migrate" title="Share on Twitter" class="social-share" aria-label="Share on Twitter" target="_blank" rel="nofollow noopener noreferrer">
+			<svg class="svgIcon-use" width="29" height="29">
+				<path d="M22.053 7.54a4.474 4.474 0 0 0-3.31-1.455 4.526 4.526 0 0 0-4.526 4.524c0 .35.04.7.082 1.05a12.9 12.9 0 0 1-9.3-4.77c-.39.69-.61 1.46-.65 2.26.03 1.6.83 2.99 2.02 3.79-.72-.02-1.41-.22-2.02-.57-.01.02-.01.04 0 .08-.01 2.17 1.55 4 3.63 4.44-.39.08-.79.13-1.21.16-.28-.03-.57-.05-.81-.08.54 1.77 2.21 3.08 4.2 3.15a9.564 9.564 0 0 1-5.66 1.94c-.34-.03-.7-.06-1.05-.08 2 1.27 4.38 2.02 6.94 2.02 8.31 0 12.86-6.9 12.84-12.85.02-.24.01-.43 0-.65.89-.62 1.65-1.42 2.26-2.34-.82.38-1.69.62-2.59.72a4.37 4.37 0 0 0 1.94-2.51c-.84.53-1.81.9-2.83 1.13z"></path>
+			</svg>
+		</a>
+		<a href="https://www.linkedin.com/feed/?shareActive=true&text=Swift+6%3A+What%E2%80%99s+New+and+How+to+Migrate+by+%40Antoine+van+der+Lee%3A%0A%0Ahttps%3A%2F%2Fwww.avanderlee.com%2Fconcurrency%2Fswift-6-migrating-xcode-projects-packages%2F" title="Share on LinkedIn" class="social-share" aria-label="Share on LinkedIn" target="_blank" rel="nofollow noopener noreferrer">
+			<svg height="23" width="23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 382 382" xml:space="preserve">
+				<g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+				<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+				<g id="SVGRepo_iconCarrier"> 
+					<path d="M347.445,0H34.555C15.471,0,0,15.471,0,34.555v312.889C0,366.529,15.471,382,34.555,382h312.889 C366.529,382,382,366.529,382,347.444V34.555C382,15.471,366.529,0,347.445,0z M118.207,329.844c0,5.554-4.502,10.056-10.056,10.056 H65.345c-5.554,0-10.056-4.502-10.056-10.056V150.403c0-5.554,4.502-10.056,10.056-10.056h42.806 c5.554,0,10.056,4.502,10.056,10.056V329.844z M86.748,123.432c-22.459,0-40.666-18.207-40.666-40.666S64.289,42.1,86.748,42.1 s40.666,18.207,40.666,40.666S109.208,123.432,86.748,123.432z M341.91,330.654c0,5.106-4.14,9.246-9.246,9.246H286.73 c-5.106,0-9.246-4.14-9.246-9.246v-84.168c0-12.556,3.683-55.021-32.813-55.021c-28.309,0-34.051,29.066-35.204,42.11v97.079 c0,5.106-4.139,9.246-9.246,9.246h-44.426c-5.106,0-9.246-4.14-9.246-9.246V149.593c0-5.106,4.14-9.246,9.246-9.246h44.426 c5.106,0,9.246,4.14,9.246,9.246v15.655c10.497-15.753,26.097-27.912,59.312-27.912c73.552,0,73.131,68.716,73.131,106.472 L341.91,330.654L341.91,330.654z">
+					</path> 
+				</g>	
+			</svg>
+		</a>
+	</div>
+	<div  class="article-table-of-contents">
+		<div id="ez-toc-container" class="ez-toc-v2_0_75 counter-hierarchy ez-toc-counter ez-toc-transparent ez-toc-container-direction">
+<div class="ez-toc-title-container"><p class="ez-toc-title" style="cursor:inherit">In this article</p>
+</div><nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="#the-idea-behind-swift-6" >The idea behind Swift 6</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="#the-goals-of-swift-6" >The goals of Swift 6</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="#whats-new-in-swift-6" >What&#8217;s new in Swift 6?</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-4" href="#incrementally-migrating-your-xcode-projects-and-packages-to-swift-6" >Incrementally migrating your Xcode Projects and packages to Swift 6</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-5" href="#frequently-asked-questions-faq-related-to-swift-6" >Frequently Asked Questions (FAQ) related to Swift 6</a></li></ul></nav></div>
+		
+			<a class="orange-bordered-arrow-button"
+			href="https://www.swiftconcurrencycourse.com?utm_source=swiftlee&amp;utm_medium=blog&amp;utm_campaign=article-toc"
+			title="Learn more about Swift Concurrency using this in-depth course."
+			target="_blank">
+				Swift Concurrency Course
+			</a>
+
+			</div>
+    <header  class="post-header">
+                	<span class="post-meta">
+        	    <span class="terms"><a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> </span><span class="posted-on"><a href="https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/" rel="bookmark"><time class="entry-date published" datetime="2025-02-17T09:53:56+01:00">Feb 17, 2025</time><time class="updated" datetime="2025-02-17T09:54:03+01:00">Feb 17, 2025</time></a></span><span class="span-reading-time rt-reading-time"><span class="rt-label rt-prefix">&nbsp;&nbsp;&bull;&nbsp;</span> <span class="rt-time"> 9</span> <span class="rt-label rt-postfix">min read</span></span>        	</span>
+		        <h1 class="post-title"><a href="https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/" rel="bookmark">Swift 6: What’s New and How to Migrate</a></h1>
+        
+    </header>
+    		<section  class="post-content">
+		    
+<p>Apple announced Swift 6 during WWDC 2024 as a major release of their programming language. It became first available in Xcode 16 and aims to create a fantastic development experience. Many of the latest more prominent features like async/await have been part of the road toward this major version bump.
+
+
+
+<p>This major language version release contains new features but requires intense migration. Such migration can quickly become intimidating and complex without a proper plan. I&#8217;ve migrated the WeTransfer SDK, which consists of 20+ packages, and I know from experience what it takes to migrate. Let&#8217;s dive into a little background story of Swift 6, followed by what&#8217;s new and how to migrate.<div class="gotngnp gotngnp-1"><div class="gotngnp-single aotngnp-154"><span class="swiftlee-ad"><span class="sponsor-title"><a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Stop waiting. Start shipping.</a></span><span class="sponsor-content">Shared runners, queued jobs, throttled Xcode builds — CI shouldn’t slow you down. Flow Swiss gives you dedicated Apple Silicon machines, yours alone. No noisy neighbors, no limits — just raw Mac mini and Mac Studio performance in the cloud, ready in seconds. New Xcode dropped? You’re ready day one. <a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Learn more</a>.</span><img class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload=" plausible('Ad Impression', {props: {partner: 'Flow Swiss AG'}});" /></div></div>
+
+
+
+<h2 class="wp-block-heading" id="h-the-idea-behind-swift-6"><a href="#the-idea-behind-swift-6" aria-hidden="true" class="aal_anchor" id="the-idea-behind-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>The idea behind Swift 6</h2>
+
+
+
+<p>Before diving into what’s new and how to migrate, it’s important to understand why Swift 6 is a major milestone. Knowing the&nbsp;<strong>why</strong>&nbsp;will make the&nbsp;<strong>how</strong>&nbsp;much clearer.
+
+
+
+<p>The Swift team outlined <a href="https://www.swift.org/blog/focus-areas-2023/">their focus areas for 2023</a> and detailed <a href="https://forums.swift.org/t/on-the-road-to-swift-6/32862">the roadmap to Swift 6</a>, providing a clear vision of the language’s future. Each Swift 5.x release played a role in preparing us for this transition—features like async/await in Swift 5.5, which seemed incremental at the time, were actually key building blocks.
+
+
+
+<p>Swift 6 is the culmination of these gradual improvements, bringing together years of progress to push the language forward.
+
+
+
+<h2 class="wp-block-heading" id="h-the-goals-of-swift-6"><a href="#the-goals-of-swift-6" aria-hidden="true" class="aal_anchor" id="the-goals-of-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>The goals of Swift 6</h2>
+
+
+
+<p>Swift 6 is a major release of Apple&#8217;s primary programming language. This release had a few specific goals to improve the development experience.
+
+
+
+<h3 class="wp-block-heading" id="h-eliminating-all-data-races"><a href="#eliminating-all-data-races" aria-hidden="true" class="aal_anchor" id="eliminating-all-data-races"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Eliminating all data races</h3>
+
+
+
+<p>Swift 6&#8217;s goal has always been to eliminate all data races. Once you migrate your projects to Swift 6, you&#8217;ll notice several warnings related to <a href="https://www.avanderlee.com/swift/sendable-protocol-closures/">Sendable</a> and concurrency. These warnings guide you towards making your project thread-safe, eliminating <a href="https://www.avanderlee.com/swift/race-condition-vs-data-race/">data races and race conditions (they&#8217;re not the same)</a>.
+
+
+
+<p>Some of your app&#8217;s crashes are likely related to data races, while you have no clue how to reproduce them. Don&#8217;t be surprised to see them disappear after migrating successfully.
+
+
+
+<h3 class="wp-block-heading" id="h-strict-concurrency-checking"><a href="#strict-concurrency-checking" aria-hidden="true" class="aal_anchor" id="strict-concurrency-checking"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Strict Concurrency Checking</h3>
+
+
+
+<p>To get to a point of eliminating all data races, you need to have strict concurrency checking in place. That&#8217;s why you&#8217;ll see a lot of warnings and errors in your projects as soon as you switch to Swift 6 language mode (how to do that follows later in this article).
+
+
+
+<p>Stricter rules make concurrent code safer and help you to apply the concept of Swift concurrency correctly. 
+
+
+
+<h3 class="wp-block-heading" id="h-more-deterministic-execution"><a href="#more-deterministic-execution" aria-hidden="true" class="aal_anchor" id="more-deterministic-execution"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>More deterministic execution</h3>
+
+
+
+<p>Enforcing the previous two goals will result in a more deterministic execution. Your code should become more predictable, reducing unexpected runtime issues. You might have been battling those <a href="https://www.avanderlee.com/swift/exc-bad-access-crash/">EXC_BAD_ACCESS</a> crashes in the past—hopefully, this is something you won&#8217;t have to do anymore after migrating to Swift 6.
+
+
+
+<h2 class="wp-block-heading" id="h-what-s-new-in-swift-6"><a href="#whats-new-in-swift-6" aria-hidden="true" class="aal_anchor" id="whats-new-in-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>What&#8217;s new in Swift 6?</h2>
+
+
+
+<p>Before you dive into what&#8217;s new, I want you to know that you won&#8217;t find many fancy new features in this language update. Features like async/await in Swift 5.5 were brand new and exciting—Swift 6 mainly focuses on enforcing stricter concurrency checking.
+
+
+
+<h3 class="wp-block-heading" id="h-enhanced-concurrency-support"><a href="#enhanced-concurrency-support" aria-hidden="true" class="aal_anchor" id="enhanced-concurrency-support"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Enhanced concurrency support</h3>
+
+
+
+<p>It&#8217;s not brand new, but it&#8217;s a next-level iteration. Previous language updates prepared us for this, but now you&#8217;ll experience a more strict concurrency checker with fewer false positives. Data-race safety checks were previously available as warnings through the <code>-strict-concurrency=complete</code> compiler flag. Now, they&#8217;ll result in compiler errors when diagnosing potential data races.
+
+
+
+<p>Related to this, Swift 6 also introduced a new <a href="https://developer.apple.com/documentation/synchronization">Synchronization library</a>. This library won&#8217;t be used by many of you but offers low-level concurrency APIs, including atomic operations and a new mutex API.
+
+
+
+<h3 class="wp-block-heading" id="h-typed-throws"><a href="#typed-throws" aria-hidden="true" class="aal_anchor" id="typed-throws"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Typed throws</h3>
+
+
+
+<p>More predictable code will result in code that&#8217;s easier to reason about. Typed throws will help with this as it reduces the number of error types to prepare you for at implementation level.
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">/// Using throws(ValidationError) we specify the error type to always be `ValidationError`
+static func validate(name: String) throws(ValidationError) {
+    guard !name.isEmpty else {
+        throw ValidationError.emptyName
+    }
+    guard name.count > 2 else {
+        throw ValidationError.nameTooShort(nameLength: name.count)
+    }
+}</code></pre>
+
+
+
+<p>As you can see in the method above, we&#8217;re defining the expected error type to be <code>ValidationError</code>. At the implementation level, we only have to take care of error cases of this type. You can read more about this feature in my dedicated article: <a href="https://www.avanderlee.com/swift/typed-throws/">Typed throws in Swift explained with code examples</a>.
+
+
+
+<h3 class="wp-block-heading" id="h-manage-dependency-creep-with-access-level-modifiers-on-import-declarations"><a href="#manage-dependency-creep-with-access-level-modifiers-on-import-declarations" aria-hidden="true" class="aal_anchor" id="manage-dependency-creep-with-access-level-modifiers-on-import-declarations"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Manage dependency creep with access-level modifiers on import declarations</h3>
+
+
+
+<p>You&#8217;re probably familiar with access-level modifiers like public, private, and internal for classes, methods, and properties. Starting with Swift 6, you can also apply these to package imports:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">internal import FrameworkDependency
+private import FrameworkDependencyOnlyForThisFile
+package import FrameworkDependencyOnlyForFilesInThisPackage</code></pre>
+
+
+
+<p>Using these access-level modifiers helps indirect clients to determine whether they can skip loading transitive dependencies. You&#8217;ll expose fewer dependencies to top-level clients, reducing the number of dependencies to check during compiling. In other words, this allows you to manage dependency creep. You can read more about this in <a href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0409-access-level-on-imports.md">SE-409 Access level on imports</a>.
+
+
+
+<h3 class="wp-block-heading" id="h-many-more-improvements"><a href="#many-more-improvements" aria-hidden="true" class="aal_anchor" id="many-more-improvements"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Many more improvements</h3>
+
+
+
+<p>I&#8217;ve mentioned the most prominent changes of Swift 6 above. Yet, this language update contains many more improvements that you might find interesting depending on your project&#8217;s specifics. 
+
+
+
+<p>Swift 6 contains <a href="https://www.swift.org/swift-evolution/#?version=6.0">an extensive list of merged proposals</a>, but I believe it&#8217;s better to not mention them all specifically. Swift can be seen as a complex language, but only if you focus on all the features it provides. Some are just not required for regular app development, so it could be a decision for you not to clutter your mind either. 
+
+
+
+<p>Yet, I do want to highlight a new functional method that allows you to call <code>count(where:)</code>:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">[1, 2, 3, -1, -2].count(where: { $0 > 0 }) // → 3</code></pre>
+
+
+
+<p>I bet many of you have been using a custom extension for this. Note though, you should not use this to check whether an array contains a certain element. In that case, it&#8217;s more performant to use:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">[1, 2, 3, -1, -2].contains(where: { $0 > 0 }) // → true</code></pre>
+
+
+
+<p>These little improvements make writing apps in Swift more joyfull. 
+
+
+
+<p>I do want to specifically mention that Swift 6 contains a lot of proposals that improve Swift Concurrency. Yet, my goal with my blog has always been to deliver Swift language features in an approachable way, so I suggest to either go over the proposals yourself if you&#8217;re interested or focus on the warnings and compiler errors you&#8217;ll get once migrating your project specifically.
+
+
+
+
+	<div class="article-inline-container">
+		<div class="inline-image">
+			<img fetchpriority="high" decoding="async" width="500" height="500" src="https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-500x500.png.webp" alt="FREE 5-day email course: The Swift Concurrency Playbook by Antoine van der Lee" class="wp-image-203174" srcset="https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-500x500.png.webp 500w, https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-800x800.png.webp 800w, https://www.avanderlee.com/wp-content/smush-webp/2025/09/tscp-cover-768x768.png.webp 768w, https://www.avanderlee.com/wp-content/uploads/2025/09/tscp-cover.png 1024w" sizes="(max-width: 500px) 100vw, 500px">
+		</div>
+		<div class="inline-text">
+			<p class="inline-container-title">FREE 5-Day Email Course: The Swift Concurrency Playbook
+			<p class="inline-container-description">A <strong>FREE 5-day email course</strong> revealing the <strong>5 biggest mistakes</strong> iOS developers make with with async/await that lead to App Store rejections And migration projects taking months instead of days (even if you've been writing Swift for years)
+		
+			<div class="inline-container-footer">
+				<a class="inline-container-button plausible-event-name=Go+To+Concurrency+Playbook" href="https://www.swiftconcurrencyplaybook.com?utm_source=swiftlee&utm_medium=article&utm_campaign=inline-banner&source=swiftlee&ref=swiftlee-inline-banner" target="_blank">Get the Course</a>
+			</div>
+		</div>
+	</div><img decoding="async" class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="plausible('Inline Concurrency Playbook Banner Impression');"><h2 class="wp-block-heading" id="h-incrementally-migrating-your-xcode-projects-and-packages-to-swift-6"><a href="#incrementally-migrating-your-xcode-projects-and-packages-to-swift-6" aria-hidden="true" class="aal_anchor" id="incrementally-migrating-your-xcode-projects-and-packages-to-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Incrementally migrating your Xcode Projects and packages to Swift 6</h2>
+
+
+
+<p>The time it takes to migrate your projects to Swift 6 depends on the type and size of your project. I recommend incremental adoption in all cases to isolate the changes and to enable you to open pull requests that aim to be small enough for reviews.
+
+
+
+<p>You&#8217;ll follow the same steps for migrating modules (Swift Packages) as for Xcode projects, but you&#8217;ll apply build settings inside the <code>Package.swift</code> file. Each migration follows the following steps:
+
+
+
+<ul class="wp-block-list">
+<li>Determine an isolated part of your project. This will either be an individual target, test target, or module.</li>
+
+
+
+<li>Enable upcoming language features for Swift 6, one by one.</li>
+
+
+
+<li>Increase the strict concurrency checking from minimal to targeted and finally to complete.</li>
+
+
+
+<li>After fixing all warnings in each step, you can change the language mode to Swift 6.</li>
+</ul>
+
+
+
+<p>Before diving into details, here&#8217;s a bit of mental guidance since it can be quite the ride for more extensive projects:
+
+
+
+<ul class="wp-block-list">
+<li>Take your time</li>
+
+
+
+<li>Don&#8217;t panic</li>
+
+
+
+<li>It&#8217;s fine to have warnings in your project during the migration</li>
+</ul>
+
+
+
+<p>With that in mind, we&#8217;re ready to dive into more details.
+
+
+
+<h3 class="wp-block-heading" id="h-1-determining-an-isolated-part-of-your-project"><a href="#1-determining-an-isolated-part-of-your-project" aria-hidden="true" class="aal_anchor" id="1-determining-an-isolated-part-of-your-project"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>1. Determining an isolated part of your project</h3>
+
+
+
+<p>It&#8217;s generally recommended to focus on an isolated piece of code when doing large refactors. Migrating to Swift 6 is definitely a potentially large refactor, so it&#8217;s essential to pick a piece of isolated code. By this, I mean code that can be compiled in isolation. Examples are targets or individual modules.
+
+
+
+<p>If you can, try to pick an app extension with fewer code files. This will allow you to familiarize yourself with migrating a part of your code to Swift 6.
+
+
+
+<h3 class="wp-block-heading" id="h-2-enable-upcoming-swift-6-language-features-one-by-one"><a href="#2-enable-upcoming-swift-6-language-features-one-by-one" aria-hidden="true" class="aal_anchor" id="2-enable-upcoming-swift-6-language-features-one-by-one"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>2. Enable upcoming Swift 6 language features, one by one</h3>
+
+
+
+<p>The next step would be to enable upcoming language features one by one. You can do this by going into build settings and searching for &#8220;Upcoming features&#8221;:
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="631" data-src="https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-1024x631.png" alt="You can incrementally adopt Swift 6 by enabling upcoming features one by one." class="wp-image-202490 lazyload" data-srcset="https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-1024x631.png 1024w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-800x493.png 800w, https://www.avanderlee.com/wp-content/smush-webp/2023/08/swift_6_incremental_adoption-500x308.png.webp 500w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-768x473.png 768w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption-1536x946.png 1536w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_6_incremental_adoption.png 2048w" data-sizes="(max-width: 1024px) 100vw, 1024px" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" style="--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/631;" /><figcaption class="wp-element-caption">You can incrementally adopt Swift 6 by enabling upcoming features one by one.</figcaption></figure></div>
+
+
+<p>The filtered list of build settings shows available upcoming language features and the strict concurrency checking setting. I recommend focusing on the build settings that contain the <code>$(SWIFT_UPCOMING_FEATURE_6_0)</code> variable, as these relate to Swift 6 directly. These features will also be enabled automatically when you change the project&#8217;s language feature to version six.
+
+
+
+<p>You&#8217;ll likely see new warnings after enabling one of the upcoming features. Some of these warnings will become errors when you&#8217;ve updated your language version, so try to fix as many as you can. Once done, open a pull request with just these changes before moving towards the next upcoming feature.
+
+
+
+<p>For Swift packages, you can enable upcoming features as follows:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">.target(
+    name: "WindowMonitoring",
+    dependencies: [],
+    swiftSettings: [
+        .enableUpcomingFeature("SWIFT_UPCOMING_FEATURE_FORWARD_TRAILING_CLOSURES")
+    ]
+)</code></pre>
+
+
+
+<p>The key for each upcoming feature can be found inside Xcode&#8217;s Quick Help after selecting the build setting:
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="631" data-src="https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature-1024x631.png" alt="You can find the key to use inside Swift packages inside Xcode's Quick Help." class="wp-image-202492 lazyload" data-srcset="https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature-1024x631.png 1024w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature-800x493.png 800w, https://www.avanderlee.com/wp-content/smush-webp/2023/08/swift_upcoming_language_feature-500x308.png.webp 500w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature-768x473.png 768w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature-1536x946.png 1536w, https://www.avanderlee.com/wp-content/uploads/2023/08/swift_upcoming_language_feature.png 2048w" data-sizes="(max-width: 1024px) 100vw, 1024px" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" style="--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/631;" /><figcaption class="wp-element-caption">You can find the key to use inside Swift packages inside Xcode&#8217;s Quick Help.</figcaption></figure></div>
+
+
+<h3 class="wp-block-heading" id="h-3-enabling-strict-concurrency-checking"><a href="#3-enabling-strict-concurrency-checking" aria-hidden="true" class="aal_anchor" id="3-enabling-strict-concurrency-checking"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>3. Enabling Strict Concurrency Checking</h3>
+
+
+
+<p>Enabling upcoming features one by one prepares your project for strict concurrency checking. The strict concurrency checking build setting controls the level of <a href="https://www.avanderlee.com/swift/sendable-protocol-closures/">Sendable</a> enforcement and <a href="https://www.avanderlee.com/swift/actors/">actor-isolation</a> checking performed by the Swift compiler. 
+
+
+
+<p>There are three levels to pick from:
+
+
+
+<ul class="wp-block-list">
+<li><em>Minimal</em>: Enforce Sendable constraints only where they have been explicitly adopted and perform actor-isolation checking wherever code has adopted concurrency.</li>
+
+
+
+<li><em>Targeted</em>: Enforce Sendable constraints and perform actor-isolation checking wherever code has adopted concurrency, including code that has explicitly adopted Sendable.</li>
+
+
+
+<li><em>Complete</em>: Enforce Sendable constraints and actor-isolation checking throughout the entire project or module.</li>
+</ul>
+
+
+
+<p>Each step results in stricter checking and potentially more warnings. Don&#8217;t go too fast here, and adopt each level individually. After fixing the warnings for each level, you can open a pull request and continue to the next level.
+
+
+
+<p>If you&#8217;re using Swift packages, you can change the strict concurrency level as follows:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">.target(
+    name: "CoreExtensions",
+    dependencies: ["Logging"],
+    path: "CoreExtensions/Sources",
+    swiftSettings: [
+        /// Used to be like this in Xcode 14:
+        SwiftSetting.unsafeFlags(["-Xfrontend", "-strict-concurrency=complete"]),
+
+        /// Xcode 15 &amp; 16. Remove `=targeted` to use the default `complete`. Potentially isolate to a platform to further reduce scope.
+        .enableExperimentalFeature("StrictConcurrency=targeted", .when(platforms: [.macOS]))
+    ]
+)</code></pre>
+
+
+
+<p>You can find more details in <a href="https://www.avanderlee.com/swift/sendable-protocol-closures/#preparing-your-code-for-swift-6-with-strict-concurrency-checking" target="_blank" rel="noreferrer noopener">my dedicated article for this build setting</a>. The warnings (or errors) triggered after enabling this setting give you insights into areas of improvement. As a team, I recommend enabling this setting by default to migrate your codebase gracefully. Code implementations like networking layers can be a great start since they&#8217;ll likely allow you to adopt async/await higher up in more places.
+
+
+
+<h3 class="wp-block-heading" id="h-4-change-the-swift-language-version-to-swift-6"><a href="#4-change-the-swift-language-version-to-swift-6" aria-hidden="true" class="aal_anchor" id="4-change-the-swift-language-version-to-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>4. Change the Swift Language Version to Swift 6</h3>
+
+
+
+<p>The final step of the migration requires you to change the Swift Language Version to Swift 6. Go into the build settings and search for Swift Language Version:
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img decoding="async" width="1024" height="645" data-src="https://www.avanderlee.com/wp-content/smush-webp/2023/08/xcode_swift_language_version-1024x645.png.webp" alt="The final step of the migration requires you to change the Swift Language Version to Swift 6." class="wp-image-202491 lazyload" data-srcset="https://www.avanderlee.com/wp-content/smush-webp/2023/08/xcode_swift_language_version-1024x645.png.webp 1024w, https://www.avanderlee.com/wp-content/smush-webp/2023/08/xcode_swift_language_version-800x504.png.webp 800w, https://www.avanderlee.com/wp-content/smush-webp/2023/08/xcode_swift_language_version-500x315.png.webp 500w, https://www.avanderlee.com/wp-content/smush-webp/2023/08/xcode_swift_language_version-768x484.png.webp 768w, https://www.avanderlee.com/wp-content/uploads/2023/08/xcode_swift_language_version-1536x968.png 1536w, https://www.avanderlee.com/wp-content/uploads/2023/08/xcode_swift_language_version.png 2048w" data-sizes="(max-width: 1024px) 100vw, 1024px" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" style="--smush-placeholder-width: 1024px; --smush-placeholder-aspect-ratio: 1024/645;" /><figcaption class="wp-element-caption">The final step of the migration requires you to change the Swift Language Version to Swift 6.</figcaption></figure></div>
+
+
+<p>You might still run into new warnings and errors after enabling, but you&#8217;ve likely eliminated a bunch of warnings already due to the incremental migration steps.
+
+
+
+<p>For packages, you can set the <code>swift-tools-version</code> to 6.0 to enable Swift 6 language mode for all targets:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">// swift-tools-version:6.0
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+
+import PackageDescription</code></pre>
+
+
+
+<p>This is the first line inside your <code>Package.swift</code> files. To update a specific package target to an older language version, you&#8217;ll need to adopt the following Swift setting:
+
+
+
+<pre class="wp-block-code"><code lang="swift" class="language-swift">.target(
+    name: "WindowMonitoring",
+    dependencies: [],
+    swiftSettings: [
+        .swiftLanguageMode(.v5) // Still requires Swift 5
+    ]
+)</code></pre>
+
+
+
+<p>Note that you can remove any other Swift Settings for upcoming features or strict concurrency checking since they&#8217;ll be enabled by default after updating the language version.
+
+
+
+<h2 class="wp-block-heading" id="h-frequently-asked-questions-faq-related-to-swift-6"><a href="#frequently-asked-questions-faq-related-to-swift-6" aria-hidden="true" class="aal_anchor" id="frequently-asked-questions-faq-related-to-swift-6"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Frequently Asked Questions (FAQ) related to Swift 6</h2>
+
+
+
+<p>I&#8217;m sure many questions pop up when you consider migrating your project. Here&#8217;s a list of commonly asked questions to help you out.
+
+
+
+<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1739777388881"><strong class="schema-faq-question">Can I only adopt Swift 6 if all my dependencies are migrated?</strong> <p class="schema-faq-answer">No, all projects, packages, and dependencies can migrate independently. That also means that you can migrate your projects before any 3rd party dependencies do. </div> <div class="schema-faq-section" id="faq-question-1739777411753"><strong class="schema-faq-question">What if a dependency updates to Swift 6 and my project didn&#8217;t migrate yet?</strong> <p class="schema-faq-answer">Even in this case, you won&#8217;t notice anything. You can migrate your project when you are ready, independently from any dependencies. </div> <div class="schema-faq-section" id="faq-question-1739777428707"><strong class="schema-faq-question">Isn&#8217;t Swift 6 all about async/await?</strong> <p class="schema-faq-answer">It&#8217;s essential to understand it&#8217;s not only about getting rid of closures in favor of async/await. By using the concurrency framework, you&#8217;ll allow the compiler to validate your code for thread safety. The concurrency strictness warnings will indicate which types must become <a href="https://www.avanderlee.com/swift/sendable-protocol-closures/" target="_blank" rel="noreferrer noopener">sendable</a>, preventing you from creating <a href="https://www.avanderlee.com/swift/race-condition-vs-data-race/">data races and runtime exceptions</a>. </div> <div class="schema-faq-section" id="faq-question-1739777436281"><strong class="schema-faq-question">How do existentials relate to Swift 6?</strong> <p class="schema-faq-answer">As described in <a href="https://www.avanderlee.com/swift/existential-any/#enforced-starting-from-swift-6" target="_blank" rel="noreferrer noopener">my article about existential any</a>, Swift 6 will eventually force you to use <code>any</code> in front of existentials to indicate the impact on performance. I recommend reading up on existentials and deciding whether you want to start using an explicit indication of existentials today using the upcoming language feature. </div> <div class="schema-faq-section" id="faq-question-1739777443135"><strong class="schema-faq-question">When was Swift 6 released?</strong> <p class="schema-faq-answer">Swift 6 was released during WWDC 2024 on June 11th and became officially available with Xcode 16. </div> </div>
+
+
+
+<div class="gotngnp gotngnp-1"><div class="gotngnp-single aotngnp-154"><span class="swiftlee-ad"><span class="sponsor-title"><a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Stop waiting. Start shipping.</a></span><span class="sponsor-content">Shared runners, queued jobs, throttled Xcode builds — CI shouldn’t slow you down. Flow Swiss gives you dedicated Apple Silicon machines, yours alone. No noisy neighbors, no limits — just raw Mac mini and Mac Studio performance in the cloud, ready in seconds. New Xcode dropped? You’re ready day one. <a onClick=" plausible('Ad Click', {props: {partner: 'Flow Swiss AG'}});" href="https://lp.flow.ch/?utm_source=swiftlee&utm_medium=web&utm_campaign=stop_waiting" target="_blank" rel="sponsored">Learn more</a>.</span><img decoding="async" class="pixel" alt="" style="width:0 !important; height:0 !important;" width="0" height="0" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload=" plausible('Ad Impression', {props: {partner: 'Flow Swiss AG'}});" /></div></div><h3 class="wp-block-heading" id="h-conclusion"><a href="#conclusion" aria-hidden="true" class="aal_anchor" id="conclusion"><svg aria-hidden="true" class="aal_svg" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>Conclusion</h3>
+
+
+
+<p>With the major release of Swift 6, it&#8217;s time to update our project and packages and eliminate all data races. By performing the migration incrementally, you allow yourself to open pull requests with smaller changes. Ultimately, you&#8217;ll benefit from compile-time safety and stricter concurrency checking, preventing nasty bugs and crashes.
+
+
+
+<p>If you like to learn more tips on Swift, check out the&nbsp;<a href="https://www.avanderlee.com/category/swift/">Swift category page</a>. Feel free to&nbsp;<a href="/cdn-cgi/l/email-protection#e3808c8d97828097a38295828d8786918f8686cd808c8e">contact me</a>&nbsp;or tweet to me on&nbsp;<a href="https://www.twitter.com/twannl">Twitter</a>&nbsp;if you have any additional tips or feedback.
+
+
+
+<p>Thanks!
+		    			<div data-wpr-lazyrender="1" class="clear">&nbsp;</div>
+		</section>
+			<!--<div class="swiftlee-jobs-rss">
+		<h3>Featured SwiftLee Jobs</h3>
+		<div class="draftboard-jobs">
+			<div class="wp-rss-aggregator wpra-list-template">
+				<ul class="wpra-item-list rss-aggregator ">
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/wJrDDWo1E" target="_blank" rel="nofollow" class="">Lead Software Engineer @ M7 Health • $105K - $185K</a>
+					</li>
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/pDHmbO" target="_blank" rel="nofollow" class="">Test Automation Lead, Engineering Productivity @ Ordergroove • $140K - $170K</a>
+					</li>
+					<li class="wpra-item feed-item ">
+						<a href="https://app.draftboard.com/apply/LDYe0FVqe" target="_blank" rel="nofollow" class="">Mobile Product Manager @ Tap</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		
+			</div>-->
+	<footer data-wpr-lazyrender="1" class="post-footer">
+
+	    <section class="author">
+	    	<img data-src='https://www.avanderlee.com/wp-content/uploads/2025/08/Avatar_2022_masked_360x360.webp' alt="Antoine van der Lee" class="avatar avatar-100 photo lazyload" height="100" width="100" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" style="--smush-placeholder-width: 100px; --smush-placeholder-aspect-ratio: 100/100;">
+	    	<!-- <img alt='' data-src='https://secure.gravatar.com/avatar/32fd4c4ef3a248702e4154514e6cdc39c34cd500ca7ff6b10709c21ae59238f2?s=100&#038;d=mm&#038;r=g' data-srcset='https://secure.gravatar.com/avatar/32fd4c4ef3a248702e4154514e6cdc39c34cd500ca7ff6b10709c21ae59238f2?s=200&#038;d=mm&#038;r=g 2x' class='avatar avatar-100 photo lazyload' height='100' width='100' decoding='async' src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==' style='--smush-placeholder-width: 100px; --smush-placeholder-aspect-ratio: 100/100;' /> -->
+	    	<p class="author-subtitle">Written by</p>
+	        <h4><a href="https://www.avanderlee.com" title="Visit Antoine van der Lee&#8217;s website" rel="author external">Antoine van der Lee</a></h4>
+	        <p class="author-description">iOS Developer since 2010, former Staff iOS Engineer at <a href="https://www.wetransfer.com" target="_blank" rel="noopener noreferrer">WeTransfer</a> and currently full-time Indie Developer & Founder at SwiftLee. Writing a new blog post every week related to Swift, iOS and Xcode. Regular speaker and workshop host.</p>
+			<div class="author-follow-links">
+				<div class="links-subtitle"><p>Follow me on:</p></div>
+				<div class="link-buttons">
+					<a href="https://www.youtube.com/@avanderlee?sub_confirmation=1" class="plausible-event-name=Go+To+YouTube">YouTube</a>
+					<a href="https://www.linkedin.com/in/ajvanderlee" class="plausible-event-name=Go+To+LinkedIn" target="_blank">LinkedIn</a>
+					<a href="https://twitter.com/intent/user?original_referer=https%3A%2F%2Fwww.avanderlee.com&region=count_link&screen_name=twannl&tw_p=followbutton" target="_blank">Twitter/X</a>
+				</div>
+	    	</div>
+			<span class="going-indie-promo">
+				<p class="author-subtitle">Are you ready to</p>
+				<h4>Turn your side projects into independence?</h4>
+				<p>
+				Learn my proven steps to transform your passion into profit.
+				</p>
+				<div class="author-follow-links">
+					<div class="link-buttons">
+						<a href="https://www.going-indie.com?utm_source=swiftlee&utm_medium=article_footer&utm_campaign=author_section" target="_blank">Going Indie Course</a>
+						<a href="https://podcast.going-indie.com?utm_source=swiftlee&utm_medium=article_footer&utm_campaign=author_section" target="_blank">Going Indie Podcast</a>
+					</div>
+				</div>
+			</span>
+			<div class="clear">&nbsp;</div>
+	    </section>
+	</footer>
+
+	<!-- <div class='onesignal-customlink-container'></div> -->
+</article><!-- #post-## -->
+
+				<nav class="pagination navigation post-navigation" role="navigation">
+		<div class="nav-links">
+			<div class="older-posts"><a href="https://www.avanderlee.com/swiftui/how-to-develop-an-app-for-ios/" rel="prev">How to develop an app for iOS <span class="meta-nav">&rarr;</span></a></div>				<div class="page-number">&bull;</div>
+				<div class="newer-posts"><a href="https://www.avanderlee.com/concurrency/task-sleep-vs-yield-differences/" rel="next"><span class="meta-nav">&larr;</span> Task.sleep() vs. Task.yield(): The differences explained</a></div>		</div><!-- .nav-links -->
+	</nav><!-- .navigation -->
+	
+			
+		
+
+	<div data-wpr-lazyrender="1" id="secondary" class="widget-area" role="complementary">
+		<aside id="similar_posts_widget" class="widget widget_rrm_similar_posts"><h3 class="widget-title">Other also read</h3><div class="pt-cv-wrapper">    <div class="pt-cv-view pt-cv-grid pt-cv-colsys">       <div data-id="pt-cv-page-1" class="pt-cv-page" data-cvc="3"><div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/swift/swift-concurrency-course-tutorial-book/" class="_self" target="_self">Swift Concurrency &amp; Swift 6 Course (Launch offer)</a></h3>
+               <div class="pt-cv-content">
+A Swift Concurrency Course that helps you learn all the fundamentals of Swift Concurrency and migrate your projects smoothly to ...<br><a href="https://www.avanderlee.com/swift/swift-concurrency-course-tutorial-book/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Jul 08, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> <a href="https://www.avanderlee.com/category/swift/" title="View all posts in Swift" rel="category tag" class="pt-cv-tax-swift">Swift</a> </span></div>
+            </div>
+         </div>
+
+<div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/xcode/the-7-changes-i-do-for-every-new-xcode-project/" class="_self" target="_self">The 7 changes I do for every new Xcode project</a></h3>
+               <div class="pt-cv-content">
+Whether it&#8217;s a new or an existing Xcode project, I always apply these changes immediately when I open it for ...<br><a href="https://www.avanderlee.com/xcode/the-7-changes-i-do-for-every-new-xcode-project/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Dec 01, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/xcode/" title="View all posts in Xcode" rel="category tag" class="pt-cv-tax-xcode">Xcode</a> </span></div>
+            </div>
+         </div>
+
+<div class="col-md-4 col-sm-4 col-xs-12 pt-cv-content-item pt-cv-1-col">
+            <div class="pt-cv-ifield">
+               <h3 class="pt-cv-title"><a href="https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/" class="_self" target="_self">@concurrent explained with code examples</a></h3>
+               <div class="pt-cv-content">
+Swift 6.2 introduced many changes during WWDC 2025, including a new @concurrent attribute we need when working with Swift Concurrency. ...<br><a href="https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/" class="_self pt-cv-readmore btn btn-success" target="_self">Read More</a></div>
+               <div class="pt-cv-meta-fields"><span class="entry-date">Jun 10, 2025</span> <span class="terms"> <a href="https://www.avanderlee.com/category/concurrency/" title="View all posts in Concurrency" rel="category tag" class="pt-cv-tax-concurrency">Concurrency</a> <a href="https://www.avanderlee.com/category/swift/" title="View all posts in Swift" rel="category tag" class="pt-cv-tax-swift">Swift</a> </span></div>
+            </div>
+         </div>
+</div></div></div><!-- Similar Posts took 96.433 ms --></aside><aside id="block-2" class="widget widget_block"><p>
+
+<div id="sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3" 
+	 class="sb_youtube sby_layout_grid sby_col_3 sby_mob_col_1 sby_palette_inherit  sby_width_resp" 
+	data-feedid="sby_UCbIuxA6M-Q9AtKgQJy3zNHg#3" 
+	data-shortcode-atts="{&quot;feed&quot;:&quot;3&quot;}" 
+	data-cols="3" 
+	data-colsmobile="1" 
+	data-num="3" 
+	data-nummobile="3" 
+	data-channel-subscribers="2.8K subscribers"	data-subscribe-btn="1" 
+	data-subscribe-btn-text="Subscribe" 
+	data_channel_header_colors ="{&quot;channelName&quot;:&quot;&quot;,&quot;subscribeCount&quot;:&quot;&quot;,&quot;buttonBackground&quot;:&quot;&quot;,&quot;buttonText&quot;:&quot;&quot;}"
+	 data-options="{&quot;cta&quot;:{&quot;type&quot;:&quot;related&quot;,&quot;defaultPosts&quot;:[{&quot;videoID&quot;:&quot;Y5bd6FHA3K4&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;Using AI Agents to Optimize Network Requests&quot;},{&quot;videoID&quot;:&quot;3LlGj6oVi7A&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more&quot;},{&quot;videoID&quot;:&quot;sie43RJxcJ4&quot;,&quot;thumbnail&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/mqdefault.jpg&quot;,&quot;title&quot;:&quot;I Built an AI App \u2014 Google Rejected It Twice&quot;}],&quot;defaultLink&quot;:&quot;&quot;,&quot;defaultText&quot;:&quot;Learn More&quot;,&quot;openType&quot;:&quot;same&quot;,&quot;color&quot;:&quot;&quot;,&quot;textColor&quot;:&quot;&quot;},&quot;descriptionlength&quot;:150}" data-sby-flags="resizeDisable" data-postid="158831" data-sby-supports-lightbox="1" 
+	 data-videocardlayout="vertical" 
+>
+	        <div class="sby_items_wrap" style="padding: 0px;">
+		<div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLlk1YmQ2RkhBM0s0" data-date="1776157289" data-video-id="Y5bd6FHA3K4" data-video-title="Using AI Agents to Optimize Network Requests" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=Y5bd6FHA3K4" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/Y5bd6FHA3K4/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/Y5bd6FHA3K4\/sddefault.jpg&quot;}" data-video-id="Y5bd6FHA3K4"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=Y5bd6FHA3K4" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="Ever had a network request fail right when you need it most?&lt;br /&gt;
+&lt;br /&gt;
+In this video, I walk you through how I built always-on network monitoring into RocketSim so you can debug issues without relying on tools like Charles Proxy.&lt;br /&gt;
+&lt;br /&gt;
+You will learn how to:&lt;br /&gt;
+- Capture network requests automatically in the background&lt;br /&gt;
+- Debug failures without slowing down your app&lt;br /&gt;
+- Inspect JSON responses, headers, and metrics instantly&lt;br /&gt;
+- Export clean network data for teammates or AI tools&lt;br /&gt;
+- Use AI to analyze performance, overfetching, and bottlenecks&lt;br /&gt;
+&lt;br /&gt;
+This is the workflow I wish I had earlier in my career, and it can seriously improve how you debug and optimize your apps.&lt;br /&gt;
+&lt;br /&gt;
+If you are an iOS developer looking to move faster and build more reliable apps, this video is for you.&lt;br /&gt;
+&lt;br /&gt;
+Like and subscribe for more deep dives into iOS development, RocketSim, and AI-powered workflows.&lt;br /&gt;
+&lt;br /&gt;
+CHAPTERS&lt;br /&gt;
+&lt;br /&gt;
+0:00 - The problem with network failures&lt;br /&gt;
+0:20 - RocketSim network monitoring overview&lt;br /&gt;
+1:22 - Setting up RocketSim Connect in your app&lt;br /&gt;
+2:00 - Inspecting requests and debugging issues&lt;br /&gt;
+4:51 - Using AI to analyze performance and optimize&lt;br /&gt;
+&lt;br /&gt;
+Get RocketSim on the Mac App Store and start debugging smarter:&lt;br /&gt;
+www.rocketsim.app&lt;br /&gt;
+&lt;br /&gt;
+About Me&lt;br /&gt;
+&lt;br /&gt;
+I’m Antoine van der Lee — Swift developer, indie founder, and educator.&lt;br /&gt;
+I create in-depth content about Swift, Swift Concurrency, AI-assisted development, and building profitable apps as an indie developer.&lt;br /&gt;
+&lt;br /&gt;
+I run:&lt;br /&gt;
+- SwiftLee – articles read by Swift developers worldwide&lt;br /&gt;
+- SwiftLee Weekly – a weekly newsletter for Swift developers&lt;br /&gt;
+- RocketSim – a Mac developer tool app to speed up iOS development&lt;br /&gt;
+- Advanced Swift courses, including Swift Concurrency&lt;br /&gt;
+&lt;br /&gt;
+Subscribe for practical, senior-level Swift content focused on real-world apps and long-term maintainability.&lt;br /&gt;
+&lt;br /&gt;
+#AgentSkills #CursorAI #iosdevelopment #SwiftUI #AIForDevelopers" data-video-title="Using AI Agents to Optimize Network Requests" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1776157289" data-formatted-published-date="Apr 14, 2026 11:01 am" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="Ever had a network request fail right when you need it most?
+
+In this video, I walk you through how I built always-on network monitoring into RocketSim so you can debug issues without relying on tools like Charles Proxy.
+
+You will learn how to:
+- Capture network requests automatically in the background
+- Debug failures without slowing down your app
+- Inspect JSON responses, headers, and metrics instantly
+- Export clean network data for teammates or AI tools
+- Use AI to analyze performance, overfetching, and bottlenecks
+
+This is the workflow I wish I had earlier in my career, and it can seriously improve how you debug and optimize your apps.
+
+If you are an iOS developer looking to move faster and build more reliable apps, this video is for you.
+
+Like and subscribe for more deep dives into iOS development, RocketSim, and AI-powered workflows.
+
+CHAPTERS
+
+0:00 - The problem with network failures
+0:20 - RocketSim network monitoring overview
+1:22 - Setting up RocketSim Connect in your app
+2:00 - Inspecting requests and debugging issues
+4:51 - Using AI to analyze performance and optimize
+
+Get RocketSim on the Mac App Store and start debugging smarter:
+www.rocketsim.app
+
+About Me
+
+I’m Antoine van der Lee — Swift developer, indie founder, and educator.
+I create in-depth content about Swift, Swift Concurrency, AI-assisted development, and building profitable apps as an indie developer.
+
+I run:
+- SwiftLee – articles read by Swift developers worldwide
+- SwiftLee Weekly – a weekly newsletter for Swift developers
+- RocketSim – a Mac developer tool app to speed up iOS development
+- Advanced Swift courses, including Swift Concurrency
+
+Subscribe for practical, senior-level Swift content focused on real-world apps and long-term maintainability.
+
+#AgentSkills #CursorAI #iosdevelopment #SwiftUI #AIForDevelopers" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >Using AI Agents to Optimize Network Requests</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLlk1YmQ2RkhBM0s0</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">Using AI Agents to Optimize Network Requests</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div><div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLjNMbEdqNm9WaTdB" data-date="1775650101" data-video-id="3LlGj6oVi7A" data-video-title="Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=3LlGj6oVi7A" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/3LlGj6oVi7A/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/3LlGj6oVi7A\/sddefault.jpg&quot;}" data-video-id="3LlGj6oVi7A"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=3LlGj6oVi7A" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="You’ve built an amazing app… but how do you show it off?&lt;br /&gt;
+&lt;br /&gt;
+In this video, we dive into RocketSim’s powerful capturing capabilities — the easiest way to create beautiful screenshots and videos directly from the Xcode Simulator.&lt;br /&gt;
+&lt;br /&gt;
+With RocketSim, you can:&lt;br /&gt;
+- 📱 Add custom device bezels and backgrounds&lt;br /&gt;
+- 🎥 Record high-quality videos (up to 120 FPS)&lt;br /&gt;
+- 👆 Show touch interactions for better demos&lt;br /&gt;
+- 🎙️ Capture microphone and audio&lt;br /&gt;
+- ⚙️ Optimize screenshots &amp; videos for App Store Connect&lt;br /&gt;
+- ✨ Instantly edit and customize captures after recording&lt;br /&gt;
+&lt;br /&gt;
+Whether you’re sharing your app with users, teammates, or preparing assets for the App Store, RocketSim makes the process fast, flexible, and professional.&lt;br /&gt;
+&lt;br /&gt;
+👉 Try it yourself: https://www.rocketsim.app" data-video-title="Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1775650101" data-formatted-published-date="Apr 08, 2026 2:08 pm" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="You’ve built an amazing app… but how do you show it off?
+
+In this video, we dive into RocketSim’s powerful capturing capabilities — the easiest way to create beautiful screenshots and videos directly from the Xcode Simulator.
+
+With RocketSim, you can:
+- 📱 Add custom device bezels and backgrounds
+- 🎥 Record high-quality videos (up to 120 FPS)
+- 👆 Show touch interactions for better demos
+- 🎙️ Capture microphone and audio
+- ⚙️ Optimize screenshots &amp; videos for App Store Connect
+- ✨ Instantly edit and customize captures after recording
+
+Whether you’re sharing your app with users, teammates, or preparing assets for the App Store, RocketSim makes the process fast, flexible, and professional.
+
+👉 Try it yourself: https://www.rocketsim.app" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLjNMbEdqNm9WaTdB</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">Pro Xcode Simulator Recordings - 120 FPS, Device bezels, touches, and more</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div><div class="sby_item  sby_new sby_transition" id="sby_VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLnNpZTQzUkp4Y0o0" data-date="1768919665" data-video-id="sie43RJxcJ4" data-video-title="I Built an AI App — Google Rejected It Twice" data-live-date="0" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" >
+    <div class="sby_inner_item">
+        <div class="sby_video_thumbnail_wrap sby_item_video_thumbnail_wrap">
+            <a class="sby_video_thumbnail sby_item_video_thumbnail" style="background-image:url(https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png)" href="https://www.youtube.com/watch?v=sie43RJxcJ4" target="_blank" rel="noopener" data-full-res="https://i.ytimg.com/vi/sie43RJxcJ4/maxresdefault.jpg" data-img-src-set="{&quot;120&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/default.jpg&quot;,&quot;320&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/mqdefault.jpg&quot;,&quot;480&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/hqdefault.jpg&quot;,&quot;640&quot;:&quot;https:\/\/i.ytimg.com\/vi\/sie43RJxcJ4\/sddefault.jpg&quot;}" data-video-id="sie43RJxcJ4"  data-user="Antoine van der Lee" data-url="https://www.youtube.com/watch?v=sie43RJxcJ4" data-avatar="https://yt3.ggpht.com/u3y5kMGWK1NDNhsN-L3sU8FT98tgajFcLQTQVl0RouFSTLEcdcW3-9NuZKPJyMh7Ej9AVWuK5vs=s88-c-k-c0x00ffffff-no-rj" data-title="I thought AI agents would massively speed up development. Instead, Google rejected my app twice — and I nearly killed the idea.&lt;br /&gt;
+&lt;br /&gt;
+I went all-in on AI agents, expecting them to speed up development and help me ship faster.&lt;br /&gt;
+Instead, I ran headfirst into platform limits, approval processes, and one rejection that almost made this app impossible to build.&lt;br /&gt;
+&lt;br /&gt;
+In this video, I walk through what actually happened while building an AI-powered app:&lt;br /&gt;
+ • Why moving fast with AI created hidden tech debt&lt;br /&gt;
+ • How platform rules (Google + Apple) quietly shaped the product&lt;br /&gt;
+ • Why my original app name and domain got rejected&lt;br /&gt;
+ • The moment I thought I had to throw the entire idea away&lt;br /&gt;
+ • And the breakthrough that allowed the app to survive&lt;br /&gt;
+&lt;br /&gt;
+This is a real, unfiltered look at building AI products on top of platforms you don’t control — and what I’d do differently next time.&lt;br /&gt;
+&lt;br /&gt;
+CHAPTERS&lt;br /&gt;
+0:00 – AI agents didn’t speed things up&lt;br /&gt;
+0:45 – Going all-in on AI agents&lt;br /&gt;
+1:46 – Tech debt and loss of structure&lt;br /&gt;
+2:07 – Narrowing scope and switching to iOS&lt;br /&gt;
+3:37 – TestFlight submission and first rejection&lt;br /&gt;
+4:39 – Google OAuth, domains, and branding issues&lt;br /&gt;
+5:39 – Brainstorming app names with AI (and social polls)&lt;br /&gt;
+7:04 – Choosing a new name and starting over&lt;br /&gt;
+9:02 – The deal-breaker: AI + Google data restrictions&lt;br /&gt;
+10:07 – The breakthrough that saved the app&lt;br /&gt;
+10:40 – Lessons from building with AI&lt;br /&gt;
+12:49 – Demo: where the app is today&lt;br /&gt;
+15:03 – What’s next and how to join the beta&lt;br /&gt;
+&lt;br /&gt;
+LINKS &amp; RESOURCES&lt;br /&gt;
+&lt;br /&gt;
+🚀 RocketSim (used during development):&lt;br /&gt;
+https://www.rocketsim.app&lt;br /&gt;
+&lt;br /&gt;
+🎬 Vydio — sign up for beta updates:&lt;br /&gt;
+https://www.vydio.app&lt;br /&gt;
+&lt;br /&gt;
+📺 From App Idea to 10K MRR playlist:&lt;br /&gt;
+https://youtube.com/playlist?list=PLg4qABgFp_nRYMtGFdXz8sUeXb2IDxdPL&amp;si=dIiOT1aW6vTbah0g&lt;br /&gt;
+&lt;br /&gt;
+ABOUT ME&lt;br /&gt;
+&lt;br /&gt;
+I’m Antoine van der Lee — indie developer and creator of RocketSim.&lt;br /&gt;
+&lt;br /&gt;
+On this channel, I share honest stories about building apps, using AI in real products, and navigating the realities of going indie.&lt;br /&gt;
+&lt;br /&gt;
+👍 Like the video if this helped&lt;br /&gt;
+🔔 Subscribe to follow the journey&lt;br /&gt;
+&lt;br /&gt;
+Or consider subscribing to my channel: https://www.youtube.com/@AvanderLee?sub_confirmation=1&lt;br /&gt;
+&lt;br /&gt;
+#aiapps #aidevelopment #indiedev #appdevelopment #saasbuild #buildinpublic #founderstory #startupjourney #iosdeveloper #softwareengineering" data-video-title="I Built an AI App — Google Rejected It Twice" data-channel-id="UCbIuxA6M-Q9AtKgQJy3zNHg" data-views="0 views" data-published-date="1768919665" data-formatted-published-date="Jan 20, 2026 4:34 pm" data-comment-count="0">
+                <img width="1600" height="900" decoding="async" data-src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/img/placeholder.png" alt="I thought AI agents would massively speed up development. Instead, Google rejected my app twice — and I nearly killed the idea.
+
+I went all-in on AI agents, expecting them to speed up development and help me ship faster.
+Instead, I ran headfirst into platform limits, approval processes, and one rejection that almost made this app impossible to build.
+
+In this video, I walk through what actually happened while building an AI-powered app:
+ • Why moving fast with AI created hidden tech debt
+ • How platform rules (Google + Apple) quietly shaped the product
+ • Why my original app name and domain got rejected
+ • The moment I thought I had to throw the entire idea away
+ • And the breakthrough that allowed the app to survive
+
+This is a real, unfiltered look at building AI products on top of platforms you don’t control — and what I’d do differently next time.
+
+CHAPTERS
+0:00 – AI agents didn’t speed things up
+0:45 – Going all-in on AI agents
+1:46 – Tech debt and loss of structure
+2:07 – Narrowing scope and switching to iOS
+3:37 – TestFlight submission and first rejection
+4:39 – Google OAuth, domains, and branding issues
+5:39 – Brainstorming app names with AI (and social polls)
+7:04 – Choosing a new name and starting over
+9:02 – The deal-breaker: AI + Google data restrictions
+10:07 – The breakthrough that saved the app
+10:40 – Lessons from building with AI
+12:49 – Demo: where the app is today
+15:03 – What’s next and how to join the beta
+
+LINKS &amp; RESOURCES
+
+🚀 RocketSim (used during development):
+https://www.rocketsim.app
+
+🎬 Vydio — sign up for beta updates:
+https://www.vydio.app
+
+📺 From App Idea to 10K MRR playlist:
+https://youtube.com/playlist?list=PLg4qABgFp_nRYMtGFdXz8sUeXb2IDxdPL&amp;si=dIiOT1aW6vTbah0g
+
+ABOUT ME
+
+I’m Antoine van der Lee — indie developer and creator of RocketSim.
+
+On this channel, I share honest stories about building apps, using AI in real products, and navigating the realities of going indie.
+
+👍 Like the video if this helped
+🔔 Subscribe to follow the journey
+
+Or consider subscribing to my channel: https://www.youtube.com/@AvanderLee?sub_confirmation=1
+
+#aiapps #aidevelopment #indiedev #appdevelopment #saasbuild #buildinpublic #founderstory #startupjourney #iosdeveloper #softwareengineering" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" style="--smush-placeholder-width: 1600px; --smush-placeholder-aspect-ratio: 1600/900;">
+                
+                <div class="sby_thumbnail_hover sby_item_video_thumbnail_hover">
+                    <div class="sby_thumbnail_hover_inner">
+                                                    <span class="sby_video_title" >I Built an AI App — Google Rejected It Twice</span>
+                        
+                        
+                        
+                        
+                                            </div>
+                </div>
+
+                <span class="sby-screenreader">YouTube Video VVViSXV4QTZNLVE5QXRLZ1FKeTN6TkhnLnNpZTQzUkp4Y0o0</span>
+                                    <div class="sby_play_btn" >
+                        <span class="sby_play_btn_bg"></span>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="svg-inline--fa fa-youtube fa-w-18"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" class=""></path></svg>                    </div>
+                                <span class="sby_loader sby_hidden" style="background-color: rgb(255, 255, 255);"></span>
+            </a>
+
+            
+        </div>
+
+        
+<div class="sby_info sby_info_item">
+	<div class="sby-video-info-bottom sby-comments-enabled">
+		<div class="sby-video-info">
+							<p class="sby_video_title_wrap" >
+					<span class="sby_video_title">I Built an AI App — Google Rejected It Twice</span>
+				</p>
+			
+			
+			
+			
+					</div>
+
+								</div>
+</div>    </div>
+</div>    </div>
+    
+	<div class="sby_footer">
+
+
+</div>
+    <div class="sby_cta_items_wraps sby_cta_wrap">
+	<div class="sby_cta_inner_wrap">
+
+	</div>
+</div>
+
+	
+</div>
+
+<style type="text/css">body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3 .sby_caption_wrap .sby_caption { font-size: 13px !important}body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3 .sby_follow_btn a:hover { box-shadow:inset 0 0 10px 20px rgb(255, 255, 255, .25) !important}body #sb_youtube_sbyUCbIuxA6MQ9AtKgQJy3zNHg3[data-videostyle=boxed] .sby_items_wrap .sby_item .sby_inner_item { background-color: #ffffff !important}</style></p>
+</aside>		<div class="clear">&nbsp;</div>
+	</div><!-- #secondary -->
+	<footer id="colophon" class="site-footer" role="contentinfo">
+					<a class="subscribe icon-feed" href="https://www.avanderlee.com/feed/"><span class="tooltip">Subscribe!</span></a>
+				<div class="site-info inner">
+							<div id="site-footer-widgets" class="site-footer-widgets widget-area" role="complementary">
+					<div id="site-footer-widgets-inner">
+						<div class="widget_text site-footer-widget"><h3>Categories</h3><div class="textwidget custom-html-widget"><ul>
+	<li><a href="/category/swift">Swift</a></li>
+	<li><a href="/category/swiftui">SwiftUI</a></li>
+	<li><a href="/category/swift-testing">Swift Testing</a></li>
+	<li><a href="/category/concurrency">Concurrency</a></li>
+	<li><a href="/category/xcode">Xcode</a></li>
+	<li><a href="/category/debugging">Debugging</a></li>
+</ul></div></div><div class="widget_text site-footer-widget"><h3>Socials</h3><div class="textwidget custom-html-widget"><ul>
+		<li><a href="https://www.youtube.com/@avanderlee?sub_confirmation=1" class="plausible-event-name=Go+To+YouTube">YouTube</a></li>
+		<li><a href="https://nl.linkedin.com/in/ajvanderlee" class="plausible-event-name=Go+To+LinkedIn">LinkedIn</a></li>
+	<li><a href="https://www.twitter.com/twannl">Twitter</a></li>
+	<li><a href="https://bsky.app/profile/avanderlee.com">Bluesky</a></li>
+		<li><a href="https://www.instagram.com/swiftlee_">Instagram</a></li>
+	<li><a href="https://www.tiktok.com/@avanderlee">TikTok</a></li>
+		<li><a href="https://www.github.com/avdlee">GitHub</a></li>
+</ul></div></div><div class="widget_text site-footer-widget"><h3>Info</h3><div class="textwidget custom-html-widget"><ul>
+			<li><a href="https://www.avanderlee.com/swiftlee-weekly-subscribe/">Newsletter</a></li>
+			<li><a href="/feed">RSS</a></li>
+	<li><a href="/about">About</a></li>
+	<li><a href="https://shop.spreadshirt.nl/swiftlee/">Shop</a></li>
+	<li><a href="/sponsor">Sponsor</a></li>
+		<li><a href="/cdn-cgi/l/email-protection#8cefe3e2f8edeff8ccedfaede2e8e9fee0e9e9a2efe3e1">Contact</a></li>
+			<li><a href="https://intro.co/antoinevanderlee?utm_source=swiftlee&utm_medium=blog&utm_campaign=site-footer">Book a 1:1 with Antoine</a></li>
+</ul></div></div>					</div>
+				</div><!-- #primary-sidebar -->
+					    <section class="copyright">
+		    	Copyright &copy; 2015-2026 <a href="https://www.avanderlee.com">SwiftLee</a>. All Rights Reserved. 
+		    </section>
+		</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+</main><!-- /#content -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/casper\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+		<div  id="hollerbox-popup-content">
+					</div>
+		<!-- YouTube Feeds JS -->
+<script type="text/javascript">
+
+</script>
+<link rel='stylesheet' id='ez-toc-css' href='https://www.avanderlee.com/wp-content/plugins/easy-table-of-contents/assets/css/screen.min.css?ver=2.0.75' type='text/css' media='all' />
+<style id='ez-toc-inline-css' type='text/css'>
+div#ez-toc-container .ez-toc-title {font-size: 100%;}div#ez-toc-container .ez-toc-title {font-weight: 500;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-size: 95%;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-weight: 500;}div#ez-toc-container nav ul ul li {font-size: 90%;}
+</style>
+<link rel='stylesheet' id='sby_styles-css' href='https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/css/sb-youtube.min.css?ver=2.6.0' type='text/css' media='all' />
+<script type="text/javascript" id="hollerbox-popups-js-before">
+/* <![CDATA[ */
+HollerBox = {"cookie_lifetime":2678400,"active":[],"home_url":"https:\/\/www.avanderlee.com","nav":{"home":"https:\/\/www.avanderlee.com","login":"https:\/\/www.avanderlee.com\/login\/","lost_password":"https:\/\/www.avanderlee.com\/login\/?action=lostpassword","register":"https:\/\/www.avanderlee.com\/login\/?action=register","privacy_page":""},"is_preview":false,"is_frontend":true,"is_builder_preview":false,"is_user_logged_in":false,"routes":{"root":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox","conversion":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/conversion","impression":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/impression","submit":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/submit","closed":"https:\/\/www.avanderlee.com\/wp-json\/hollerbox\/closed"},"nonces":{"_wprest":"8e427daab5"},"settings":{"credit_disabled":false,"gdpr_enabled":false,"gdpr_text":"<p>I consent to the terms and conditions.<\/p>","cookie_compliance":false,"cookie_name":"viewed_cookie_policy","cookie_value":"yes","script_debug_mode":false,"stacked_delay":5}}
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/holler-box/assets/js/popups.min.js?ver=2.3.10.1" id="hollerbox-popups-js" data-rocket-defer defer></script>
+<script data-minify="1" type="text/javascript" src="https://www.avanderlee.com/wp-content/cache/min/1/tag/aEkjjq.js?ver=1766476932" id="ck-insights-js" data-rocket-defer defer></script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/wp-smush-pro/app/assets/js/smush-lazy-load.min.js?ver=3.20.0" id="smush-lazy-load-js" data-rocket-defer defer></script>
+<script type="text/javascript" id="sby_scripts-js-extra">
+/* <![CDATA[ */
+var sbyOptions = {"isAdmin":"","adminAjaxUrl":"https:\/\/www.avanderlee.com\/wp-admin\/admin-ajax.php","placeholder":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/placeholder.png","placeholderNarrow":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/placeholder-narrow.png","lightboxPlaceholder":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/lightbox-placeholder.png","lightboxPlaceholderNarrow":"https:\/\/www.avanderlee.com\/wp-content\/plugins\/youtube-feed-pro\/img\/lightbox-placeholder-narrow.png","autoplay":"1","semiEagerload":"","eagerload":"","nonce":"eab78924c5","isPro":"1","isCustomizer":""};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.avanderlee.com/wp-content/plugins/youtube-feed-pro/js/sb-youtube.min.js?ver=2.6.0" id="sby_scripts-js" data-rocket-defer defer></script>
+<script id="ocvars">var ocSiteMeta = {plugins: {"a3e4aa5d9179da09d8af9b6802f861a8": 1,"b904efd4c2b650207df23db3e5b40c86": 1}}</script></body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

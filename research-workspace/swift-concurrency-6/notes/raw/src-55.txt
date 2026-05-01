@@ -1,0 +1,1501 @@
+Skip to content
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Navigation Menu
+
+
+Toggle navigation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sign in
+
+
+
+
+
+Appearance settings
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+Platform
+
+-
+AI CODE CREATION
+-
+GitHub CopilotWrite better code with AI
+
+-
+GitHub SparkBuild and deploy intelligent apps
+
+-
+GitHub ModelsManage and compare prompts
+
+-
+MCP RegistryNewIntegrate external tools
+
+-
+DEVELOPER WORKFLOWS
+-
+ActionsAutomate any workflow
+
+-
+CodespacesInstant dev environments
+
+-
+IssuesPlan and track work
+
+-
+Code ReviewManage code changes
+
+-
+APPLICATION SECURITY
+-
+GitHub Advanced SecurityFind and fix vulnerabilities
+
+-
+Code securitySecure your code as you build
+
+-
+Secret protectionStop leaks before they start
+
+-
+EXPLORE
+- Why GitHub
+- Documentation
+- Blog
+- Changelog
+- Marketplace
+
+View all features
+
+-
+Solutions
+
+-
+BY COMPANY SIZE
+- Enterprises
+- Small and medium teams
+- Startups
+- Nonprofits
+
+-
+BY USE CASE
+- App Modernization
+- DevSecOps
+- DevOps
+- CI/CD
+- View all use cases
+
+-
+BY INDUSTRY
+- Healthcare
+- Financial services
+- Manufacturing
+- Government
+- View all industries
+
+View all solutions
+
+-
+Resources
+
+-
+EXPLORE BY TOPIC
+- AI
+- Software Development
+- DevOps
+- Security
+- View all topics
+
+-
+EXPLORE BY TYPE
+- Customer stories
+- Events & webinars
+- Ebooks & reports
+- Business insights
+- GitHub Skills
+
+-
+SUPPORT & SERVICES
+- Documentation
+- Customer support
+- Community forum
+- Trust center
+- Partners
+
+View all resources
+
+-
+Open Source
+
+-
+COMMUNITY
+-
+GitHub SponsorsFund open source developers
+
+-
+PROGRAMS
+- Security Lab
+- Maintainer Community
+- Accelerator
+- GitHub Stars
+- Archive Program
+
+-
+REPOSITORIES
+- Topics
+- Trending
+- Collections
+
+-
+Enterprise
+
+-
+ENTERPRISE SOLUTIONS
+-
+Enterprise platformAI-powered developer platform
+
+-
+AVAILABLE ADD-ONS
+-
+GitHub Advanced SecurityEnterprise-grade security features
+
+-
+Copilot for BusinessEnterprise-grade AI features
+
+-
+Premium SupportEnterprise-grade 24/7 support
+
+- Pricing
+
+
+
+
+
+
+
+
+
+
+
+
+
+Search or jump to...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Search code, repositories, users, issues, pull requests...
+
+
+
+
+
+
+
+
+
+
+
+
+Search
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Clear
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Search syntax tips
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#
+Provide feedback
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+We read every piece of feedback, and take your input very seriously.
+
+
+
+Include my email address so I can be contacted
+
+
+
+Cancel
+
+Submit feedback
+
+
+
+
+
+
+
+
+
+
+
+
+
+#
+Saved searches
+
+
+
+
+## Use saved searches to filter your results more quickly
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name
+
+
+
+
+
+
+
+
+Query
+
+
+
+
+
+To see all available qualifiers, see our documentation.
+
+
+
+
+
+
+
+
+
+
+
+
+Cancel
+
+Create saved search
+
+
+
+
+
+
+
+Sign in
+
+
+
+
+Sign up
+
+
+
+
+
+
+Appearance settings
+
+
+
+
+
+
+
+
+
+
+
+
+Resetting focus
+
+
+
+
+
+
+
+
+
+
+
+
+You signed in with another tab or window. Reload to refresh your session.
+You signed out in another tab or window. Reload to refresh your session.
+You switched accounts on another tab or window. Reload to refresh your session.
+
+
+Dismiss alert
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{{ message }}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+swiftlang
+
+/
+
+swift-migration-guide
+
+
+Public
+
+
+
+
+
+
+
+
+
+
+
+-
+Notifications
+You must be signed in to change notification settings
+
+
+
+
+-
+Fork
+34
+
+
+
+
+-
+
+
+
+Star
+359
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+
+
+
+Code
+
+
+
+
+
+-
+
+
+
+Issues
+15
+
+
+
+
+-
+
+
+
+Pull requests
+5
+
+
+
+
+-
+
+
+
+Projects
+
+
+
+
+
+-
+
+
+
+Security and quality
+0
+
+
+
+
+-
+
+
+
+Insights
+
+
+
+
+
+
+
+
+Additional navigation options
+
+
+
+
+
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Code
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Issues
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Pull requests
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Projects
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Security and quality
+
+
+
+
+
+-
+
+
+
+
+
+
+
+
+Insights
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# swiftlang/swift-migration-guide
+
+ main
+
+BranchesTags
+
+Go to file
+
+Code
+Open more actions menu
+
+## Folders and files
+
+NameName
+Last commit message
+
+Last commit date
+
+## Latest commit
+
+ 
+
+## History
+174 Commits
+
+174 Commits
+
+.github
+
+.github
+
+ 
+
+ 
+
+Guide.docc
+
+Guide.docc
+
+ 
+
+ 
+
+Sources
+
+Sources
+
+ 
+
+ 
+
+Tests/Library
+
+Tests/Library
+
+ 
+
+ 
+
+bin
+
+bin
+
+ 
+
+ 
+
+.editorconfig
+
+.editorconfig
+
+ 
+
+ 
+
+.gitattributes
+
+.gitattributes
+
+ 
+
+ 
+
+.gitignore
+
+.gitignore
+
+ 
+
+ 
+
+CONTRIBUTING.md
+
+CONTRIBUTING.md
+
+ 
+
+ 
+
+LICENSE.txt
+
+LICENSE.txt
+
+ 
+
+ 
+
+Package.swift
+
+Package.swift
+
+ 
+
+ 
+
+README.md
+
+README.md
+
+ 
+
+ 
+
+View all files
+
+## Repository files navigation
+
+- README
+- Code of conduct
+- Contributing
+- Apache-2.0 license
+- Security
+
+# The Swift Concurrency Migration Guide
+
+This repository contains the source for The Swift Concurrency Migration Guide,
+which is built using Swift-DocC.
+
+## Contributing
+
+See the contributing guide for instructions on contributing
+to the Swift Migration Guide.
+
+## Building
+
+Run `docc preview Guide.docc` in this repository's root directory.
+
+After running DocC,
+open the link that `docc` outputs to display a local preview in your browser.
+
+>
+
+Note:
+
+If you installed DocC by downloading a toolchain from Swift.org,
+`docc` is located in `usr/bin/`,
+relative to the installation path of the toolchain.
+Make sure your shell's `PATH` environment variable
+includes that directory.
+
+If you installed DocC by downloading Xcode,
+use `xcrun docc` instead.
+
+
+
+
+
+
+
+
+
+## About
+
+
+
+No description, website, or topics provided.
+
+
+
+
+### Resources
+
+
+
+
+
+Readme
+
+
+
+
+
+### License
+
+
+
+
+
+Apache-2.0 license
+
+
+
+
+
+### Code of conduct
+
+
+
+
+
+Code of conduct
+
+
+
+
+
+### Contributing
+
+
+
+
+
+Contributing
+
+
+
+
+
+### Security policy
+
+
+
+
+
+Security policy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Uh oh!
+
+
+
+There was an error while loading. Please reload this page.
+
+
+
+
+
+
+
+
+Activity
+
+
+
+
+Custom properties
+
+
+
+### Stars
+
+
+
+
+359
+stars
+
+
+
+### Watchers
+
+
+
+
+101
+watching
+
+
+
+### Forks
+
+
+
+
+34
+forks
+
+
+
+
+Report repository
+
+
+
+
+
+
+
+
+
+
+
+
+
+##
+Releases
+
+
+No releases published
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##
+Packages
+0
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Uh oh!
+
+
+
+There was an error while loading. Please reload this page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Uh oh!
+
+
+
+There was an error while loading. Please reload this page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##
+Contributors
+
+
+
+-
+
+
+
+
+-
+
+
+
+
+-
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Uh oh!
+
+
+
+There was an error while loading. Please reload this page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Languages
+
+
+
+
+
+
+
+-
+
+
+Markdown
+82.9%
+
+
+
+-
+
+
+Swift
+15.5%
+
+
+
+-
+
+
+Other
+1.6%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Footer
+
+
+
+
+
+
+
+
+
+
+
+© 2026 GitHub, Inc.
+
+
+
+
+
+
+### Footer navigation
+
+
+
+
+-
+Terms
+
+
+
+-
+Privacy
+
+
+
+-
+Security
+
+
+
+-
+Status
+
+
+
+-
+Community
+
+
+
+-
+Docs
+
+
+
+-
+Contact
+
+
+
+-
+
+
+Manage cookies
+
+
+
+-
+
+
+Do not share my personal information
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+You can’t perform that action at this time.

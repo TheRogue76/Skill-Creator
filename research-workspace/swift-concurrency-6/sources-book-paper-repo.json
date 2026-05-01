@@ -1,0 +1,182 @@
+{
+  "topic_slug": "swift-concurrency-6",
+  "generated_at": "2026-05-01T00:00:00Z",
+  "sources": [
+    {
+      "id": "src-46",
+      "url": "https://www.hackingwithswift.com/quick-start/concurrency",
+      "title": "Swift Concurrency by Example - free quick start tutorials for Swift developers",
+      "type": "book",
+      "author": "Paul Hudson",
+      "published_date": null,
+      "why_relevant": "Swift Concurrency by Example is the largest free book teaching all aspects of Swift concurrency, walking you through the many and varied ways of running concurrent code in Swift such as async/await, tasks, actors, and more.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-47",
+      "url": "https://www.hackingwithswift.com/files/swift-concurrency-by-example-sample.pdf",
+      "title": "Swift Concurrency by Example (sample PDF)",
+      "type": "book",
+      "author": "Paul Hudson",
+      "published_date": null,
+      "why_relevant": "Paul Hudson SWIFT CONCURRENCY BY EXAMPLE HACKING WITH SWIFT — official sample chapter PDF.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-48",
+      "url": "https://practicalswiftconcurrency.com/",
+      "title": "Practical Swift Concurrency - Make the most out of Concurrency in Swift 6 and beyond",
+      "type": "book",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "Practical Swift Concurrency: Making the most out of Concurrency in Swift 6.2 and beyond — official book site with chapter overview and sample content.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-49",
+      "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/",
+      "title": "Concurrency - The Swift Programming Language",
+      "type": "book",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Concurrency chapter of \"The Swift Programming Language\" book — the canonical language-level reference for async/await, tasks, actors, and Sendable on swift.org.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-50",
+      "url": "https://github.com/swiftlang/swift-migration-guide",
+      "title": "swiftlang/swift-migration-guide",
+      "type": "repo",
+      "author": "swiftlang",
+      "published_date": null,
+      "why_relevant": "The swiftlang/swift-migration-guide repository contains the source for The Swift Concurrency Migration Guide, which is built using Swift-DocC.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-51",
+      "url": "https://github.com/swiftlang/swift-migration-guide/blob/main/Guide.docc/CommonProblems.md",
+      "title": "swift-migration-guide/Guide.docc/CommonProblems.md",
+      "type": "repo",
+      "author": "swiftlang",
+      "published_date": null,
+      "why_relevant": "Common migration problems and solutions related to Swift concurrency — guidelines for working with Swift's concurrency system, including Sendable conformance and thread safety considerations.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-52",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/visions/approachable-concurrency.md",
+      "title": "swift-evolution/visions/approachable-concurrency.md",
+      "type": "paper",
+      "author": "Holly Borla et al.",
+      "published_date": null,
+      "why_relevant": "Approachable Concurrency is an official feature vision document endorsed by the Language Steering Group — outlines goals to make basic use of concurrency simple and easy via progressive disclosure.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-53",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md",
+      "title": "SE-0466: Control default actor isolation inference",
+      "type": "paper",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "SE-0466 allows code to opt in to being \"single-threaded\" by default, on a module-by-module basis. A new -default-isolation compiler flag specifies the default isolation within the module.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-54",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0414-region-based-isolation.md",
+      "title": "SE-0414: Region Based Isolation",
+      "type": "paper",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Loosens Sendable rules by introducing a control-flow-sensitive diagnostic that determines whether a non-Sendable value can safely be transferred over an isolation boundary by introducing the concept of isolation regions.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-55",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0337-support-incremental-migration-to-concurrency-checking.md",
+      "title": "SE-0337: Incremental Migration to Concurrency Checking",
+      "type": "paper",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Provides a roadmap towards full, strict concurrency checking — introduces @preconcurrency attribute and @preconcurrency import to migrate code while interoperating with modules that have not yet adopted concurrency.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-56",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0304-structured-concurrency.md",
+      "title": "SE-0304: Structured Concurrency",
+      "type": "paper",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "A task is the basic unit of concurrency in the system. Every asynchronous function is executing in a task. In other words, a task is to asynchronous functions, what a thread is to synchronous functions.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-57",
+      "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md",
+      "title": "SE-0306: Actors",
+      "type": "paper",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "The Swift concurrency model intends to provide a safe programming model that statically detects data races and other common concurrency bugs — defines actor types and their isolation rules.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-58",
+      "url": "https://github.com/apple/swift-async-algorithms",
+      "title": "apple/swift-async-algorithms: Async Algorithms for Swift",
+      "type": "repo",
+      "author": "Apple",
+      "published_date": null,
+      "why_relevant": "Swift Async Algorithms is an open-source package of asynchronous sequence and advanced algorithms that involve concurrency, along with their related types — includes debounce, throttle, combineLatest, merge, zip.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-59",
+      "url": "https://github.com/apple/swift-async-algorithms/blob/main/README.md",
+      "title": "swift-async-algorithms/README.md",
+      "type": "repo",
+      "author": "Apple",
+      "published_date": null,
+      "why_relevant": "AsyncAlgorithms is a package for algorithms that work with values over time. That includes those primarily about time, like debounce and throttle, but also algorithms about order like combineLatest and merge.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-60",
+      "url": "https://github.com/pointfreeco/swift-concurrency-extras",
+      "title": "pointfreeco/swift-concurrency-extras: Useful, testable Swift concurrency.",
+      "type": "repo",
+      "author": "Point-Free (Brandon Williams, Stephen Celis)",
+      "published_date": null,
+      "why_relevant": "Some asynchronous code is notoriously difficult to test in Swift due to how suspension points are processed by the runtime. The library comes with withMainSerialExecutor that attempts to run all tasks spawned in an operation serially and deterministically.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-61",
+      "url": "https://github.com/groue/Semaphore",
+      "title": "groue/Semaphore: A Synchronization Primitive for Swift Concurrency",
+      "type": "repo",
+      "author": "Gwendal Roué",
+      "published_date": null,
+      "why_relevant": "AsyncSemaphore is a traditional counting semaphore. Unlike DispatchSemaphore, it does not block any thread. Instead, Swift concurrency tasks are suspended \"awaiting\" for the semaphore.",
+      "requires_auth": false,
+      "transcript_url": null
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "topic_slug": "swift-concurrency-6",
+  "generated_at": "2026-05-01T00:00:00Z",
+  "sources": [
+    {
+      "id": "src-31",
+      "url": "https://www.swift.org/blog/swift-6.2-released/",
+      "title": "Swift 6.2 Released",
+      "type": "article",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "The release of Swift 6.2 brings more approachable concurrency with defaults that align with a philosophy of progressive disclosure: making advanced features available when you need them, but keeping them out of your way when you don't.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-32",
+      "url": "https://www.swift.org/blog/announcing-swift-6/",
+      "title": "Announcing Swift 6",
+      "type": "article",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Official Swift.org announcement of Swift 6, covering the new language mode and strict concurrency checking as core themes of the release.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-33",
+      "url": "https://www.swift.org/blog/ready-for-swift-6/",
+      "title": "Plotting a Path to a Package Ecosystem without Data Race Errors",
+      "type": "article",
+      "author": null,
+      "published_date": null,
+      "why_relevant": "Swift.org blog post on the ecosystem plan for getting packages ready for Swift 6 strict concurrency and eliminating data-race errors.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-34",
+      "url": "https://www.donnywals.com/what-is-approachable-concurrency-in-xcode-26/",
+      "title": "What is Approachable Concurrency in Xcode 26?",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "Xcode 26 allows developers to opt-in to several of Swift 6.2's features that will make concurrency more approachable to developers through a compiler setting called 'Approachable Concurrency' or SWIFT_APPROACHABLE_CONCURRENCY.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-35",
+      "url": "https://www.donnywals.com/exploring-concurrency-changes-in-swift-6-2/",
+      "title": "Exploring concurrency changes in Swift 6.2",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "Apple recognized that Swift concurrency can be difficult to learn and set out to make changes to how concurrency works in Swift 6.2, mainly changing where code will run by default.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-36",
+      "url": "https://www.donnywals.com/what-is-concurrent-in-swift-6-2/",
+      "title": "What is @concurrent in Swift 6.2?",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "Explains the new @concurrent attribute used when you want to push a function onto a background thread, marking it to always run on the global executor.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-37",
+      "url": "https://www.donnywals.com/setting-default-actor-isolation-in-xcode-26/",
+      "title": "Setting default actor isolation in Xcode 26",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "New Xcode projects will now, by default, apply an implicit main actor annotation to all your code, which essentially makes your apps single-threaded by default.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-38",
+      "url": "https://www.donnywals.com/how-to-plan-a-migration-to-swift-6/",
+      "title": "How to plan a migration to Swift 6",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "When migrating to Swift 6, you'll encounter warnings related to sendability and isolation contexts, and you decide whether a model should or shouldn't be sendable depending on whether the switch of isolation context causing the warning is expected.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-39",
+      "url": "https://www.donnywals.com/should-you-opt-in-to-swift-6-2s-main-actor-isolation/",
+      "title": "Should you opt-in to Swift 6.2's Main Actor isolation?",
+      "type": "article",
+      "author": "Donny Wals",
+      "published_date": null,
+      "why_relevant": "Explores whether and when developers should opt in to Swift 6.2's default main actor isolation feature.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-40",
+      "url": "https://www.avanderlee.com/concurrency/swift-6-migrating-xcode-projects-packages/",
+      "title": "Swift 6: What's New and How to Migrate",
+      "type": "article",
+      "author": "Antoine van der Lee",
+      "published_date": null,
+      "why_relevant": "Swift 6 mainly focuses on enforcing stricter concurrency checking, and the article outlines a migration strategy: enable upcoming language features for Swift 6, one by one; increase the strict concurrency checking from minimal to targeted and finally to complete.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-41",
+      "url": "https://www.avanderlee.com/concurrency/approachable-concurrency-in-swift-6-2-a-clear-guide/",
+      "title": "Approachable Concurrency in Swift 6.2: A Clear Guide",
+      "type": "article",
+      "author": "Antoine van der Lee",
+      "published_date": null,
+      "why_relevant": "A guide to Swift 6.2's Approachable Concurrency setting and the changes it brings to default isolation and async function behavior.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-42",
+      "url": "https://www.avanderlee.com/concurrency/default-actor-isolation-in-swift-6-2/",
+      "title": "Default Actor Isolation in Swift 6.2",
+      "type": "article",
+      "author": "Antoine van der Lee",
+      "published_date": null,
+      "why_relevant": "Default Actor Isolation is a new Swift compiler setting that alters the default behavior of concurrency isolation. Instead of assuming no isolation, like Swift did before, it now assumes that your code should run on the @MainActor unless you say otherwise.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-43",
+      "url": "https://www.avanderlee.com/concurrency/concurrent-explained-with-code-examples/",
+      "title": "@concurrent explained with code examples",
+      "type": "article",
+      "author": "Antoine van der Lee",
+      "published_date": null,
+      "why_relevant": "Code-driven explanation of the new @concurrent attribute introduced in Swift 6.2 for marking functions that should run on the global concurrent executor.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-44",
+      "url": "https://www.avanderlee.com/concurrency/preconcurrency-checking-swift/",
+      "title": "@preconcurrency: Incremental migration to concurrency checking",
+      "type": "article",
+      "author": "Antoine van der Lee",
+      "published_date": null,
+      "why_relevant": "The @preconcurrency attribute is part of the tools that help you incrementally migrate to strict concurrency checking.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-45",
+      "url": "https://www.hackingwithswift.com/articles/277/whats-new-in-swift-6-2",
+      "title": "What's new in Swift 6.2?",
+      "type": "article",
+      "author": "Paul Hudson",
+      "published_date": null,
+      "why_relevant": "Paul Hudson's overview of Swift 6.2 changes including approachable concurrency, default actor isolation, @concurrent and nonisolated(nonsending).",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-46",
+      "url": "https://www.hackingwithswift.com/articles/269/whats-new-in-swift-6",
+      "title": "What's new in Swift 6.0?",
+      "type": "article",
+      "author": "Paul Hudson",
+      "published_date": null,
+      "why_relevant": "The biggest change is that complete concurrency checking is enabled by default. Swift 6 improves concurrency checking further, removing many false-positive data-race warnings that were present in 5.10.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-47",
+      "url": "https://www.massicotte.org/mistakes-with-concurrency/",
+      "title": "Making Mistakes with Swift Concurrency",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Discusses how Swift 5 mode without warnings can be unsafe, explaining that without compiler checks you cannot use a compiler-based concurrency system.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-48",
+      "url": "https://www.massicotte.org/problematic-patterns/",
+      "title": "Problematic Swift Concurrency Patterns",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Matt notes that the technology is still young and he has come across techniques that often don't work out in practice.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-49",
+      "url": "https://www.massicotte.org/concurrency-glossary/",
+      "title": "A Swift Concurrency Glossary",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "A comprehensive reference guide for terms, keywords, and annotations related to Swift concurrency.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-50",
+      "url": "https://www.massicotte.org/default-isolation-swift-6_2/",
+      "title": "Default isolation with Swift 6.2",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Matt Massicotte's deep-dive on Swift 6.2's default isolation feature and how it changes the mental model for writing concurrent Swift code.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-51",
+      "url": "https://www.massicotte.org/concurrency-6_1/",
+      "title": "New Concurrency Stuff with 6.1",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Survey of the concurrency-related changes that landed in Swift 6.1 from the author of the official Swift 6 migration guide.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-52",
+      "url": "https://www.massicotte.org/step-by-step-conforming-to-protocols/",
+      "title": "Concurrency Step-by-Step: Conforming to Protocols",
+      "type": "article",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Step-by-step walkthrough of how to handle protocol conformance under Swift's strict concurrency rules.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-53",
+      "url": "https://www.swiftbysundell.com/articles/connecting-async-await-with-other-swift-code/",
+      "title": "Connecting async/await to other Swift code",
+      "type": "article",
+      "author": "John Sundell",
+      "published_date": null,
+      "why_relevant": "Article on Swift by Sundell covering how async/await connects to existing closure- and Combine-based Swift code.",
+      "requires_auth": false,
+      "transcript_url": null
+    }
+  ]
+}

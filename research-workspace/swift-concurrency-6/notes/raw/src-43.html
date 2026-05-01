@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+
+	<title>What&#039;s new in Swift 6.2? – Hacking with Swift</title>
+	<meta name="description" content="Raw identifiers, backtraces, task naming, and more.">
+	<meta name="keywords" content="hacking with swift, apple, developer, news, tutorials, swift, ios, macos, watchos, tvos, api, swift 6, swift 5, swift, swiftui, swift ui, swiftdata, concurrency, tutorial, ios, ios 26, ios 18 ios 17, ios 16, wwdc, apple, ipad, iphone, free, tutorial, guide, objective c, watchos, tvos, macOS, uikit, visionos, watchkit">
+	<meta name="author" content="Paul Hudson @twostraws">
+
+	<link href="/css/site-24.css" rel="stylesheet">
+	<link rel="preload" href="/webfonts/4-fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/webfonts/4-fa-light-300.woff2" as="font" type="font/woff2" crossorigin>
+
+	<link rel="alternate" type="application/rss+xml" title="Hacking with Swift RSS feed" href="https://www.hackingwithswift.com/articles/rss" />
+	<link rel="search" type="application/opensearchdescription+xml" title="Search Hacking with Swift" href="https://www.hackingwithswift.com/search.xml" />
+	<link rel="canonical" href="https://www.hackingwithswift.com/articles/277/whats-new-in-swift-6-2" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#c91517">
+	<link rel="manifest" href="/site.webmanifest">
+	<meta name="msapplication-TileColor" content="#b91d47">
+	<meta name="theme-color" content="#ffffff">
+
+	<meta property="og:site_name" content="Hacking with Swift" />
+	<meta property="og:image" content="https://www.hackingwithswift.com/uploads/swift-evolution-12.jpg" />
+	<meta property="og:title" content="What&#039;s new in Swift 6.2?" />
+	<meta property="og:description" content="Raw identifiers, backtraces, task naming, and more." />
+	<meta property="og:url" content="https://www.hackingwithswift.com/articles/277/whats-new-in-swift-6-2" />
+	<meta property="og:type" content="article" />
+
+	<meta name="twitter:title" content="What&#039;s new in Swift 6.2?" />
+	<meta name="twitter:description" content="Raw identifiers, backtraces, task naming, and more." />
+	<meta name="twitter:image" content="https://www.hackingwithswift.com/uploads/swift-evolution-12.jpg" />
+
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@twostraws" />
+	<meta name="twitter:creator" content="@twostraws" />
+	<meta name="twitter:domain" content="hackingwithswift.com" />
+	<meta name="twitter:dnt" content="on">
+</head>
+
+<body class="sections-page sidebar-collapse">
+	<nav class="navbar navbar-expand-lg bg-hws fixed-top ">
+		<div class="container">
+			<div class="navbar-translate">
+				<a class="navbar-brand" href="/">
+					<img src="/img/logo-curves-ua.svg" style="width: 200px; height: auto;" alt="Hacking with Swift" />
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-bar top-bar"></span>
+					<span class="navbar-toggler-bar middle-bar"></span>
+					<span class="navbar-toggler-bar bottom-bar"></span>
+				</button>
+			</div>
+
+			<div class="collapse navbar-collapse">
+				<ul class="navbar-nav ml-auto" id="ceva">
+					<li class="nav-item dropdown">
+						<a href="/forums" class="nav-link">
+							<p>Forums</p>
+						</a>
+					</li>
+					<li class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown">
+							<p>Learn</p>
+						</a>
+						<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+							<a class="dropdown-item" href="/learn">
+								<i class="fal fa-star fa-lg"></i> Start Here
+							</a>
+							<a class="dropdown-item" href="/articles">
+								<i class="fal fa-newspaper fa-lg"></i> Latest Articles
+							</a>
+							<a class="dropdown-item" href="/swift">
+								<i class="fal fa-lightbulb-on fa-lg"></i> What's new in Swift?
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/100/swiftui">
+								<i class="fal fa-rocket fa-lg"></i> 100 Days of SwiftUI
+							</a>
+							<a class="dropdown-item" href="/100">
+								<i class="fal fa-toolbox fa-lg"></i> 100 Days of Swift
+							</a>
+							<a class="dropdown-item" href="/example-code">
+								<i class="fal fa-toolbox fa-lg"></i> Swift Knowledge Base
+							</a>
+							<a class="dropdown-item" href="/quick-start/swiftui">
+								<i class="fal fa-desktop-alt fa-lg"></i> SwiftUI by Example
+							</a>
+							<a class="dropdown-item" href="/sixty">
+								<i class="fal fa-clock fa-lg"></i> Swift in Sixty Seconds
+							</a>
+							<a class="dropdown-item" href="/read">
+								<i class="fal fa-book fa-lg"></i> Hacking with Swift
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/videos">
+								<i class="fal fa-play-circle fa-lg"></i> YouTube videos
+							</a>
+							<a class="dropdown-item" href="/playgrounds">
+								<i class="fal fa-map-marked-alt fa-lg"></i> Swift Playgrounds
+							</a>
+							<a class="dropdown-item" href="/unwrap">
+								<i class="fal fa-fw fa-mobile-android fa-lg"></i> Get the iOS App
+							</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown">
+							<p>Careers</p>
+						</a>
+						<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+							<a class="dropdown-item" href="/career-guide">
+								<i class="fal fa-lightbulb-on fa-lg"></i> Start Here
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/articles/272/swift-career-accelerator">
+								<i class="fal fa-trophy fa-lg"></i> Swift Career Accelerator
+							</a>
+							<a class="dropdown-item" href="/interview-questions">
+								<i class="fal fa-comment-alt-check fa-lg"></i> Interview Questions
+							</a>
+							<a class="dropdown-item" href="/review">
+								<i class="fal fa-list-ul fa-lg"></i> Interactive Review
+							</a>
+							<a class="dropdown-item" href="/test">
+								<i class="fal fa-graduation-cap fa-lg"></i> Test your Swift
+							</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown">
+							<p>Store</p>
+						</a>
+						<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+							<a class="dropdown-item" href="/plus">
+								<i class="fal fa-star fa-lg"></i> Subscribe to Hacking with Swift+
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/store">
+								<i class="fal fa-books fa-lg"></i> Browse Swift Courses
+							</a>
+							<a class="dropdown-item" href="/store/bundles">
+								<i class="fal fa-shopping-cart fa-lg"></i> Book bundles
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/faq">
+								<i class="fal fa-question-circle fa-lg"></i> Frequently Asked Questions
+							</a>
+							<a class="dropdown-item" href="/update-policy">
+								<i class="fal fa-sparkles fa-lg"></i> Lifetime Update Policy
+							</a>
+							<a class="dropdown-item" href="/frequent-flyer">
+								<i class="fal fa-plane fa-lg"></i> Frequent Flyer Club
+							</a>
+							<a class="dropdown-item" href="/reviews">
+								<i class="fal fa-star fa-lg"></i> Reader Reviews
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/refund-policy">
+								<i class="fal fa-comment-dollar fa-lg"></i> Refund Policy
+							</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a href="#" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink1" data-toggle="dropdown">
+							<p>About</p>
+						</a>
+						<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink1">
+							<a class="dropdown-item" href="/about">
+								<i class="fal fa-users fa-lg"></i> About Hacking with Swift
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/awards">
+								<i class="fal fa-trophy fa-lg"></i> Swift Community Awards
+							</a>
+							<a class="dropdown-item" href="/live">
+								<i class="fal fa-ticket-alt fa-lg"></i> Hacking with Swift Live
+							</a>
+							<a class="dropdown-item" href="/speaking">
+								<i class="fal fa-keynote fa-lg"></i> Conference Talks
+							</a>
+							<a class="dropdown-item" href="/affiliates">
+								<i class="fal fa-envelope-open-dollar fa-lg"></i> Affiliate Program
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/newsletter">
+								<i class="fal fa-newspaper fa-lg"></i> Newsletter
+							</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/sponsor">
+								<i class="fal fa-megaphone fa-lg"></i> Sponsor the site
+							</a>
+						</div>
+					</li>
+					<li class="nav-item dropdown">
+						<a href="/plus" class="nav-link btn btn-sm" style="margin: 4px 8px; background-color: rgba(255, 255, 255, 0.9); color: black;">
+
+														<p style="font-size: inherit;">SUBSCRIBE</p>
+													</a>
+					</li>
+					<li class="nav-item">
+						<form class="form-inline ml-auto" autocomplete="off" data-background-color method="get" action="/search" onSubmit="return global_search_navigate();">
+							<div class="input-group" style="margin-bottom: 0;">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><i class="fal fa-search"></i></span>
+								</div>
+								<input name="criteria" id="global_search" type="search" class="form-control" placeholder="Search" aria-label="Search" />
+							</div>
+						</form>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="wrapper">
+		<div class="section-space"></div>
+
+				<skybar id="hws-latest-tutorial">
+		
+						<div style="background-color: #222222; margin: 0;">
+			<p style="padding: 3px; padding-top: 7px; margin: 0; color: white; text-align: center;"><a href="/store/swift-ai-playbook" style="color: white;" rel="noopener">NEW BOOK: <strong>Learn to build AI-powered apps for Apple's platforms!</strong> &gt;&gt;</a></p>
+		</div>
+		
+			</skybar>
+	
+
+		
+<div class="cd-section" id="blogs">
+    <div class="blogs-4" id="blogs-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9 mx-auto">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1 class="title" style="margin: 0; word-break: break-word;">What&#039;s new in Swift 6.2?</h1>
+                            <p class="lead description">Raw identifiers, backtraces, task naming, and more.</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p style="margin: 0;"><a href="/about">Paul Hudson</a> &nbsp;&nbsp; <time itemprop="dateModified" datetime="2025-05-10T13:27:08+00:00">May 10th 2025</time>
+<meta itemprop="datePublished" content="2025-05-09T20:04:59+00:00"> &nbsp;&nbsp; <i class="fab fa-twitter" aria-hidden="true" style="color: #4099ff"></i> <a href="https://twitter.com/twostraws" target="_blank">@twostraws</a></p>
+                        </div>
+                    </div>
+                        
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-md-12">
+                            <img src="/uploads/swift-evolution-12.jpg" class="img-responsive" style="width: 100%; max-height: 450px; object-fit: cover; border: 1px solid #888888;" />
+                        </div>
+                    </div>
+                        
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-md-12">
+                            <p>Brace yourselves, folks: Swift 6.2 contains another gigantic collection of additions and improvements to the language, while also adding some important refinements to Swift concurrency that ought to make it much easier to adopt everywhere.</p>
+<p>Many changes are small, such as the addition of raw identifiers, default values in string interpolation, or <code>enumerated()</code> conforming to <code>Collection</code>, but these are all likely to spread quickly across projects because they are just so darned <em>useful</em>.</p>
+<p>It's also great to see Swift Testing going from strength to strength, with three major improvements coming in Swift 6.2, including exit tests and attachments.</p>
+<p>In short, it feels like Swift 6.2 is delivering what many imagined Swift 6.0 would be – increasingly rounded support for concurrency, backed up by a number of pragmatic choices that help smooth out the language's learning curve.</p>
+<p><strong>Note:</strong> At the time of writing, Swift 6.2 is available only as a test release from <a rel="nofollow noopener" target="_blank" href="https://www.swift.org/install/macos/">Swift.org</a>. The list below represents my best guess for what's coming up – don't be surprised if something slips to a later or release or something else arrives by surprise!</p>
+<div class="hws-sponsor" style="position: relative;">
+    <a rel="nofollow noopener" target="_blank" href="https://apps.apple.com/app/kickstart-app-accelerator/id6758355178" style="display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100;"></a>
+
+    <picture>
+        <source srcset="/img/sponsors/kickstart-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img alt="Hacking with Swift is sponsored by Kickstart." src="/img/sponsors/kickstart-light.svg" /> <!-- style="width: 100px; height: 50px;" -->
+    </picture>
+
+    <p><strong class="badge badge-danger">SPONSORED</strong> <strong>You know how to code. Now learn how to <em>ship</em>.</strong> My new app focuses on everything around your app that actually determines success, bringing together your App Store listing, competitor research, pricing, reviews, analytics, marketing, and launch workflow so you're never figuring it out alone.</p>
+    <p class="text-right"><a rel="nofollow noopener" target="_blank" href="https://apps.apple.com/app/kickstart-app-accelerator/id6758355178" class="btn btn-info" style="border-radius: 10px; text-decoration: none; margin-bottom: 0; font-weight: bold;">Pre-order Kickstart here</a></p>
+</div>
+<h3 class="title">Control default actor isolation inference</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md">SE-0466</a> introduces the ability for code to opt into running on a single actor by default – to effectively go back to being a single-threaded program, where most code runs on the main actor until you say otherwise.</p>
+<p><strong>Yes, this is exactly as good as you're thinking:</strong> with one single change many app developers can more or less avoid thinking about Swift concurrency until they are ready to do so, because unless they say otherwise all their types and functions will behave as if it were annotated with <code>@MainActor</code>.</p>
+<p>To enable this new feature, add <code>-default-isolation MainActor</code> to your compiler flags, and code like this becomes valid:</p>
+<pre><code class="language-swift">@MainActor
+class DataController {
+    func load() { }
+    func save() { }
+}
+
+struct App {
+    let controller = DataController()
+
+    init() {
+        controller.load()
+    }
+}</code></pre>
+<p>As you can see, the <code>App</code> struct creates and uses a main actor-isolated type without itself being marked <code>@MainActor</code>, but that's okay because it's automatically applied for us – we could even remove the lone <code>@MainActor</code> annotation and it would still apply.</p>
+<p>Before you start panicking that this is going to cause all sorts of concurrency problems, there are five important things you know.</p>
+<p>First, this new configuration option is applied on a <em>per-module basis</em>, so if you bring in external modules they can still run on other actors. This ought to allow UI-focused modules to switch to running on the main actor by default, while letting background-focused modules operate with concurrency as before.</p>
+<p>Second, you can still use things like networking in your apps just fine – code such as <code>URLSession.shared.data(from:)</code> will run on its own task rather than blocking your code.</p>
+<p>Third, a single CPU core in a modern iPhone runs at over 4GHz, so a huge number of iOS apps can get all their work done serially without a second thought.</p>
+<p>Fourth, a lot of developers were already using &quot;make it all @MainActor&quot; as their default approach to concurrency, changing only when needed.</p>
+<p>Fifth and perhaps most importantly, this change along with others form part of a larger <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/visions/approachable-concurrency.md">Improving the approachability of data-race safety</a> vision document published by the Swift team – it's not just one change in isolation, but instead part of a cohesive package of improvements to reduce the learning curve for concurrency.</p>
+<p>So, although this change might seem antithetical to all the Swift concurrency work that has taken place from Swift 5.5 and on, ultimately it solves a significant problem that was only growing: Swift concurrency is not easy to learn, and many apps simply don't need it.</p>
+<p>Of course, the real question is whether Apple will enable this feature by default for new app projects in Xcode. I sincerely hope so, because it would also allow Xcode to default to the Swift 6 language version without introducing errors and warnings that many developers just don't need to think about.</p>
+<p><strong>Note:</strong> Another Swift Evolution proposal, <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0478-default-isolation-typealias.md">SE-0478</a>, is currently being discussed, and if it is approved would allow us to declare the default actor isolation on a per-file basis using syntax like <code>private typealias DefaultIsolation = MainActor</code>. The feedback so far has been broadly negative, so it might be returned for revision.</p>
+<h3 class="title">Raw identifiers</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0451-escaped-identifiers.md">SE-0451</a> dramatically expands the range of characters we can use to create identifiers – the names of variables, functions, enum cases and similar – so we can name them pretty much however we want when placed inside backticks.</p>
+<p>So, this kind of code is legal in Swift 6.2 and later:</p>
+<pre><code class="language-swift">func `function name with spaces`() {
+    print("Hello, world!")
+}
+
+`function name with spaces`()</code></pre>
+<p>If you're wondering why such naming might be useful, consider this:</p>
+<pre><code class="language-swift">enum HTTPError: String {
+    case `401` = "Unauthorized"
+    case `404` = "Not Found"
+    case `500` = "Internal Server Error"
+    case `502` = "Bad Gateway"
+}</code></pre>
+<p>That makes each HTTP error code a case in our enum, which would previously need to be written as something else such as <code>case _401</code> or <code>case error401</code>.</p>
+<p>If you're using numbers like this, you either need to qualify the type each time you use it, to avoid Swift getting confused, or you need to place the backticks carefully.</p>
+<p>For example, in the code below we use <code>HTTPError</code> each time, to avoid Swift thinking <code>401</code> refers to a malformed floating-point literal:</p>
+<pre><code class="language-swift">let error = HTTPError.401
+
+switch error {
+case HTTPError.401, HTTPError.404:
+    print("Client error: \(error.rawValue)")
+default:
+    print("Server error: \(error.rawValue)")
+}</code></pre>
+<p>The alternative is to wrap the numbers themselves in the backticks – <em>not</em> including the dot beforehand – like this:</p>
+<pre><code class="language-swift">switch error {
+case .`401`, .`404`:
+    print("Client error: \(error.rawValue)")
+default:
+    print("Server error: \(error.rawValue)")
+}</code></pre>
+<p>The biggest benefactor of this change is likely to be Swift Testing, where test names can now directly be written in a human-readable form rather than using camel case and adding an extra string description above.</p>
+<p>So, rather than writing this:</p>
+<pre><code class="language-swift">import Testing
+
+@Test("Strip HTML tags from string")
+func stripHTMLTagsFromString() {
+    // test code
+}</code></pre>
+<p>We can instead write this:</p>
+<pre><code class="language-swift">@Test
+func `Strip HTML tags from string`() {
+    // test code
+}</code></pre>
+<p>It's less duplication, which is always welcome.</p>
+<p>One small detail that might catch you out is this: &quot;A raw identifier may start with, contain, or end with operator characters, but it may not contain only operator characters.&quot; So, you can put operators such as <code>+</code> and <code>-</code> into your identifier names, but only if they aren't the only things in there.</p>
+<h3 class="title">Default Value in String Interpolations</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0477-default-interpolation-values.md">SE-0477</a> makes a small but beautiful change to string interpolation with optionals, allowing us to provide an additional <code>default</code> value to use if the optional is nil.</p>
+<p>In its simplest form this means we would write the following code:</p>
+<pre><code class="language-swift">var name: String? = nil
+print("Hello, \(name, default: "Anonymous")!")</code></pre>
+<p>Instead of this:</p>
+<pre><code class="language-swift">print("Hello, \(name ?? "Anonymous")!")</code></pre>
+<p>At first glance this might not seem like a great improvement, but the kicker is that nil coalescing doesn't work with different types. So, this kind of code is allowed:</p>
+<pre><code class="language-swift">var age: Int? = nil
+print("Age: \(age ?? 0)")</code></pre>
+<p>But this kind of code will not compile when uncommented:</p>
+<pre><code class="language-swift">// print("Age: \(age ?? "Unknown")")</code></pre>
+<p>That attempts to mix an optional integer with a string default value, which isn't allowed. Fortunately this <em>is</em> possible from Swift 6.2 onwards:</p>
+<pre><code class="language-swift">print("Age: \(age, default: "Unknown")")</code></pre>
+<h3 class="title">Add Collection conformances for enumerated()</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0459-enumerated-collection.md">SE-0459</a> makes the type returned by <code>enumerated()</code> conform to <code>Collection</code>.</p>
+<p>The most immediate benefit of this is that it's now much easier to use <code>enumerated()</code> with a SwiftUI <code>List</code> or <code>ForEach</code> like this:</p>
+<pre><code class="language-swift">import SwiftUI
+
+struct ContentView: View {
+    var names = ["Bernard", "Laverne", "Hoagie"]
+
+    var body: some View {
+        List(names.enumerated(), id: \.offset) { values in
+            Text("User \(values.offset + 1): \(values.element)")
+        }
+    }
+}</code></pre>
+<p>The <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0459-enumerated-collection.md">proposal</a> also mentions various performance benefits, including making <code>(1000..&lt;2000).enumerated().dropFirst(500)</code> a constant-time operation.</p>
+<h3 class="title">Method and Initializer Key Paths</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0479-method-and-initializer-keypaths.md">SE-0479</a> extends Swift's key paths to support methods alongside the existing support for properties and subscripts, which, along with <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0438-metatype-keypath.md">SE-0438</a> introduced in Swift 6.1, promises to round out what key paths can do.</p>
+<p>Code to access properties has always worked just fine with key paths:</p>
+<pre><code class="language-swift">let strings = ["Hello", "world"]
+let capitalized = strings.map(\.capitalized)
+print(capitalized)</code></pre>
+<p>With this change we can now access methods too, but be sure to actually <em>invoke</em> the method like this:</p>
+<pre><code class="language-swift">let uppercased = strings.map(\.uppercased())
+print(uppercased)</code></pre>
+<p>If you <em>don't</em> invoke the method then you get back an uninvoked function that you can call later on like this:</p>
+<pre><code class="language-swift">let functions = strings.map(\.uppercased)
+print(functions)
+
+for function in functions {
+    print(function())
+}</code></pre>
+<p>In that code, the <code>functions</code> constant contains an array of calls to <code>uppercased()</code> on each string we passed in – <code>functions[0]</code> would be a reference to <code>"HELLO".uppercased()</code>, which we could call directly using <code>functions[0]()</code>.</p>
+<p>If two methods have the same name, you can add their argument labels to clarify which overload you mean, like this:</p>
+<pre><code class="language-swift">let prefixUpTo = \Array&lt;String&gt;.prefix(upTo:)
+let prefixThrough = \Array&lt;String&gt;.prefix(through:)</code></pre>
+<p>However, you <em>can't</em> make key paths to methods that are marked either <code>async</code> or <code>throws</code>; it's just not supported.</p>
+<h3 class="title">Opt-in Strict Memory Safety Checking</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0458-strict-memory-safety.md">SE-0458</a> introduces opt-in support for flagging unsafe Swift code as warnings unless specifically desired, which will make it significantly easier to audit unsafe code usage.</p>
+<p><strong>Note:</strong> To be clear, <em>unsafe</em> code is not the same as <em>crashing</em> code – things like force unwraps or reading index -1 in an array will both crash your code but are considered safe because that's expected behavior. <em>Unsafe</em> code is code where you bypass Swift's guardrails to poke around in memory in such a way to cause undefined behavior, and usually if not always includes the word &quot;unsafe&quot; somewhere in the name, e.g. <code>UnsafeRawPointer</code> or <code>unsafelyUnwrapped</code>.</p>
+<p>Strict memory safety checking introduces new <code>@safe</code> and <code>@unsafe</code> attributes that mark code as safe or unsafe to use respectively, with <code>@safe</code> being the default – it's only required when you need to override <code>@unsafe</code> in specific circumstances.</p>
+<p>When strict memory safety is enabled, and code marked <code>@unsafe</code> must be called with a new <code>unsafe</code> keyword, like this:</p>
+<pre><code class="language-swift">let name: String?
+unsafe print(name.unsafelyUnwrapped)</code></pre>
+<p>Failing to use <code>unsafe</code> will throw up a warning, so you can either adjust the code to use a safe variant or add the <code>unsafe</code> key to acknowledge that the code is unsafe.</p>
+<p>This is very similar to the way both <code>try</code> and <code>await</code> work – the compiler knows that certain code will throw, that certain other code is asynchronous, or that certain other code is marked <code>@unsafe</code>, so really these keywords are acknowledgements for other people to see.</p>
+<h3 class="title">Swift Backtrace API</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0419-backtrace-api.md">SE-0419</a> introduces a new <code>Backtrace</code> struct, which is capable of capturing data about the call stack of our app at any given moment – the exact sequence of function calls leading up to the current point.</p>
+<p>By default backtraces are not symbolicated, which means they won't include the names of each function in the call stack, but you can use <code>symbolicated()</code> to get that extra data.</p>
+<p>So, as an example we could write a small chain of functions where the last one prints a backtrace:</p>
+<pre><code class="language-swift">import Runtime
+
+func functionA() {
+    functionB()
+}
+
+func functionB() {
+    functionC()
+}
+
+func functionC() {
+    if let frames = try? Backtrace.capture().symbolicated()?.frames {
+        print(frames)
+    } else {
+        print("Failed to get backtrace.")
+    }
+}
+
+functionA()</code></pre>
+<p>That will print exactly which functions were on the call stack – <code>functionC()</code>, <code>functionB()</code>, and <code>functionA()</code> – along with the files and line numbers of each call, which is really helpful for debugging.</p>
+<h3 class="title">weak let</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0481-weak-let.md">SE-0481</a> introduces the ability to use <code>weak let</code> when declaring properties of a type, complementing the existing support for <code>weak var</code>.</p>
+<p><strong>Important:</strong> <code>weak let</code> means that a property cannot be changed after creation, but it can still be <em>destroyed</em>, so you need to use it carefully.</p>
+<p>As an example, we could create two classes like this:</p>
+<pre><code class="language-swift">final class User: Sendable {
+    let id = UUID()
+}
+
+final class Session: Sendable {
+    weak let user: User?
+
+    init(user: User?) {
+        self.user = user
+    }
+}</code></pre>
+<p>We could then make and use them like so:</p>
+<pre><code class="language-swift">var user: User? = User()
+let session = Session(user: user)
+print(session.user?.id ?? "No ID")</code></pre>
+<p>Because the <code>user</code> property has a <code>weak</code> reference to a class, we can destroy the original and have the property be destroyed too. So, this will print &quot;No ID&quot;:</p>
+<pre><code class="language-swift">user = nil
+print(session.user?.id ?? "No ID")</code></pre>
+<p>What we <em>can't</em> do is <em>reassign</em> the <code>user</code> property, which means both of these two would fail to compile if uncommented:</p>
+<pre><code class="language-swift">// session.user? = User()
+// session.user = nil</code></pre>
+<p>Another big advantage of <code>weak let</code> can also be seen in the code above: we can mark both those classes as conforming to <code>Sendable</code>, which would not have been possible using <code>weak var</code>.</p>
+<h3 class="title">Transactional Observation of Values</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0475-observed.md">SE-0475</a> creates a new <code>Observations</code> struct that is created with a closure, and provides an <code>AsyncSequence</code> that emits new values whenever any any <code>@Observable</code> data changes – it effectively gives us the same power to monitor changes that SwiftUI gets, just in a free-form way.</p>
+<p>As an example, we could make a trivial <code>@Observable</code> class for a player with a score:</p>
+<pre><code class="language-swift">@Observable
+class Player {
+    var score = 0
+}
+
+let player1 = Player()</code></pre>
+<p>We can ask to be notified when that score changes using <code>Observations</code> like this:</p>
+<pre><code class="language-swift">let playerScores = Observations { player1.score }</code></pre>
+<p>In that code, <code>playerScores</code> is an instance of <code>Observations&lt;Int, Never&gt;</code>, meaning that it emits integers and will never throw errors.</p>
+<p>We can then queue up a bunch of example changes, and watch for those happening with a <code>for await</code> loop:</p>
+<pre><code class="language-swift">for i in 1...5 {
+    Task {
+        try? await Task.sleep(for: .seconds(i))
+        player1.score += 1
+    }
+}
+
+for await score in playerScores {
+    print(score)
+} </code></pre>
+<p>That will print six values in total: the initial score, plus increments through 5.</p>
+<p>There are a handful of important usage notes you should be aware of when using <code>Observations</code>:</p>
+<ol>
+<li>It will emit the initial value as well as all future values.</li>
+<li>If multiple changes come in at the same time, they might be coalesced into a single value being emitted. For example, if our <code>Task</code> code incremented <code>score</code> twice, the values emitted would go up in 2s.</li>
+<li>The <code>AsyncSequence</code> of values being emitted can potentially run forever, so you should put it on a separate task or otherwise handle it carefully.</li>
+<li>If you want iteration to stop – to end the loop – you should make the value being observed optional, then set it to nil.</li>
+</ol>
+<h3 class="title">Global-actor isolated conformances</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0470-isolated-conformances.md">SE-0470</a> resolves a small but important concurrency problem by making it possible to restrict a protocol conformance to a specific global actor.</p>
+<p>For example, we can now say &quot;this <code>@MainActor</code>-restricted type conforms to <code>Equatable</code> only when it's being used on the main actor, like this:</p>
+<pre><code class="language-swift">@MainActor
+class User: @MainActor Equatable {
+    var id: UUID
+    var name: String
+
+    init(name: String) {
+        self.id = UUID()
+        self.name = name
+    }
+
+    static func ==(lhs: User, rhs: User) -&gt; Bool {
+        lhs.id == rhs.id
+    }
+}</code></pre>
+<p>Notice the use of <code>@MainActor Equatable</code> – if we had tried to conform without using <code>@MainActor</code> on the protocol, Swift would be free to run the <code>==</code> method on any task, including in the background, which is explicitly disallowed thanks to the whole type being marked <code>@MainActor</code>. As a result, our code would not build.</p>
+<h3 class="title">Starting tasks synchronously from caller context</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0472-task-start-synchronously-on-caller-context.md">SE-0472</a> introduces a new way to create tasks so they start immediately if possible, rather than the existing behavior that only allows tasks to be queued to run at the next opportunity.</p>
+<p>You can see the difference with code like this:</p>
+<pre><code class="language-swift">print("Starting")
+
+Task {
+    print("In Task")
+}
+
+Task.immediate {
+    print("In Immediate Task")
+}
+
+print("Done")
+try await Task.sleep(for: .seconds(0.1))</code></pre>
+<p>That creates two unstructured tasks: a regular unstructured task followed by an immediate unstructured task. When it runs, it will print Starting, In Immediate Task, Done, and then finally In Task.</p>
+<p>To really understand the distinction between immediate tasks and regular tasks, remember that all potential suspension points in Swift must be marked with <code>await</code>. Creating a regular, non-immediate task doesn't use <code>await</code> because it doesn't mark a suspension point, but it <em>doesn't</em> run immediately because it gets queued up to run at the next available opportunity.</p>
+<p>The new ability to create <em>immediate</em> tasks unlocks important new functionality: the code in an immediate task starts executing immediately if it's already on the target executor, perhaps providing important data that a UI control is waiting for, but after that initial immediate response the task can then use <code>await</code> like a regular task and potentially trigger suspension as normal. So, everything in an immediate tasks runs straight away until the first suspension point is reached.</p>
+<p>Both <code>Task</code> and <code>Task.immediate</code> are <em>unstructured</em> tasks, however task groups have also been upgraded to support immediate child tasks with <code>addImmediateTask()</code> and <code>addImmediateTaskUnlessCancelled()</code>.</p>
+<h3 class="title">Run nonisolated async functions on the caller's actor by default</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md">SE-0461</a> adjusts the way nonisolated async functions are called so that they run on the same actor as their caller. This sounds like a really abstract change, but it is important so I would recommend you spend the time to understand what's changing and why.</p>
+<p>As an example, here's a simple struct that knows how to download and decode an array of <code>Double</code> values that represents various temperatures:</p>
+<pre><code class="language-swift">struct Measurements {
+    func fetchLatest() async throws -&gt; [Double] {
+        let url = URL(string: "https://hws.dev/readings.json")!
+        let (data, _) = try await URLSession.shared.data(from: url)
+        return try JSONDecoder().decode([Double].self, from: data)
+    }
+}</code></pre>
+<p>That isn't isolated to any particular actor, so it can run its code anywhere.</p>
+<p>Next, we could use that with another struct called <code>WeatherStation</code>, which will download all the readings and return their mean average. This time, though we'll mark the struct as being isolated to the main actor:</p>
+<pre><code class="language-swift">@MainActor
+struct WeatherStation {
+    let measurements = Measurements()
+
+    func getAverageTemperature() async throws -&gt; Double {
+        let readings = try await measurements.fetchLatest()
+        let average = readings.reduce(0, +) / Double(readings.count)
+        return average
+    }
+}
+
+let station = WeatherStation()
+try await print(station.getAverageTemperature())</code></pre>
+<p>So, we have one struct that is nonisolated, and another that <em>is</em> isolated, and this demonstrates the change perfectly: before Swift 6.2 the call to <code>measurements.fetchLatest()</code> will not run on the main actor, but from Swift 6.2 and later it <em>will</em>.</p>
+<p>The old behavior caused some confusion, not least because <code>measurements</code> is a main actor-isolated property in <code>WeatherStation</code>, and the call to <code>measurements.fetchLatest()</code> takes place in the main actor-isolated <code>getAverageTemperature()</code> method.</p>
+<p>That old behavior wasn't an accident – <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0338-clarify-execution-non-actor-async.md">SE-0338</a> from Swift 5.7 specifically states that async functions that aren't isolated to a particular actor &quot;do not run on any actor's executor.&quot;</p>
+<p>The new behavior introduced by SE-0461 means that nonisolated async functions will now run on the same actor as their caller unless you say otherwise. In the code above, that means the call to <code>measurements.fetchLatest()</code> will run on the main actor because <code>getAverageTemperature()</code> does.</p>
+<p>If you want the old behavior to return – if you wanted <code>fetchLatest()</code> to switch away from the caller's actor automatically – you would need to mark it with the new <code>@concurrent</code> attribute, like this: <code>@concurrent func fetchLatest()…</code>.</p>
+<h3 class="title">Isolated synchronous deinit</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0371-isolated-synchronous-deinit.md">SE-0371</a> introduces the ability to mark the deinitializers of actor-isolated classes as being isolated, which allows them to safely access data elsewhere in the class.</p>
+<p>For example, this class is isolated to the main actor, and I've marked its <code>deinit</code> as being isolated so that it can safely call <code>cleanUp()</code>:</p>
+<pre><code class="language-swift">@MainActor
+class DataController {
+    func cleanUp() {
+        // free up memory
+    }
+
+    isolated deinit {
+        cleanUp()
+    }
+}</code></pre>
+<p>Without that <code>isolated</code> keyword in there, the deinitializer wouldn't be isolated to the main actor – that's just not how global actors work. <em>With</em> it there, your code will move to the actor's executor before running the code, so it's all safe.</p>
+<p>This will be particularly useful for times when your deinitializer needs to access non-<code>Sendable</code> state belonging to a class. For example, we might have a <code>User</code> class like this one:</p>
+<pre><code class="language-swift">class User {
+    var isLoggedIn = false
+}</code></pre>
+<p>We can then wrap that in a <code>Session</code> class that runs on the main actor, which automatically marks the user being logged in or out as the session is created and destroyed:</p>
+<pre><code class="language-swift">@MainActor
+class Session {
+    let user: User
+
+    init(user: User) {
+        self.user = user
+        user.isLoggedIn = true
+    }
+
+    isolated deinit {
+        user.isLoggedIn = false
+    }
+}</code></pre>
+<p>Again, that <code>isolated</code> keyword is required to make the code work – without that the deinitializer would run without being isolated to the main actor, but it would try to access the <code>user</code> property that <em>is</em> isolated to the main actor, causing a compile error.</p>
+<h3 class="title">Task Priority Escalation APIs</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0462-task-priority-escalation-apis.md">SE-0462</a> introduces the ability for tasks to detect when their priority has been escalated, and also for us to manually escalate task priority if needed.</p>
+<p>To watch for priority escalation, use the <code>withTaskPriorityEscalationHandler()</code> function like this:</p>
+<pre><code class="language-swift">let newsFetcher = Task(priority: .medium) {
+    try await withTaskPriorityEscalationHandler {
+        let url = URL(string: "https://hws.dev/messages.json")!
+        let (data, _) = try await URLSession.shared.data(from: url)
+        return data
+    } onPriorityEscalated: { oldPriority, newPriority in
+        print("Priority has been escalated to \(newPriority)")
+    }
+}</code></pre>
+<p>As you can see, that gives us both the old and new task priorities, and it's up to us to respond to the change however we want. If you want to use that opportunity to escalate the priority of other tasks, you should use the new <code>escalatePriority(to:)</code> method like this:</p>
+<pre><code class="language-swift">newsFetcher.escalatePriority(to: .high)</code></pre>
+<p>Because there are several task priorities available to us, it's possible your <code>onPriorityEscalated</code> code will be triggered multiple times – your priority might start at low then move to medium, then move to high, for example. However, task priority can only ever be <em>raised</em>, never lowered.</p>
+<p><strong>Note:</strong> Task priority escalation usually happens automatically, such as when a high-priority task finds itself waiting on the result of a low-priority task – Swift will automatically raise the priority of the low-priority task so it’s able to complete faster. Although this API gives us extra control, it's still best to let priority escalation happen automatically where possible.</p>
+<h3 class="title">Task Naming</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0469-task-names.md">SE-0469</a> introduces a useful change to the way we create tasks and child tasks: we can now give them <em>names</em>, which is ideal for debugging when one particular task goes rogue.</p>
+<p>The API here is simple: when using <code>Task.init()</code> and <code>Task.detached()</code> to create new tasks, or using <code>addTask()</code> and <code>addTaskUnlessCancelled()</code> to create child tasks in a task group, you can now pass an optional <code>name</code> parameter string to identify the task uniquely. These name strings can be hard-coded or use string interpolation; either one works.</p>
+<p>In its simplest form, the new API looks like this:</p>
+<pre><code class="language-swift">let task = Task(name: "MyTask") {
+    print("Current task name: \(Task.name ?? "Unknown")")
+}</code></pre>
+<p>To show you a more real-world example, we might have a <code>NewsStory</code> struct that knows how to load some basic information about a news article:</p>
+<pre><code class="language-swift">struct NewsStory: Decodable, Identifiable {
+    let id: Int
+    let title: String
+    let strap: String
+    let url: URL
+}</code></pre>
+<p>Now we could use a task group to fetch several news story sources and combine them into a single array, while also printing a log message if any child task hits a problem:</p>
+<pre><code class="language-swift">let stories = await withTaskGroup { group in
+    for i in 1...5 {
+        // Give each child task a unique name
+        // for easier identification.
+        group.addTask(name: "Stories \(i)") {
+            do {
+                let url = URL(string: "https://hws.dev/news-\(i).json")!
+                let (data, _) = try await URLSession.shared.data(from: url)
+                return try JSONDecoder().decode([NewsStory].self, from: data)
+            } catch {
+                // This child failed – print a log
+                // message with its name then return
+                // an empty array.
+                print("Loading \(Task.name ?? "Unknown") failed.")
+                return []
+            }
+        }
+    }
+
+    var allStories = [NewsStory]()
+
+    for await stories in group {
+        allStories.append(contentsOf: stories)
+    }
+
+    return allStories.sorted { $0.id &gt; $1.id }
+}
+
+print(stories)</code></pre>
+<h3 class="title">InlineArray, a fixed-size array</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0453-vector.md">SE-0453</a> introduces a new array type called <code>InlineArray</code> that stores an exact number of elements, combining the fixed-size nature of tuples with the natural subscripting of arrays, while adding in some welcome performance improvements at the same time.</p>
+<p>Creating an <code>InlineArray</code> can be done with an explicit size or type, or you can let type inference figure out both by the usage. This is made possible by a separate Swift 6.2 improvement, <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0452-integer-generic-parameters.md">SE-0452</a>, which adds integer generic parameters.</p>
+<p>So, we can create an inline array of names by specifying both the size and element type:</p>
+<pre><code class="language-swift">var names1: InlineArray&lt;4, String&gt; = ["Moon", "Mercury", "Mars", "Tuxedo Mask"]</code></pre>
+<p>Or you can let Swift figure it out by passing in exactly four strings:</p>
+<pre><code class="language-swift">var names2: InlineArray = ["Moon", "Mercury", "Mars", "Tuxedo Mask"]</code></pre>
+<p>Either way, these arrays are fixed in size, so they don't have <code>append()</code> or remove(at:)` methods. However, you <em>can</em> still read and write values at a specific index, like this:</p>
+<pre><code class="language-swift">names1[2] = "Jupiter"</code></pre>
+<p><code>InlineArray</code> does <em>not</em> conform to either <code>Sequence</code> or <code>Collection</code>, so if you want to loop over their values you should use the <code>indices</code> property along with subscripting like this:</p>
+<pre><code class="language-swift">for i in names1.indices {
+    print("Hello, \(names1[i])!")
+}</code></pre>
+<p><strong>Note:</strong> Another Swift Evolution proposal, <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0483-inline-array-sugar.md">SE-0483</a>, is currently being discussed, and if it is approved would add an <code>InlineArray</code> literal syntax in the style <code>var names: [5 x String] = .init(repeating: "Anonymous")</code> to mean &quot;exactly five strings in this array.&quot; The feedback so far has been broadly negative, so it might be returned for revision.</p>
+<h3 class="title">Regex lookbehind assertions</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0448-regex-lookbehind-assertions.md">SE-0448</a> expands Swift's regular expression support to include <em>lookbehind assertions</em>, which allow us to check if a specific pattern appears immediately before the current position in the string, <em>without</em> including it in the matched text.</p>
+<p>For example, we might want to match all prices inside a string by looking for any numbers that come after a dollar sign, <em>without</em> matching the dollar sign itself:</p>
+<pre><code class="language-swift">let string = "Buying a jacket costs $100, and buying shoes costs $59.99."
+let regex = /(?&lt;=\$)\d+(?:\.\d{2})?/
+
+for match in string.matches(of: regex) {
+    print(match.output)
+}</code></pre>
+<p>Swift's regular expression system is remarkably powerful, and it's great to see it continue to evolve. Maybe <code>?R</code> recursion will come next…</p>
+<h3 class="title">Swift Testing: Exit Tests</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/testing/0008-exit-tests.md">ST-0008</a> introduces a testing feature that has been in demand for as long as I can remember: the ability to test code that results in a critical failure that terminated the app.</p>
+<p>For example, code like this is going to fail <em>hard</em> if we call it with a <code>sides</code> value of 0:</p>
+<pre><code class="language-swift">struct Dice {
+    func roll(sides: Int) -&gt; Int {
+        precondition(sides &gt; 0)
+        return Int.random(in: 1...sides)
+    }
+}</code></pre>
+<p>Running <code>roll(sides: 0)</code> will literally crash the app, which in turn will cause tests to collapse around it. </p>
+<p>From Swift 6.2 and later we can use <code>#expect(processExitsWith:)</code> to look for and catch such critical failures, allowing us to check they happened rather than causing our test run to fail.</p>
+<p>Here's how it looks in code:</p>
+<pre><code class="language-swift">@Test func invalidDiceRollsFail() async throws {
+    let dice = Dice()
+
+    await #expect(processExitsWith: .failure) {
+        let _ = dice.roll(sides: 0)
+    }
+}</code></pre>
+<p>Notice how it must be executed using <code>await</code> – behind the scenes this starts a dedicated process for that test, then suspends the test until that process completes and can be evaluated.</p>
+<p>This improvement opens up a range of things that were hard if not impossible to test before, including a range of hacks designed to test things like <code>fatalError()</code> get called at specific times.</p>
+<h3 class="title">Swift Testing: Attachments</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/testing/0009-attachments.md">ST-0009</a> adds the ability to add attachments to tests, so that if a test fails you can attach a debug log or generated data files directly to the failing test.</p>
+<p>As an example, we could define a simple <code>Character</code> struct such as this one:</p>
+<pre><code class="language-swift">import Foundation
+import Testing
+
+struct Character: Codable, Attachable {
+    var id = UUID()
+    var name: String
+}</code></pre>
+<p>That conforms to the new <code>Attachable</code> protocol, and because it also imports Foundation <em>and</em> conforms to <code>Codable</code>, Swift Testing can automatically encode instances of our struct to be attached to tests.</p>
+<p>We can then use that in a trivial function in our production code:</p>
+<pre><code class="language-swift">func makeCharacter() -&gt; Character {
+    Character(name: "Ram")
+}</code></pre>
+<p>When it comes to writing a test, we'll make sure the default name matches the value we expect, but we'll also make whatever character we got back from <code>makeCharacter()</code> an attachment with the label &quot;Character&quot;:</p>
+<pre><code class="language-swift">@Test func defaultCharacterNameIsCorrect() {
+    let result = makeCharacter()
+    #expect(result.name == "Rem")
+
+    Attachment.record(result, named: "Character")
+}</code></pre>
+<p>When that test runs, Xcode should in theory automatically surface those attachments for us as part of the test results, although we'll need to wait for an Xcode update in order for that to happen.</p>
+<p>Out of the box, Swift Testing provides support for attaching <code>String</code>, <code>Data</code>, and anything that conforms to <code>Encodable</code>. It does <em>not</em> support (at least not in Swift 6.2) attaching images, which is an annoyance – it would be great to attach a SwiftUI image to a failing test, for example.</p>
+<p><strong>Note:</strong> Unlike the XCTest equivalent, Swift Testing's attachments do not support lifetime controls in Swift 6.2. If this feature gets added in a future release, it would allow us to automatically delete attachments if a test succeeds, which helps keep tests lightweight.</p>
+<h3 class="title">Swift Testing: Public API to evaluate ConditionTrait</h3>
+<p><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/testing/0010-evaluate-condition.md">ST-0010</a> introduces a new <code>evaluate()</code> method to test condition traits, meaning that it's possible to write non-test functions that evaluate the same conditions as test functions.</p>
+<p>It's still possible to use condition traits in the <code>@Test</code> macro, like this:</p>
+<pre><code class="language-swift">import Testing
+
+struct TestManager {
+    static let inSmokeTestMode = true
+}
+
+@Test(.disabled(if: TestManager.inSmokeTestMode))
+func runLongComplexTest() {
+    // test code here
+}</code></pre>
+<p>In Swift 6.2 and later you can now evaluate those same conditions <em>outside</em> of tests by creating a condition trait then calling its <code>evaluate()</code> method:</p>
+<pre><code class="language-swift">func checkForSmokeTest() async throws {
+    let trait = ConditionTrait.disabled(if: TestManager.inSmokeTestMode)
+
+    if try await trait.evaluate() {
+        print("We're in smoke test mode")
+    } else {
+        print("Run all tests.")
+    }
+}</code></pre>
+<h3 class="title">And there's more!</h3>
+<p>If all the above wasn't enough for you, even more changes are likely also be arriving with Swift 6.2, including:</p>
+<ul>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0446-non-escapable.md">SE-0446</a> introduces non-escapable types that cannot outlive the scope of the function where they are created, so they can't be returned or assigned elsewhere.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0447-span-access-shared-contiguous-storage.md">SE-0447</a> builds upon the non-escapable types proposal to add a new <code>Span</code> struct designed to make it easier to safely access contiguous memory.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0457-duration-attosecond-represenation.md">SE-0457</a> upgrades the <code>Duration</code> type to expose the total number of attoseconds (one quintillionth of a second) as an <code>Int128</code>.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0463-sendable-completion-handlers.md">SE-0463</a> changes the rules for Objective-C imports so that completion handler parameters are considered <code>@Sendable</code> unless otherwise request.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0473-clock-epochs.md">SE-0473</a> adds properties to <code>SuspendingClock</code> and <code>ContinuousClock</code> to provide the exact start point for those clocks – the time they consider to be zero.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0474-yielding-accessors.md">SE-0474</a> adds yielding accessors to allow values to be read and written without requiring copies to be made.</li>
+<li><a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0480-swiftpm-warning-control.md">SE-0480</a> builds on the diagnostic groups work done in Swift 6.1 so that we can set warning and error levels directly inside Swift packages.</li>
+</ul>
+<p>There's one more I want to mention briefly, and although it's hard to provide meaningful examples that are easy to understand, I still think this proposal deserves an extra mention because it's just so darned clever. It's <a rel="nofollow noopener" target="_blank" href="https://github.com/swiftlang/swift-evolution/blob/main/proposals/0476-abi-attr.md">SE-0476</a>, which introduces a new <code>@abi</code> attribute that makes it easier for ABI-stable library authors to make changes to their libraries without breaking things. This might be something small such as changing from <code>rethrows</code> to typed throws, or, in the words of the evolution proposal, &quot;to rename an API whose name is felt to be catastrophically confusing.&quot;</p>
+<p>This change is going to be hugely popular with library authors who made small mistakes they wanted to correct afterwards, <em>without</em> breaking code that relies on old behavior.</p>
+<p>So, again Swift 6.2 is another gigantic collection of additions and improvements to the language – new features, yes, but also a range of refinements that will continue to help smooth over adoption of Swift concurrency. </p>
+<p>As usual, not all features will apply to every project, but I think certainly at least one or two of these changes will grow to become standard practice, and it might not even be the ones you expect – keep an eye on <code>InlineArray</code>!</p>
+
+
+<div class="hws-sponsor" style="position: relative;">
+    <a href="https://apps.apple.com/app/kickstart-app-accelerator/id6758355178" style="display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100;"></a>
+
+    <picture>
+        <source srcset="/img/sponsors/kickstart-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img alt="Hacking with Swift is sponsored by Kickstart." src="/img/sponsors/kickstart-light.svg" /> <!-- style="width: 100px; height: 50px;" -->
+    </picture>
+
+    <p><strong class="badge badge-danger">SPONSORED</strong> <strong>You know how to code. Now learn how to <em>ship</em>.</strong> My new app focuses on everything around your app that actually determines success, bringing together your App Store listing, competitor research, pricing, reviews, analytics, marketing, and launch workflow so you're never figuring it out alone.</p>
+    <p class="text-right"><a href="https://apps.apple.com/app/kickstart-app-accelerator/id6758355178" class="btn btn-info" style="border-radius: 10px; text-decoration: none; margin-bottom: 0; font-weight: bold;">Pre-order Kickstart here</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+                                <div class="col-lg-3" style="padding: 0; padding-top: 20px;">
+                    <div class="books-sidebar" style="text-align: center;">
+                        <strong>BUY OUR BOOKS</strong>
+                    </div>
+                    <div class="books-sidebar">
+                        <a href="/store/everything-but-the-code"><img src="/img/covers-flat/ebtc.png" srcset="/img/covers-flat/ebtc@2x.png 2x" alt="Buy Everything but the Code" width="95" /></a>
+                        <a href="/store/swift-ai-playbook"><img src="/img/covers-flat/swift-ai-playbook.png" srcset="/img/covers-flat/swift-ai-playbook@2x.png 2x" alt="Buy the Swift AI Playbook" width="95" /></a>
+                        <a href="/store/pro-swift"><img src="/img/covers-flat/pro-swift.png" srcset="/img/covers-flat/pro-swift@2x.png 2x" alt="Buy Pro Swift" width="95" /></a>
+                        <a href="/store/pro-swiftui"><img src="/img/covers-flat/pro-swiftui.png" srcset="/img/covers-flat/pro-swiftui@2x.png 2x" alt="Buy Pro SwiftUI" width="95" /></a>
+                        <a href="/store/swift-design-patterns"><img src="/img/covers-flat/patterns.png" srcset="/img/covers-flat/patterns@2x.png 2x" alt="Buy Swift Design Patterns" width="95" /></a>
+                        <a href="/store/testing-swift"><img src="/img/covers-flat/testing.png" srcset="/img/covers-flat/testing@2x.png 2x" alt="Buy Testing Swift" width="95" /></a>
+                        <a href="/store/hacking-with-ios"><img src="/img/covers-flat/hws.png" srcset="/img/covers-flat/hws@2x.png 2x" alt="Buy Hacking with iOS" width="95" /></a>
+                        <a href="/store/swift-interview-challenges"><img src="/img/covers-flat/swift-interview-challenges.png" srcset="/img/covers-flat/swift-interview-challenges@2x.png 2x" alt="Buy Swift Interview Challenges" width="95" /></a>
+                        <a href="/store/swift-on-sundays-1"><img src="/img/covers-flat/sundays-1.png" srcset="/img/covers-flat/sundays-1@2x.png 2x" alt="Buy Swift on Sundays Volume One" width="95" /></a>
+                        <a href="/store/server-side-swift"><img src="/img/covers-flat/vapor.png" srcset="/img/covers-flat/vapor@2x.png 2x" alt="Buy Server-Side Swift" width="95" /></a>
+                        <a href="/store/hacking-with-watchos"><img src="/img/covers-flat/watchos.png" srcset="/img/covers-flat/watchos@2x.png 2x" alt="Buy Hacking with watchOS" width="95" /></a>
+                        <a href="/store/hacking-with-tvos"><img src="/img/covers-flat/tvos.png" srcset="/img/covers-flat/tvos@2x.png 2x" alt="Buy Hacking with tvOS" width="95" /></a>
+                        <a href="/store/hacking-with-macos"><img src="/img/covers-flat/macos.png" srcset="/img/covers-flat/macos@2x.png 2x" alt="Buy Hacking with macOS" width="95" /></a>
+                        <a href="/store/dive-into-spritekit"><img src="/img/covers-flat/spritekit.png" srcset="/img/covers-flat/spritekit@2x.png 2x" alt="Buy Dive Into SpriteKit" width="95" /></a>
+                        <a href="/sixty"><img src="/img/covers-flat/sixty.png" srcset="/img/covers-flat/sixty@2x.png 2x" alt="Buy Swift in Sixty Seconds" width="95" /></a>
+                        <a href="/store/objective-c-for-swift-developers"><img src="/img/covers-flat/objc.png" srcset="/img/covers-flat/objc@2x.png 2x" alt="Buy Objective-C for Swift Developers" width="95" /></a>
+                        <a href="/store/beyond-code"><img src="/img/covers-flat/beyond-code.png" srcset="/img/covers-flat/beyond-code@2x.png 2x" alt="Buy Beyond Code" width="95" /></a>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row text-center" style="margin-top: 50px;">
+    
+    <a href="/store/everything-but-the-code" style="max-width: 900px; margin: auto;">
+        <picture>
+            <source media="(max-width: 767px)" srcset="/img/ebtc-footer-mobile.png">
+            <img src="/img/ebtc-footer-desktop.png" class="img rounded" alt="Code got you started. This gets you paid. You don’t need more tutorials, you need a plan. That's where this book comes in: it has everything you need to go from Xcode to App Store, from finding killer ideas, to launch strategy, to breakout success.">
+        </picture>
+    </a>
+</div>
+
+            <div class="row" style="margin-top: 40px">
+                <div class="col-6 hws-news-others">
+                    <p class="lead"><a href="/articles" class="hws-primary-text">More articles</a></p>
+                </div>
+
+                <div class="col-6 hws-news-others">
+                    <p class="lead text-right"><img src="/img/feed.png" style="height: 22px; vertical-align: middle; margin-bottom: 4px;" /> <a class="hws-primary-text" href="/articles/rss">
+                    RSS feed</a></p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card-deck" style="margin-bottom: 0px;">
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/284/teach-your-ai-to-write-swift-the-hacking-with-swift-way">
+                                    <img class="img rounded" src="/uploads/hudson-agent.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/284/teach-your-ai-to-write-swift-the-hacking-with-swift-way">Teach your AI to write Swift the Hacking with Swift way</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/283/how-to-install-and-use-ai-agent-skills-in-xcode">
+                                    <img class="img rounded" src="/uploads/swift-evolution-2.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/283/how-to-install-and-use-ai-agent-skills-in-xcode">Agent skills in Xcode: How to install and use them today</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/282/swiftui-agent-skill-claude-codex-ai">
+                                    <img class="img rounded" src="/uploads/swiftui.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/282/swiftui-agent-skill-claude-codex-ai">SwiftUI Agent Skill - Write better code with Claude, Codex, and other AI tools</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/281/what-to-fix-in-ai-generated-swift-code">
+                                    <img class="img rounded" src="/uploads/swift-evolution-11.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/281/what-to-fix-in-ai-generated-swift-code">What to fix in AI-generated Swift code</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/280/one-swift-mistake-everyone-should-stop-making-today">
+                                    <img class="img rounded" src="/uploads/no-swift.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/280/one-swift-mistake-everyone-should-stop-making-today">One Swift mistake everyone should stop making today</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/279/level-up-your-swiftui">
+                                    <img class="img rounded" src="/uploads/swift-evolution-10.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/279/level-up-your-swiftui">Level up your SwiftUI</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/278/whats-new-in-swiftui-for-ios-26">
+                                    <img class="img rounded" src="/uploads/swiftui.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/278/whats-new-in-swiftui-for-ios-26">What&#039;s new in SwiftUI for iOS 26</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="col-sm-6 col-lg-3 mb-4 card-deck mx-auto">
+                        <div class="card card-blog">
+                            <div class="card-image">
+                                <a href="/articles/276/whats-new-in-swift-6-1">
+                                    <img class="img rounded" src="/uploads/swift-evolution-9.jpg" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="card-body" style="padding: 1rem">
+                                <h4 class="card-title" style="margin: 0">
+                                    <a href="/articles/276/whats-new-in-swift-6-1">What&#039;s new in Swift 6.1?</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+				    <section class="page-rating-container" style="margin-top: 40px" data-background-color="gray">
+        <div class="container">
+            <div class="row text-center" style="display: block;">
+                <div id="page-rating-start">
+                  <p class="m-0">Was this page useful? Let us know!</p>
+                	<select id="page-rating">
+                      <option value=""></option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                </div>
+
+                                <p class="m-0"><small>Average rating: 5.0/5</small></p>
+                
+                <div id="page-rating-end" style="display: none">
+                    <p>Thank you!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="application/ld+json">{
+      "@context": "http://schema.org",
+      "@type": "Article",
+      "author": "Paul Hudson",
+      "datePublished": "2025-05-09",
+      "dateModified": "2025-05-10",
+      "headline": "What&#039;s new in Swift 6.2?",
+      "image": {
+        "@type": "imageObject",
+        "url": "https://www.hackingwithswift.com/uploads/swift-evolution-12.jpg"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "worstRating": "1.0",
+            "bestRating": "5.0",
+            "reviewCount": "7"
+        },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Hacking with Swift",
+        "logo": {
+          "@type": "imageObject",
+            "url": "https://www.hackingwithswift.com/files/logo-large.png"
+          }
+        }
+      }
+    </script>
+    
+		
+				<div class="buy-footer">
+			<a href="/store" class="btn btn-block btn-full-width" style="white-space: normal;">Click here to visit the Hacking with Swift store &gt;&gt;</a>
+		</div>
+				
+		<footer class="footer" style="background-color: #444444; background: linear-gradient(to bottom, #505050 0%,#333333 100%);">
+			<div class="container text-center">
+				<div class="row">
+					<div class="col-md-3 contact-details">
+						<a href="https://twitter.com/twostraws" rel="noopener">
+							<h4><i class="fab fa-twitter fa-3x"></i></h4>
+							<p>Twitter</p>
+						</a>
+					</div>
+					<div class="col-md-3 contact-details">
+						<a href="https://mastodon.social/@twostraws" rel="noopener">
+							<h4><i class="fab fa-mastodon fa-3x"></i></h4>
+							<p>Mastodon</p>
+						</a>
+					</div>
+					<div class="col-md-3 contact-details">
+						<a href="mailto:paul@hackingwithswift.com">
+							<h4><i class="fal fa-envelope fa-3x"></i></h4>
+							<p>Email</p>
+						</a>
+					</div>
+					<div class="col-md-3 contact-details">
+						<a href="/sponsor">
+							<h4><i class="fal fa-megaphone fa-3x"></i></h4>
+							<p>Sponsor the site</p>
+						</a>
+					</div>
+				</div>
+
+				<div class="row copyright">
+					<div class="col-lg-12">
+						<p>
+							<a href="/about">About</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/glossary">Glossary</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/license">Code License</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/privacy">Privacy Policy</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/refund-policy">Refund Policy</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/update-policy">Update Policy</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+							<a href="/conduct">Code of Conduct</a>
+						</p>
+
+						<p style="margin-top: 50px 0;">Swift, SwiftUI, the Swift logo, Swift Playgrounds, Xcode, Instruments, Cocoa Touch, Touch ID, AirDrop, iBeacon, iPhone, iPad, Safari, App Store, watchOS, tvOS, visionOS, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Pulp Fiction is copyright &copy; 1994 Miramax Films.</p>
+
+						<p>Hacking with Swift is &copy;2025 <a href="https://www.hudson.uk" style="font-size: inherit; text-decoration: underline;">Hudson Heavy Industries</a>.</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<section>
+    <div class="container">
+        <div class="row" style="margin-top: 50px;">
+            <div class="col-md-2">&nbsp;</div>
+            <div class="col-md-8" style="text-align: center;">
+                                <img src="/img/unknown_user.png" alt="Unknown user" style="max-height: 120px; border: 4px solid #777777; border-radius: 60px;" />
+                <p class="lead" style="margin-top: 20px; margin-bottom: 0;">You are not logged in</p>
+                <a href="/login" class="btn btn-success btn-lg">Log in or create account</a>
+                            </div>
+            <div class="col-md-2">&nbsp;</div>
+        </div>
+    </div>
+</section>
+	</div>
+
+	<div aria-atomic="true" id="hws-pasteboard-toast" class="toast" data-autohide="true" data-delay="1000" aria-hidden="true" style="position: fixed; bottom: 20px; right: 20px;" inert>
+		<div class="toast-body">
+			<p style="color: black; margin: 0">Link copied to your pasteboard.</p>
+		</div>
+	</div>
+
+	<script src="/js/site-5.js" type="text/javascript"></script>
+
+	
+	<script type="text/javascript">
+		function toggleReadStatus(status) {
+			$.ajax({
+				type: "POST",
+				url: "/read-status",
+				data: { "url": "/articles/277/whats-new-in-swift-6-2", "status": status },
+			});
+			$(".readStatusButton").hide();
+			$(".readStatusChanged").show();
+		}
+	</script>
+
+	<script type="text/javascript">
+		$(function() {
+			$('#page-rating').barrating('show', {
+				theme: 'css-stars',
+				onSelect: function(value, text, event) {
+					if (typeof(event) !== 'undefined') {
+						// rating was selected by a user
+						var rating = $(event.target).data("rating-value");
+						$.ajax({
+							type: "POST",
+							url: "/rating",
+							data: { "url": window.location.pathname, "rating": rating },
+						});
+						$("#page-rating-start").hide();
+						$("#page-rating-end").show();
+					} else {
+						// rating was selected programmatically
+						// by calling `set` method
+					}
+				}
+			});
+
+					});
+	</script>
+
+	
+	<!-- SUPER LATE -->
+</body>
+
+</html>

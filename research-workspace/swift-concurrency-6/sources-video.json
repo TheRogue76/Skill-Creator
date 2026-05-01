@@ -1,0 +1,171 @@
+{
+  "topic_slug": "swift-concurrency-6",
+  "generated_at": "2026-05-01T00:00:00Z",
+  "sources": [
+    {
+      "id": "src-16",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10132/",
+      "title": "Meet async/await in Swift",
+      "type": "video",
+      "author": null,
+      "published_date": "2021-06-08",
+      "why_relevant": "Swift now supports asynchronous functions through async/await, a pattern that makes your code easier to read and understand.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2021/10132/"
+    },
+    {
+      "id": "src-17",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10134/",
+      "title": "Explore structured concurrency in Swift",
+      "type": "video",
+      "author": null,
+      "published_date": "2021-06-09",
+      "why_relevant": "Swift 5.5 introduces structured concurrency. The session covers different kinds of concurrent tasks, how to create groups of tasks, and how to cancel tasks in progress.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2021/10134/"
+    },
+    {
+      "id": "src-18",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10133/",
+      "title": "Protect mutable state with Swift actors",
+      "type": "video",
+      "author": null,
+      "published_date": "2021-06-09",
+      "why_relevant": "Actors are a synchronization mechanism for shared mutable state where an actor has its own isolated state, and the only way to access that state is by going through the actor.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2021/10133/"
+    },
+    {
+      "id": "src-19",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10254/",
+      "title": "Swift concurrency: Behind the scenes",
+      "type": "video",
+      "author": null,
+      "published_date": "2021-06-10",
+      "why_relevant": "Dive into the details of Swift concurrency and discover how Swift provides greater safety from data races and thread explosion while simultaneously improving performance, exploring how Swift tasks differ from Grand Central Dispatch and how the new cooperative threading model works.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2021/10254/"
+    },
+    {
+      "id": "src-20",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10194/",
+      "title": "Swift concurrency: Update a sample app",
+      "type": "video",
+      "author": null,
+      "published_date": "2021-06-10",
+      "why_relevant": "Follow along as an existing sample app is updated with async/await, actors, and continuations.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2021/10194/"
+    },
+    {
+      "id": "src-21",
+      "url": "https://developer.apple.com/videos/play/wwdc2022/110351/",
+      "title": "Eliminate data races using Swift Concurrency",
+      "type": "video",
+      "author": null,
+      "published_date": "2022-06-08",
+      "why_relevant": "Explore one of the core concepts in Swift concurrency: isolation of tasks and actors.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2022/110351/"
+    },
+    {
+      "id": "src-22",
+      "url": "https://developer.apple.com/videos/play/wwdc2022/110350/",
+      "title": "Visualize and optimize Swift concurrency",
+      "type": "video",
+      "author": null,
+      "published_date": "2022-06-08",
+      "why_relevant": "Learn how you can optimize your app with the Swift Concurrency template in Instruments and discuss common performance issues and how to use Instruments to find and resolve these problems.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2022/110350/"
+    },
+    {
+      "id": "src-23",
+      "url": "https://developer.apple.com/videos/play/wwdc2023/10170/",
+      "title": "Beyond the basics of structured concurrency",
+      "type": "video",
+      "author": null,
+      "published_date": "2023-06-07",
+      "why_relevant": "Explore how structured concurrency can help your apps manage automatic task cancellation, task priority propagation, and useful task-local value patterns, and learn how to manage resources in your app with useful patterns and the latest task group APIs.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2023/10170/"
+    },
+    {
+      "id": "src-24",
+      "url": "https://developer.apple.com/videos/play/wwdc2024/10169/",
+      "title": "Migrate your app to Swift 6",
+      "type": "video",
+      "author": null,
+      "published_date": "2024-06-12",
+      "why_relevant": "The session demonstrates Swift 6 migration in action by updating an existing sample app, showing how to migrate incrementally module by module and how the compiler helps identify code at risk of data races.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2024/10169/"
+    },
+    {
+      "id": "src-25",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/268/",
+      "title": "Embracing Swift concurrency",
+      "type": "video",
+      "author": null,
+      "published_date": "2025-06-09",
+      "why_relevant": "Learn the core Swift concurrency concepts, as concurrency helps you improve app responsiveness and performance.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2025/268/"
+    },
+    {
+      "id": "src-26",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/270/",
+      "title": "Code-along: Elevate an app with Swift concurrency",
+      "type": "video",
+      "author": null,
+      "published_date": "2025-06-09",
+      "why_relevant": "Optimize your app's user experience with Swift concurrency by updating an existing sample app, starting with a main-actor app and then gradually introducing asynchronous code as needed.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2025/270/"
+    },
+    {
+      "id": "src-27",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/266/",
+      "title": "Explore concurrency in SwiftUI",
+      "type": "video",
+      "author": null,
+      "published_date": "2025-06-09",
+      "why_relevant": "Discover how SwiftUI leverages Swift concurrency to build safe and responsive apps, exploring how SwiftUI uses the main actor by default and offloads work to other actors, and learn how to interpret concurrency annotations and manage async tasks with SwiftUI's event loop.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2025/266/"
+    },
+    {
+      "id": "src-28",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/245/",
+      "title": "What's new in Swift",
+      "type": "video",
+      "author": null,
+      "published_date": "2025-06-09",
+      "why_relevant": "Updates to concurrency make asynchronous and concurrent code easier to write correctly; covers Swift 6.2 approachable concurrency feature flags and new language features.",
+      "requires_auth": false,
+      "transcript_url": "https://developer.apple.com/videos/play/wwdc2025/245/"
+    },
+    {
+      "id": "src-29",
+      "url": "https://www.youtube.com/watch?v=eqeDPIK2Msc",
+      "title": "How To Approach Approachable Concurrency - Matt Massicotte",
+      "type": "video",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Recorded at ServerSide.swift conference in London in 2025; covers approachable concurrency in Swift 6.2.",
+      "requires_auth": false,
+      "transcript_url": null
+    },
+    {
+      "id": "src-30",
+      "url": "https://www.youtube.com/watch?v=yyEWFcHRykA",
+      "title": "Swift Connection 2025 - Matt Massicotte - How to Build Approachable Concurrency",
+      "type": "video",
+      "author": "Matt Massicotte",
+      "published_date": null,
+      "why_relevant": "Swift Connection 2025 conference talk on building approachable concurrency in Swift 6.2.",
+      "requires_auth": false,
+      "transcript_url": null
+    }
+  ]
+}

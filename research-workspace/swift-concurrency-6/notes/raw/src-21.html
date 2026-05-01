@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?51172657083" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?54232608030" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?54232608030" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?45232608030"></script>
+<script src="/assets/scripts/settings.js?45232608030"></script>
+<script src="/assets/scripts/language-locales.js?45232608030"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?45232608030"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?45232608030"></script>
+
+<script async src="/assets/scripts/retinate.js?45232608030"></script>
+<script src="/assets/scripts/global-logout.js?45232608030"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?27232621120"></script>
+<link rel="stylesheet" href="https://sf-saas.cdn-apple.com/2.4.0-beta.0/animations/all.css" type="text/css" />
+
+
+
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Eliminate data races using Swift Concurrency - WWDC22 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Eliminate data races using Swift Concurrency - WWDC22 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Join us as we explore one of the core concepts in Swift concurrency: isolation of tasks and actors. We'll take you through Swift's...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2022/110351/" />
+	<meta property="og:title" content="Eliminate data races using Swift Concurrency - WWDC22 - Videos - Apple Developer" />
+	<meta property="og:description" content="Join us as we explore one of the core concepts in Swift concurrency: isolation of tasks and actors. We'll take you through Swift's..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2022/110351/3/2B82DC62-6057-4460-93F4-B99CF7073221/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2022/110351/3/2B82DC62-6057-4460-93F4-B99CF7073221/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/124/6705/6705_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2022-06-08">
+	<meta itemprop="uploadDate" content="2022-06-08">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2022/110351/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2022/110351/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2022/110351/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2022/110351/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2022/110351/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2022/110351/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2022/110351/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2022/110351/" />
+
+</head>
+<body class="view-play " >
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?54232608030" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?03162626057"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?48212635068" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?01172638057"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/124/6705/6705_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2022/110351/3/2B82DC62-6057-4460-93F4-B99CF7073221/cmaf.m3u8" data-id="wwdc2022-110351" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/124/6705/6705_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/124/6705/6705_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab" data-supplement-id="details" data-language-code="en" data-video-id="wwdc2022-110351" ><a href="#"><span class="smaller">About</span></a></li>
+						
+						
+												<li class="tab" data-supplement-id="transcript" data-language-code="en" data-video-id="wwdc2022-110351"><a href="#"><span class="smaller">Transcript</span></a></li>
+																		<li class="tab" data-supplement-id="sample-code" data-language-code="en" data-video-id="wwdc2022-110351"><a href="#"><span class="smaller">Code</span></a></li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+														<h1>Eliminate data races using Swift Concurrency</h1>
+							</div>
+
+							<p>Join us as we explore one of the core concepts in Swift concurrency: isolation of tasks and actors. We'll take you through Swift's approach to eliminating data races and its effect on app architecture. We'll also discuss the importance of atomicity in your code, share the nuances of Sendable checking to maintain isolation, and revisit assumptions about ordering work in a concurrent system.</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/Swift/concurrency" target="_blank">Concurrency</a></li>
+																																							<li class="guide"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank">The Swift Programming Language: Concurrency</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2022/110351/3/2B82DC62-6057-4460-93F4-B99CF7073221/downloads/wwdc2022-110351_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2022/110351/3/2B82DC62-6057-4460-93F4-B99CF7073221/downloads/wwdc2022-110351_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC22</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110356">Meet distributed actors in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110350">Visualize and optimize Swift concurrency</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110354">What's new in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/10068">What's new in UIKit</a>
+										</li>
+																	</ul>
+														<h4>WWDC21</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10019">Discover concurrency in SwiftUI</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10134">Explore structured concurrency in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10132">Meet async/await in Swift</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10133">Protect mutable state with Swift actors</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10254">Swift concurrency: Behind the scenes</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10194">Swift concurrency: Update a sample app</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10095">Use async/await with URLSession</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2022/110351/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="0.0">♪ Mellow instrumental hip-hop music ♪ </span></span><span class="sentence"><span data-start="3.0">♪ </span></span><span class="sentence"><span data-start="9.0">Hello.</p><p></span></span><span class="sentence"><span data-start="10.0">I'm Doug from the Swift team, and I'm here to talk about </span></span><span class="sentence"><span data-start="13.0">Swift Concurrency's approach to eliminating data races.</p><p></span></span><span class="sentence"><span data-start="17.0">We introduced Swift Concurrency as a set of language features </span></span><span class="sentence"><span data-start="20.0">that make it easier to write concurrent programs.</p><p></span></span><span class="sentence"><span data-start="23.0">For the mechanics of these individual language features, </span></span><span class="sentence"><span data-start="27.0">we refer you to the 2021 WWDC talks covering each of them.</p><p></span></span><span class="sentence"><span data-start="32.0">This talk takes a different, </span></span><span class="sentence"><span data-start="33.0">more holistic view of Swift Concurrency </span></span><span class="sentence"><span data-start="36.0">as a way of structuring your program to make </span></span><span class="sentence"><span data-start="38.0">efficient use of concurrency without introducing data races.</p><p></span></span><span class="sentence"><span data-start="42.0">But to do so, we need a great analogy, </span></span><span class="sentence"><span data-start="45.0">so we invite you to sail with us on the high seas of concurrency.</p><p></span></span><span class="sentence"><span data-start="50.0">The sea of concurrency is unpredictable, </span></span><span class="sentence"><span data-start="53.0">with many things going on at once, </span></span><span class="sentence"><span data-start="55.0">but with you at the helm and Swift helping you navigate </span></span><span class="sentence"><span data-start="58.0">the waters, it can produce amazing things.</p><p></span></span><span class="sentence"><span data-start="61.0">Let's dive in! </span></span><span class="sentence"><span data-start="62.0">We'll start by talking about isolation, </span></span><span class="sentence"><span data-start="65.0">which is one of the key ideas of Swift's concurrency model, </span></span><span class="sentence"><span data-start="69.0">ensuring that data is not shared in a manner </span></span><span class="sentence"><span data-start="71.0">that can introduce data races.</p><p></span></span><span class="sentence"><span data-start="74.0">Let's start with task isolation.</p><p></span></span><span class="sentence"><span data-start="77.0">In our sea of concurrency, tasks are represented by boats.</p><p></span></span><span class="sentence"><span data-start="82.0">Boats are our main workers -- they have a job to do, </span></span><span class="sentence"><span data-start="85.0">which they perform sequentially from start to finish.</p><p></span></span><span class="sentence"><span data-start="89.0">They are asynchronous, and their work can be suspended </span></span><span class="sentence"><span data-start="92.0">any number of times at "await" operations in the code.</p><p></span></span><span class="sentence"><span data-start="97.0">Finally, they are self-contained: </span></span><span class="sentence"><span data-start="100.0">each task has its own resources, so it can operate by itself, </span></span><span class="sentence"><span data-start="104.0">independently of all of the other boats in the sea.</p><p></span></span><span class="sentence"><span data-start="108.0">If our boats are completely independent, </span></span><span class="sentence"><span data-start="111.0">we have concurrency without data races, </span></span><span class="sentence"><span data-start="114.0">but it's not very useful without some way to communicate.</p><p></span></span><span class="sentence"><span data-start="119.0">Let's add some communication! </span></span><span class="sentence"><span data-start="121.0">For example, one boat might have </span></span><span class="sentence"><span data-start="123.0">a pineapple that it wants to share with another boat.</p><p></span></span><span class="sentence"><span data-start="127.0">So the boats meet on the open sea, </span></span><span class="sentence"><span data-start="129.0">and we transfer the pineapple from one boat to the other.</p><p></span></span><span class="sentence"><span data-start="133.0">Now, this is where the physical analogy </span></span><span class="sentence"><span data-start="135.0">breaks down a little bit, because this pineapple </span></span><span class="sentence"><span data-start="138.0">is not a physical item that moves from one boat to the next.</p><p></span></span><span class="sentence"><span data-start="142.0">It's data, and in Swift we have a couple of different ways </span></span><span class="sentence"><span data-start="145.0">we could represent that data.</p><p></span></span><span class="sentence"><span data-start="149.0">How do we define our pineapple type? </span></span><span class="sentence"><span data-start="151.0">We like value types in Swift, so let's make the pineapple </span></span><span class="sentence"><span data-start="154.0">a struct that's defined by its weight and ripeness.</p><p></span></span><span class="sentence"><span data-start="159.0">Let's see how this works.</p><p></span></span><span class="sentence"><span data-start="161.0">When the boats meet on the open sea, </span></span><span class="sentence"><span data-start="163.0">we're really passing a copy of the pineapple instance </span></span><span class="sentence"><span data-start="166.0">from one boat to the next, </span></span><span class="sentence"><span data-start="168.0">and each boat goes away with its own copy.</p><p></span></span><span class="sentence"><span data-start="172.0">If you were to mutate the copies, </span></span><span class="sentence"><span data-start="175.0">such as by calling the slice() and ripen() methods, </span></span><span class="sentence"><span data-start="178.0">it won't have any effect on the other one.</p><p></span></span><span class="sentence"><span data-start="181.0">Swift has always preferred value types </span></span><span class="sentence"><span data-start="183.0">for exactly this reason -- </span></span><span class="sentence"><span data-start="185.0">mutations have only local effects.</p><p></span></span><span class="sentence"><span data-start="189.0">That principle helps value types maintain isolation.</p><p></span></span><span class="sentence"><span data-start="194.0">Now, let's extend our data model a bit and add chickens! </span></span><span class="sentence"><span data-start="198.0">Unlike pineapples, which are pretty much </span></span><span class="sentence"><span data-start="200.0">only good for eating, chickens are beautiful creatures </span></span><span class="sentence"><span data-start="203.0">with their own unique personalities.</p><p></span></span><span class="sentence"><span data-start="206.0">So, we're going to model them with a class, like this.</p><p></span></span><span class="sentence"><span data-start="210.0">Let's have our intrepid seafarers exchange a chicken.</p><p></span></span><span class="sentence"><span data-start="214.0">When our boats meet, we share the chicken, </span></span><span class="sentence"><span data-start="217.0">except that copying a reference type like chicken </span></span><span class="sentence"><span data-start="220.0">doesn't give you another full copy of the chicken, </span></span><span class="sentence"><span data-start="223.0">it gives you a reference to that specific object.</p><p></span></span><span class="sentence"><span data-start="227.0">So once our boats have gone their separate ways, </span></span><span class="sentence"><span data-start="229.0">we can see that we have a problem: </span></span><span class="sentence"><span data-start="232.0">both boats are doing their work concurrently, </span></span><span class="sentence"><span data-start="235.0">but they are not independent </span></span><span class="sentence"><span data-start="237.0">because they both reference the same chicken object.</p><p></span></span><span class="sentence"><span data-start="240.0">That shared mutable data is prone to data races, </span></span><span class="sentence"><span data-start="244.0">such as when one boat is trying to feed the chicken </span></span><span class="sentence"><span data-start="246.0">and the other wants to play with it, </span></span><span class="sentence"><span data-start="248.0">leading to one very confused chicken.</p><p></span></span><span class="sentence"><span data-start="252.0">We need a way to know that it was safe to share pineapples </span></span><span class="sentence"><span data-start="255.0">amongst boats, but not chickens.</p><p></span></span><span class="sentence"><span data-start="258.0">And then we need some checking in place in the Swift compiler </span></span><span class="sentence"><span data-start="261.0">to ensure that chickens aren't accidentally passed </span></span><span class="sentence"><span data-start="264.0">from one boat to another.</p><p></span></span><span class="sentence"><span data-start="267.0">Swift protocols are a great way of categorizing types </span></span><span class="sentence"><span data-start="270.0">so you can reason about their behavior.</p><p></span></span><span class="sentence"><span data-start="273.0">The Sendable protocol is used to describe types </span></span><span class="sentence"><span data-start="276.0">that can safely be shared across different isolation domains, </span></span><span class="sentence"><span data-start="280.0">without creating data races.</p><p></span></span><span class="sentence"><span data-start="283.0">A type can be made Sendable by writing a conformance.</p><p></span></span><span class="sentence"><span data-start="287.0">The Pineapple struct conforms to Sendable </span></span><span class="sentence"><span data-start="289.0">because it's a value type, but the Chicken class cannot </span></span><span class="sentence"><span data-start="293.0">because it's an unsynchronized reference type.</p><p></span></span><span class="sentence"><span data-start="298.0">Modeling Sendable as a protocol allows us to describe </span></span><span class="sentence"><span data-start="301.0">the places where data is going to be shared </span></span><span class="sentence"><span data-start="303.0">across isolation domains.</p><p></span></span><span class="sentence"><span data-start="306.0">For example, when a task returns a value, </span></span><span class="sentence"><span data-start="309.0">this value is provided to any of the tasks </span></span><span class="sentence"><span data-start="312.0">that are waiting for that value.</p><p></span></span><span class="sentence"><span data-start="315.0">Here, we are trying to return a Chicken from our Task, </span></span><span class="sentence"><span data-start="318.0">and we get an error stating that this is unsafe </span></span><span class="sentence"><span data-start="321.0">because Chicken is not Sendable.</p><p></span></span><span class="sentence"><span data-start="325.0">The actual Sendable constraint comes from the definition </span></span><span class="sentence"><span data-start="328.0">of the Task struct itself, which specifies that </span></span><span class="sentence"><span data-start="331.0">the result type of a Task, called Success, </span></span><span class="sentence"><span data-start="335.0">must conform to the Sendable protocol.</p><p></span></span><span class="sentence"><span data-start="337.0">You should use Sendable constraints </span></span><span class="sentence"><span data-start="339.0">where you have generic parameters whose values </span></span><span class="sentence"><span data-start="341.0">will be passed across different isolation domains.</p><p></span></span><span class="sentence"><span data-start="345.0">Now, let's revisit the idea of sharing data among boats.</p><p></span></span><span class="sentence"><span data-start="350.0">When two boats meet on the high seas and want to share data, </span></span><span class="sentence"><span data-start="354.0">we need someone to consistently check all of the goods </span></span><span class="sentence"><span data-start="357.0">to make sure they're safe to share.</p><p></span></span><span class="sentence"><span data-start="360.0">That's the role of our friendly customs inspector -- </span></span><span class="sentence"><span data-start="362.0">played here by the Swift compiler -- </span></span><span class="sentence"><span data-start="365.0">to make sure that only Sendable types are exchanged.</p><p></span></span><span class="sentence"><span data-start="369.0">The pineapple is fine and can be exchanged freely, </span></span><span class="sentence"><span data-start="372.0">because it's Sendable.</p><p></span></span><span class="sentence"><span data-start="374.0">However, the chicken cannot be exchanged, </span></span><span class="sentence"><span data-start="376.0">and our friendly customs inspector will prevent us </span></span><span class="sentence"><span data-start="379.0">from making that mistake.</p><p></span></span><span class="sentence"><span data-start="383.0">The compiler is involved in checking Sendable correctness </span></span><span class="sentence"><span data-start="385.0">at many different points.</p><p></span></span><span class="sentence"><span data-start="388.0">Sendable types must be correct by construction, </span></span><span class="sentence"><span data-start="391.0">and cannot allow any shared data to be smuggled through them.</p><p></span></span><span class="sentence"><span data-start="395.0">Enums and structs generally define value types, </span></span><span class="sentence"><span data-start="399.0">which copy all of their instance data along with them </span></span><span class="sentence"><span data-start="401.0">to produce independent values.</p><p></span></span><span class="sentence"><span data-start="404.0">Therefore, they can be Sendable </span></span><span class="sentence"><span data-start="406.0">so long as all of their instance data is also Sendable.</p><p></span></span><span class="sentence"><span data-start="411.0">Sendable can be propagated through collections </span></span><span class="sentence"><span data-start="414.0">and other generic types using conditional conformance.</p><p></span></span><span class="sentence"><span data-start="417.0">An array of Sendable types is Sendable, </span></span><span class="sentence"><span data-start="420.0">so a Crate full of pineapples is also Sendable.</p><p></span></span><span class="sentence"><span data-start="424.0">All of these Sendable conformances can even be </span></span><span class="sentence"><span data-start="427.0">inferred by the Swift compiler for non-public types, </span></span><span class="sentence"><span data-start="430.0">so Ripeness, Pineapple, and Crate </span></span><span class="sentence"><span data-start="432.0">are all implicitly Sendable.</p><p></span></span><span class="sentence"><span data-start="435.0">But let's say we create a coop to house our flock of chickens.</p><p></span></span><span class="sentence"><span data-start="439.0">This type cannot be marked as Sendable, </span></span><span class="sentence"><span data-start="442.0">because it contains non-Sendable state: </span></span><span class="sentence"><span data-start="444.0">Chicken isn't Sendable, so the array of chickens </span></span><span class="sentence"><span data-start="447.0">isn't Sendable.</p><p></span></span><span class="sentence"><span data-start="449.0">We'll get an error message from our compiler to indicate </span></span><span class="sentence"><span data-start="451.0">that this type cannot safely be shared.</p><p></span></span><span class="sentence"><span data-start="455.0">Classes are reference types, so they can only be </span></span><span class="sentence"><span data-start="458.0">made Sendable under very narrow circumstances, </span></span><span class="sentence"><span data-start="462.0">such as when a final class only has immutable storage.</p><p></span></span><span class="sentence"><span data-start="466.0">Our attempt to make the Chicken class Sendable </span></span><span class="sentence"><span data-start="468.0">will produce an error because it contains mutable state.</p><p></span></span><span class="sentence"><span data-start="473.0">Now, it is possible to implement reference types </span></span><span class="sentence"><span data-start="475.0">that do their own internal synchronization, for example, </span></span><span class="sentence"><span data-start="479.0">by using a lock consistently.</p><p></span></span><span class="sentence"><span data-start="481.0">These types are conceptually Sendable, </span></span><span class="sentence"><span data-start="484.0">but there is no way for Swift to reason about that.</p><p></span></span><span class="sentence"><span data-start="487.0">Use unchecked Sendable to disable the compiler's checking.</p><p></span></span><span class="sentence"><span data-start="492.0">Be careful with this, because smuggling mutable state </span></span><span class="sentence"><span data-start="494.0">through @unchecked Sendable </span></span><span class="sentence"><span data-start="496.0">undermines the data race safety guarantees Swift is providing.</p><p></span></span><span class="sentence"><span data-start="501.0">Task creation involves executing a closure in a new, </span></span><span class="sentence"><span data-start="505.0">independent task, like sending off a rowboat from your boat.</p><p></span></span><span class="sentence"><span data-start="510.0">When we do this, we can capture values from the original task </span></span><span class="sentence"><span data-start="513.0">and pass them into the new task, </span></span><span class="sentence"><span data-start="516.0">so we need Sendable checking </span></span><span class="sentence"><span data-start="518.0">to ensure we don't introduce data races.</p><p></span></span><span class="sentence"><span data-start="521.0">If we do try to share a non-Sendable type </span></span><span class="sentence"><span data-start="524.0">across this boundary, the Swift compiler has us covered, </span></span><span class="sentence"><span data-start="527.0">producing an error message like this one.</p><p></span></span><span class="sentence"><span data-start="531.0">This isn't magic for task creation.</p><p></span></span><span class="sentence"><span data-start="533.0">The closure is being inferred to be a Sendable closure, </span></span><span class="sentence"><span data-start="537.0">which could have been written explicitly with At-Sendable.</p><p></span></span><span class="sentence"><span data-start="541.0">Sendable closures are values of Sendable function type.</p><p></span></span><span class="sentence"><span data-start="547.0">At-Sendable can be written on a function type to indicate </span></span><span class="sentence"><span data-start="550.0">that the function type conforms to the Sendable protocol.</p><p></span></span><span class="sentence"><span data-start="553.0">That implies that values of that function type </span></span><span class="sentence"><span data-start="556.0">can be passed to other isolation domains and called there </span></span><span class="sentence"><span data-start="559.0">without introducing data races on their captured state.</p><p></span></span><span class="sentence"><span data-start="563.0">Normally, function types cannot conform to protocols, </span></span><span class="sentence"><span data-start="566.0">but Sendable is special because the compiler validates </span></span><span class="sentence"><span data-start="569.0">the semantic requirements for it.</p><p></span></span><span class="sentence"><span data-start="571.0">There is similar support for tuples of Sendable types </span></span><span class="sentence"><span data-start="574.0">conforming to the Sendable protocol, </span></span><span class="sentence"><span data-start="576.0">which allows Sendable to be used </span></span><span class="sentence"><span data-start="578.0">throughout the entire language.</p><p></span></span><span class="sentence"><span data-start="581.0">The system we've described has many concurrently executing </span></span><span class="sentence"><span data-start="584.0">tasks that are isolated from each other.</p><p></span></span><span class="sentence"><span data-start="588.0">The Sendable protocol describes types </span></span><span class="sentence"><span data-start="590.0">that can be safely shared among tasks, </span></span><span class="sentence"><span data-start="592.0">and the Swift compiler checks Sendable conformances </span></span><span class="sentence"><span data-start="595.0">at every level to maintain isolation of the tasks.</p><p></span></span><span class="sentence"><span data-start="599.0">However, without any notion of shared mutable data anywhere, </span></span><span class="sentence"><span data-start="603.0">it's hard for the tasks </span></span><span class="sentence"><span data-start="604.0">to coordinate in a meaningful manner.</p><p></span></span><span class="sentence"><span data-start="607.0">So we need some way to share data amongst our tasks </span></span><span class="sentence"><span data-start="610.0">that doesn't re-introduce data races.</p><p></span></span><span class="sentence"><span data-start="613.0">This is where actors come in.</p><p></span></span><span class="sentence"><span data-start="616.0">Actors provide a way to isolate state </span></span><span class="sentence"><span data-start="619.0">that can be accessed by different tasks, </span></span><span class="sentence"><span data-start="621.0">but in a coordinated manner that eliminates data races.</p><p></span></span><span class="sentence"><span data-start="626.0">Actors are the islands in our sea of concurrency.</p><p></span></span><span class="sentence"><span data-start="630.0">Like boats, each island is self-contained, </span></span><span class="sentence"><span data-start="633.0">with its own state that is isolated </span></span><span class="sentence"><span data-start="636.0">from everything else in the sea.</p><p></span></span><span class="sentence"><span data-start="638.0">To access that state, your code needs to be running </span></span><span class="sentence"><span data-start="641.0">on the island.</p><p></span></span><span class="sentence"><span data-start="643.0">For example, the advanceTime method </span></span><span class="sentence"><span data-start="645.0">is isolated to this island.</p><p></span></span><span class="sentence"><span data-start="647.0">It lives on the island and has access </span></span><span class="sentence"><span data-start="649.0">to all of the island's state.</p><p></span></span><span class="sentence"><span data-start="651.0">To actually run code on an island, you need a boat.</p><p></span></span><span class="sentence"><span data-start="656.0">A boat can visit the island to run code on the island, </span></span><span class="sentence"><span data-start="659.0">at which point it has access to that state.</p><p></span></span><span class="sentence"><span data-start="662.0">Only one boat can visit the island to run code at a time, </span></span><span class="sentence"><span data-start="667.0">which ensures that there is no concurrent access </span></span><span class="sentence"><span data-start="669.0">to the island's state.</p><p></span></span><span class="sentence"><span data-start="671.0">If other boats show up, they must await their turn </span></span><span class="sentence"><span data-start="674.0">to visit the island.</p><p></span></span><span class="sentence"><span data-start="676.0">And because it might be a long time before a given boat </span></span><span class="sentence"><span data-start="679.0">gets a chance to visit the island, entering into an actor </span></span><span class="sentence"><span data-start="682.0">is a potential suspension point marked by the “await” keyword.</p><p></span></span><span class="sentence"><span data-start="687.0">Once the island frees up -- again, at a suspension point -- </span></span><span class="sentence"><span data-start="690.0">another boat can visit.</p><p></span></span><span class="sentence"><span data-start="694.0">Just like with two boats meeting on the open sea, </span></span><span class="sentence"><span data-start="696.0">interactions between a boat and an island need to maintain </span></span><span class="sentence"><span data-start="700.0">isolation of both, by making sure </span></span><span class="sentence"><span data-start="703.0">that non-Sendable types don't pass between the two.</p><p></span></span><span class="sentence"><span data-start="707.0">For example, perhaps we try to add a chicken from our boat </span></span><span class="sentence"><span data-start="710.0">to the flock on the island.</p><p></span></span><span class="sentence"><span data-start="712.0">This would create two references to the same chicken object </span></span><span class="sentence"><span data-start="715.0">from different isolation domains, </span></span><span class="sentence"><span data-start="717.0">so the Swift compiler rejects it.</p><p></span></span><span class="sentence"><span data-start="720.0">Similarly, if we try to adopt a pet chicken from the island </span></span><span class="sentence"><span data-start="723.0">and take it away on our boat, Sendable checking ensures </span></span><span class="sentence"><span data-start="726.0">that we cannot create this data race.</p><p></span></span><span class="sentence"><span data-start="731.0">Actors are reference types, but unlike classes, they isolate </span></span><span class="sentence"><span data-start="735.0">all of their properties and code to prevent concurrent access.</p><p></span></span><span class="sentence"><span data-start="739.0">Therefore, having a reference to an actor </span></span><span class="sentence"><span data-start="741.0">from a different isolation domain is safe.</p><p></span></span><span class="sentence"><span data-start="745.0">It's like having a map to an island: </span></span><span class="sentence"><span data-start="748.0">you can use the map to go visit the island, </span></span><span class="sentence"><span data-start="750.0">but you still need to go through the docking procedure </span></span><span class="sentence"><span data-start="752.0">to access its state.</p><p></span></span><span class="sentence"><span data-start="754.0">Therefore, all actor types are implicitly Sendable.</p><p></span></span><span class="sentence"><span data-start="760.0">You might be wondering how to know </span></span><span class="sentence"><span data-start="762.0">what code is isolated to the actor and what code isn't.</p><p></span></span><span class="sentence"><span data-start="766.0">Actor isolation is determined by the context you're in.</p><p></span></span><span class="sentence"><span data-start="770.0">The instance properties of an actor </span></span><span class="sentence"><span data-start="772.0">are isolated to that actor.</p><p></span></span><span class="sentence"><span data-start="774.0">Instance methods on the actor or an extension of the actor </span></span><span class="sentence"><span data-start="778.0">are also isolated by default, like this advanceTime method.</p><p></span></span><span class="sentence"><span data-start="783.0">Closures that are not Sendable, such as the closure passed </span></span><span class="sentence"><span data-start="786.0">to the reduce algorithm, stay on the actor and are </span></span><span class="sentence"><span data-start="789.0">actor-isolated when they are in an actor-isolated context.</p><p></span></span><span class="sentence"><span data-start="794.0">The task initializer also inherits actor isolation </span></span><span class="sentence"><span data-start="797.0">from its context, so the created task will be </span></span><span class="sentence"><span data-start="800.0">scheduled on the same actor as it was initiated from.</p><p></span></span><span class="sentence"><span data-start="803.0">Here, that grants access to the flock.</p><p></span></span><span class="sentence"><span data-start="807.0">On the other hand, a detached task </span></span><span class="sentence"><span data-start="809.0">does not inherit actor isolation from its context, </span></span><span class="sentence"><span data-start="813.0">because it is completely independent of the context </span></span><span class="sentence"><span data-start="815.0">where it was created.</p><p></span></span><span class="sentence"><span data-start="817.0">We can see that the code in the closure here </span></span><span class="sentence"><span data-start="818.0">is considered to be outside the actor because it needs </span></span><span class="sentence"><span data-start="822.0">to use “await” to refer to the isolated “food” property.</p><p></span></span><span class="sentence"><span data-start="826.0">We have a term for this closure: it's non-isolated code.</p><p></span></span><span class="sentence"><span data-start="832.0">No-isolated code is code </span></span><span class="sentence"><span data-start="833.0">that does not run on any actor at all.</p><p></span></span><span class="sentence"><span data-start="836.0">You can explicitly make a function that's within </span></span><span class="sentence"><span data-start="838.0">an actor non-isolated by using the non-isolated keyword, </span></span><span class="sentence"><span data-start="842.0">putting it outside of the actor.</p><p></span></span><span class="sentence"><span data-start="845.0">Just like what happened implicitly with the closure used </span></span><span class="sentence"><span data-start="847.0">for the detached task.</p><p></span></span><span class="sentence"><span data-start="850.0">That means if we want to read some of the state </span></span><span class="sentence"><span data-start="852.0">that's isolated to the actor, we'll need to use “await” </span></span><span class="sentence"><span data-start="856.0">to visit the island and grab a copy of the state we need.</p><p></span></span><span class="sentence"><span data-start="860.0">Non-isolated async code </span></span><span class="sentence"><span data-start="862.0">always runs on the global cooperative pool.</p><p></span></span><span class="sentence"><span data-start="866.0">Think of it as only running when a boat is out on the open sea, </span></span><span class="sentence"><span data-start="869.0">so you have to leave the island you're visiting to do the work.</p><p></span></span><span class="sentence"><span data-start="873.0">That means checking to ensure </span></span><span class="sentence"><span data-start="875.0">that you aren't taking any non-Sendable data with you! </span></span><span class="sentence"><span data-start="879.0">Here, the compiler detects the potential data race, </span></span><span class="sentence"><span data-start="882.0">where an instance of the non-Sendable Chicken </span></span><span class="sentence"><span data-start="884.0">is trying to leave the island.</p><p></span></span><span class="sentence"><span data-start="887.0">Let's consider one more case of non-isolated code.</p><p></span></span><span class="sentence"><span data-start="892.0">The “greet” operation is non-isolated, synchronous code.</p><p></span></span><span class="sentence"><span data-start="896.0">It knows nothing about boats or islands </span></span><span class="sentence"><span data-start="898.0">or concurrency in general.</p><p></span></span><span class="sentence"><span data-start="900.0">And here, we're calling it </span></span><span class="sentence"><span data-start="901.0">from the actor-isolated greetOne function, </span></span><span class="sentence"><span data-start="904.0">and that's okay! </span></span><span class="sentence"><span data-start="905.0">This synchronous code, </span></span><span class="sentence"><span data-start="907.0">when called from the island, will stay on the island, </span></span><span class="sentence"><span data-start="910.0">so it's free to operate on the chicken from the flock.</p><p></span></span><span class="sentence"><span data-start="914.0">If instead we had a non-isolated async operation </span></span><span class="sentence"><span data-start="917.0">that calls “greet,” </span></span><span class="sentence"><span data-start="918.0">then “greet” will run there, on a boat, in the open sea.</p><p></span></span><span class="sentence"><span data-start="923.0">Most Swift code is like this: </span></span><span class="sentence"><span data-start="925.0">synchronous, non-isolated to any actor, </span></span><span class="sentence"><span data-start="927.0">and only operates on the parameters it's been given, </span></span><span class="sentence"><span data-start="930.0">so it stays in the isolation domain where it is called.</p><p></span></span><span class="sentence"><span data-start="935.0">Actors hold state that is isolated </span></span><span class="sentence"><span data-start="937.0">from the rest of the program.</p><p></span></span><span class="sentence"><span data-start="940.0">Only one task can run on an actor at a time, </span></span><span class="sentence"><span data-start="943.0">so there is no concurrent access to that state.</p><p></span></span><span class="sentence"><span data-start="947.0">Sendable checking applies any time </span></span><span class="sentence"><span data-start="949.0">a task enters or exits an actor to ensure </span></span><span class="sentence"><span data-start="952.0">that no unsynchronized mutable state escapes.</p><p></span></span><span class="sentence"><span data-start="956.0">Altogether, this makes actors one of the building blocks </span></span><span class="sentence"><span data-start="959.0">for a concurrent program in Swift.</p><p></span></span><span class="sentence"><span data-start="964.0">There's another special actor we often talk about </span></span><span class="sentence"><span data-start="966.0">called the main actor.</p><p></span></span><span class="sentence"><span data-start="969.0">Think of the main actor as a big island </span></span><span class="sentence"><span data-start="971.0">in the middle of the sea.</p><p></span></span><span class="sentence"><span data-start="973.0">It represents the main thread, where all of the drawing </span></span><span class="sentence"><span data-start="976.0">and interaction for your user interface occurs.</p><p></span></span><span class="sentence"><span data-start="979.0">So if you want to draw something, </span></span><span class="sentence"><span data-start="980.0">you need to run the code on the main actor's island.</p><p></span></span><span class="sentence"><span data-start="984.0">It's so important for your UI, </span></span><span class="sentence"><span data-start="986.0">that maybe we should even call it the “U-I-land." </span></span><span class="sentence"><span data-start="992.0">When we say that the main actor is “big,” </span></span><span class="sentence"><span data-start="994.0">what we mean is that it contains a lot of state </span></span><span class="sentence"><span data-start="997.0">related to the program's user interface.</p><p></span></span><span class="sentence"><span data-start="999.0">There's a lot of code, </span></span><span class="sentence"><span data-start="1000.0">both in the UI frameworks and in your apps, </span></span><span class="sentence"><span data-start="1003.0">that needs to run on it.</p><p></span></span><span class="sentence"><span data-start="1005.0">However, it's still an actor, </span></span><span class="sentence"><span data-start="1007.0">so it only runs one job at a time.</p><p></span></span><span class="sentence"><span data-start="1011.0">So you have to be careful not to put too much </span></span><span class="sentence"><span data-start="1013.0">or long-running work on the main actor, </span></span><span class="sentence"><span data-start="1015.0">because it can make your UI unresponsive.</p><p></span></span><span class="sentence"><span data-start="1020.0">Isolation to the main actor </span></span><span class="sentence"><span data-start="1021.0">is expressed with the MainActor attribute.</p><p></span></span><span class="sentence"><span data-start="1024.0">This attribute can be applied to a function or closure </span></span><span class="sentence"><span data-start="1027.0">to indicate that the code must run on the main actor.</p><p></span></span><span class="sentence"><span data-start="1032.0">Then, we say that this code is isolated to the main actor.</p><p></span></span><span class="sentence"><span data-start="1036.0">The Swift compiler will guarantee </span></span><span class="sentence"><span data-start="1038.0">that main-actor-isolated code will only be executed </span></span><span class="sentence"><span data-start="1041.0">on the main thread, using the same mechanism </span></span><span class="sentence"><span data-start="1044.0">that ensures mutually exclusive access to other actors.</p><p></span></span><span class="sentence"><span data-start="1048.0">If one calls updateView </span></span><span class="sentence"><span data-start="1049.0">from a context that isn't isolated to the main actor, </span></span><span class="sentence"><span data-start="1052.0">it will need to introduce an “await” </span></span><span class="sentence"><span data-start="1054.0">to account for the switch over to the main actor.</p><p></span></span><span class="sentence"><span data-start="1059.0">The main actor attribute can also be applied to types, </span></span><span class="sentence"><span data-start="1062.0">in which case the instances of those types </span></span><span class="sentence"><span data-start="1065.0">will be isolated to the main actor.</p><p></span></span><span class="sentence"><span data-start="1067.0">Again, this is just like any other actor -- </span></span><span class="sentence"><span data-start="1070.0">the properties are only accessible </span></span><span class="sentence"><span data-start="1072.0">while on the main actor, and the methods are isolated </span></span><span class="sentence"><span data-start="1075.0">to the main actor unless they explicitly opt out.</p><p></span></span><span class="sentence"><span data-start="1078.0">Like normal actors, </span></span><span class="sentence"><span data-start="1079.0">references to main-actor classes are themselves Sendable, </span></span><span class="sentence"><span data-start="1083.0">because their data is isolated.</p><p></span></span><span class="sentence"><span data-start="1087.0">This makes the main actor annotation suitable </span></span><span class="sentence"><span data-start="1089.0">for your UI views and view controllers, </span></span><span class="sentence"><span data-start="1092.0">which are necessarily tied to the main thread </span></span><span class="sentence"><span data-start="1094.0">by the frameworks themselves.</p><p></span></span><span class="sentence"><span data-start="1096.0">You can share a reference to your view controller </span></span><span class="sentence"><span data-start="1098.0">with other tasks and actors in your program, </span></span><span class="sentence"><span data-start="1101.0">and they can asynchronously call back into the view controller </span></span><span class="sentence"><span data-start="1104.0">to post results.</p><p></span></span><span class="sentence"><span data-start="1106.0">This has a direct effect on your app's architecture.</p><p></span></span><span class="sentence"><span data-start="1110.0">In your app, </span></span><span class="sentence"><span data-start="1111.0">your views and view controllers will be on the main actor.</p><p></span></span><span class="sentence"><span data-start="1115.0">Other program logic should be separated from that main actor, </span></span><span class="sentence"><span data-start="1119.0">using other actors to safely model shared state </span></span><span class="sentence"><span data-start="1122.0">and tasks to describe independent work.</p><p></span></span><span class="sentence"><span data-start="1125.0">And those tasks can shuttle between the main actor </span></span><span class="sentence"><span data-start="1128.0">and other actors as necessary.</p><p></span></span><span class="sentence"><span data-start="1131.0">There's a lot going on in a concurrent app, </span></span><span class="sentence"><span data-start="1133.0">so we've built some great tools to help you make sense of it.</p><p></span></span><span class="sentence"><span data-start="1137.0">I invite you to check out </span></span><span class="sentence"><span data-start="1138.0">the "Visualize and Optimize Swift Concurrency" talk </span></span><span class="sentence"><span data-start="1141.0">to learn more.</p><p></span></span><span class="sentence"><span data-start="1143.0">Let's dive into some deeper waters to talk about atomicity.</p><p></span></span><span class="sentence"><span data-start="1148.0">The goal of the Swift Concurrency model </span></span><span class="sentence"><span data-start="1150.0">is to eliminate data races.</p><p></span></span><span class="sentence"><span data-start="1152.0">What that really means is that it eliminates </span></span><span class="sentence"><span data-start="1155.0">low-level data races, which involve data corruption.</p><p></span></span><span class="sentence"><span data-start="1158.0">You still need to reason about atomicity at a high level.</p><p></span></span><span class="sentence"><span data-start="1163.0">As we've talked about before, </span></span><span class="sentence"><span data-start="1164.0">actors only run one task at a time.</p><p></span></span><span class="sentence"><span data-start="1168.0">However, when you stop running on an actor, </span></span><span class="sentence"><span data-start="1170.0">the actor can run other tasks.</p><p></span></span><span class="sentence"><span data-start="1172.0">This ensures that the program makes progress, </span></span><span class="sentence"><span data-start="1175.0">eliminating the potential for deadlocks.</p><p></span></span><span class="sentence"><span data-start="1178.0">However, it requires you to consider your actor's invariants </span></span><span class="sentence"><span data-start="1181.0">carefully around await statements.</p><p></span></span><span class="sentence"><span data-start="1183.0">Otherwise, you can end up with a high-level data race </span></span><span class="sentence"><span data-start="1187.0">where the program is in an unexpected state, </span></span><span class="sentence"><span data-start="1189.0">even though no data is actually corrupted.</p><p></span></span><span class="sentence"><span data-start="1192.0">Let's break down an example of this.</p><p></span></span><span class="sentence"><span data-start="1196.0">Here we have a function that intends to deposit </span></span><span class="sentence"><span data-start="1198.0">some additional pineapples on an island.</p><p></span></span><span class="sentence"><span data-start="1201.0">It's outside of an actor, so it's non-isolated async code.</p><p></span></span><span class="sentence"><span data-start="1206.0">That means it runs out here in the open sea.</p><p></span></span><span class="sentence"><span data-start="1210.0">It's been given some pineapples and a map to the island </span></span><span class="sentence"><span data-start="1213.0">where it should deposit those pineapples.</p><p></span></span><span class="sentence"><span data-start="1216.0">The first interesting operation here </span></span><span class="sentence"><span data-start="1218.0">gets a copy of the food array from the island.</p><p></span></span><span class="sentence"><span data-start="1222.0">To do that, the boat needs to visit the island, </span></span><span class="sentence"><span data-start="1224.0">signaled by the “await” keyword.</p><p></span></span><span class="sentence"><span data-start="1227.0">As soon as it has a copy of the food, </span></span><span class="sentence"><span data-start="1229.0">the boat heads back out to the open sea </span></span><span class="sentence"><span data-start="1231.0">to continue its work.</p><p></span></span><span class="sentence"><span data-start="1233.0">That means adding the pineapple from the pineapples parameter </span></span><span class="sentence"><span data-start="1236.0">to the two it got from the island.</p><p></span></span><span class="sentence"><span data-start="1239.0">Now, we can move along to the last line of the function.</p><p></span></span><span class="sentence"><span data-start="1243.0">Our boat now needs to visit the island again </span></span><span class="sentence"><span data-start="1246.0">to set the island's food array to those three pineapples.</p><p></span></span><span class="sentence"><span data-start="1250.0">Here, everything worked out fine, </span></span><span class="sentence"><span data-start="1252.0">and we have the three pineapples on the island! </span></span><span class="sentence"><span data-start="1255.0">But things could have gone a bit differently.</p><p></span></span><span class="sentence"><span data-start="1258.0">Let's say a pirate ship snuck in and stole all of the pineapples </span></span><span class="sentence"><span data-start="1263.0">while our first boat was waiting its turn to visit the island.</p><p></span></span><span class="sentence"><span data-start="1267.0">Now, our original ship deposits its three pineapples </span></span><span class="sentence"><span data-start="1270.0">on the island, and we notice a problem.</p><p></span></span><span class="sentence"><span data-start="1273.0">The three pineapples have suddenly turned </span></span><span class="sentence"><span data-start="1275.0">into five pineapples! </span></span><span class="sentence"><span data-start="1277.0">What happened here? </span></span><span class="sentence"><span data-start="1279.0">Well, notice that we have two awaits </span></span><span class="sentence"><span data-start="1282.0">for access to state on the same actor, </span></span><span class="sentence"><span data-start="1285.0">and we're making an assumption here </span></span><span class="sentence"><span data-start="1287.0">that the food array on the island </span></span><span class="sentence"><span data-start="1289.0">doesn't change between those two awaits.</p><p></span></span><span class="sentence"><span data-start="1292.0">But these are awaits, </span></span><span class="sentence"><span data-start="1294.0">meaning that our task could get suspended here </span></span><span class="sentence"><span data-start="1296.0">and the actor could do other higher-priority work, </span></span><span class="sentence"><span data-start="1299.0">like battling pirates.</p><p></span></span><span class="sentence"><span data-start="1302.0">In this specific case, the Swift compiler will reject </span></span><span class="sentence"><span data-start="1305.0">an attempt to outright modify the state on another actor.</p><p></span></span><span class="sentence"><span data-start="1309.0">However, we should really rewrite our deposit operation </span></span><span class="sentence"><span data-start="1312.0">as synchronous code on the actor, like this.</p><p></span></span><span class="sentence"><span data-start="1316.0">Because this is synchronous code, </span></span><span class="sentence"><span data-start="1318.0">it will run on the actor without interruption.</p><p></span></span><span class="sentence"><span data-start="1321.0">So we can be sure that the state of the island </span></span><span class="sentence"><span data-start="1323.0">will be unchanged by anyone else throughout the entire function.</p><p></span></span><span class="sentence"><span data-start="1329.0">When you are writing your actor, </span></span><span class="sentence"><span data-start="1331.0">think in terms of synchronous, transactional operations </span></span><span class="sentence"><span data-start="1334.0">that can be interleaved in any way.</p><p></span></span><span class="sentence"><span data-start="1337.0">Every one of them should ensure that the actor </span></span><span class="sentence"><span data-start="1339.0">is in a good state when it exits.</p><p></span></span><span class="sentence"><span data-start="1343.0">For async actor operations, keep them simple, </span></span><span class="sentence"><span data-start="1346.0">forming them primarily from your synchronous, </span></span><span class="sentence"><span data-start="1348.0">transactional operations, </span></span><span class="sentence"><span data-start="1351.0">and take care that your actor is in a good state </span></span><span class="sentence"><span data-start="1353.0">at each await operation.</p><p></span></span><span class="sentence"><span data-start="1355.0">This way, you can make full use of actors to eliminate </span></span><span class="sentence"><span data-start="1358.0">both low-level and high-level data races.</p><p></span></span><span class="sentence"><span data-start="1362.0">In a concurrent program, </span></span><span class="sentence"><span data-start="1364.0">many things are happening at once, </span></span><span class="sentence"><span data-start="1366.0">so the order in which those things happen </span></span><span class="sentence"><span data-start="1368.0">can vary from one execution to the next.</p><p></span></span><span class="sentence"><span data-start="1371.0">And yet programs often rely on handling events </span></span><span class="sentence"><span data-start="1375.0">in a consistent order.</p><p></span></span><span class="sentence"><span data-start="1376.0">For example, the stream of events </span></span><span class="sentence"><span data-start="1378.0">that come in from user input or messages from a server.</p><p></span></span><span class="sentence"><span data-start="1382.0">When these event streams come in, </span></span><span class="sentence"><span data-start="1384.0">we expect their effects to happen in order.</p><p></span></span><span class="sentence"><span data-start="1387.0">Swift Concurrency provides tools for ordering operations, </span></span><span class="sentence"><span data-start="1391.0">however, actors are not the tool for doing so.</p><p></span></span><span class="sentence"><span data-start="1394.0">Actors execute the highest-priority work first, </span></span><span class="sentence"><span data-start="1397.0">to help the overall system stay responsive.</p><p></span></span><span class="sentence"><span data-start="1400.0">This eliminates priority inversions </span></span><span class="sentence"><span data-start="1402.0">where lower-priority work ends up happening </span></span><span class="sentence"><span data-start="1404.0">before higher-priority work on the same actor.</p><p></span></span><span class="sentence"><span data-start="1408.0">Note that this is a significant difference </span></span><span class="sentence"><span data-start="1411.0">from serial Dispatch queues, </span></span><span class="sentence"><span data-start="1413.0">which execute in a strictly First-In, First-Out order.</p><p></span></span><span class="sentence"><span data-start="1418.0">Swift Concurrency has several tools for ordering work.</p><p></span></span><span class="sentence"><span data-start="1421.0">The first we've been talking about a lot already -- tasks.</p><p></span></span><span class="sentence"><span data-start="1425.0">Tasks execute from beginning to end, </span></span><span class="sentence"><span data-start="1428.0">with the normal control flow you're used to, </span></span><span class="sentence"><span data-start="1430.0">so they naturally order work.</p><p></span></span><span class="sentence"><span data-start="1434.0">AsyncStream can be used to model an actual stream of events.</p><p></span></span><span class="sentence"><span data-start="1438.0">One task can iterate over the stream of events </span></span><span class="sentence"><span data-start="1441.0">with a for-await-in loop, processing each event in turn.</p><p></span></span><span class="sentence"><span data-start="1445.0">An AsyncStream can be shared </span></span><span class="sentence"><span data-start="1447.0">with any number of event producers, </span></span><span class="sentence"><span data-start="1449.0">which can add elements to the stream </span></span><span class="sentence"><span data-start="1451.0">while maintaining order.</p><p></span></span><span class="sentence"><span data-start="1454.0">We've talked a lot about how Swift's concurrency model </span></span><span class="sentence"><span data-start="1457.0">is designed to eliminate data races </span></span><span class="sentence"><span data-start="1460.0">using the notion of isolation, which is maintained </span></span><span class="sentence"><span data-start="1463.0">by Sendable checking at task and actor boundaries.</p><p></span></span><span class="sentence"><span data-start="1466.0">However, we cannot all just stop what we are doing </span></span><span class="sentence"><span data-start="1469.0">to go mark all of the Sendable types everywhere.</p><p></span></span><span class="sentence"><span data-start="1472.0">Instead, we need an incremental approach.</p><p></span></span><span class="sentence"><span data-start="1476.0">Swift 5.7 introduces a build setting to specify </span></span><span class="sentence"><span data-start="1479.0">how strictly the Swift compiler should check for Sendability.</p><p></span></span><span class="sentence"><span data-start="1484.0">The default setting is Minimal </span></span><span class="sentence"><span data-start="1486.0">meaning that the compiler will only diagnose places </span></span><span class="sentence"><span data-start="1489.0">where one has explicitly tried to mark something as Sendable.</p><p></span></span><span class="sentence"><span data-start="1493.0">This is similar to how Swift 5.5 and 5.6 behaved, </span></span><span class="sentence"><span data-start="1496.0">and for the above, there won't be any warnings or errors.</p><p></span></span><span class="sentence"><span data-start="1500.0">Now, if you add a Sendable conformance, </span></span><span class="sentence"><span data-start="1503.0">the compiler will complain that the Coop type </span></span><span class="sentence"><span data-start="1506.0">cannot be Sendable because Chicken isn't Sendable.</p><p></span></span><span class="sentence"><span data-start="1509.0">However, this -- and other Sendable-related problems -- </span></span><span class="sentence"><span data-start="1513.0">will be presented as warnings in Swift 5, not errors, </span></span><span class="sentence"><span data-start="1517.0">to make it easier to work through the problems one by one.</p><p></span></span><span class="sentence"><span data-start="1522.0">To move further toward data race safety, </span></span><span class="sentence"><span data-start="1524.0">enable the “targeted” strict concurrency setting.</p><p></span></span><span class="sentence"><span data-start="1528.0">This setting enables Sendable checking for code </span></span><span class="sentence"><span data-start="1530.0">that has already adopted Swift Concurrency features </span></span><span class="sentence"><span data-start="1533.0">like async/await, tasks, or actors.</p><p></span></span><span class="sentence"><span data-start="1537.0">This will identify, for example, </span></span><span class="sentence"><span data-start="1538.0">attempts to capture values of non-Sendable type </span></span><span class="sentence"><span data-start="1541.0">in a newly created task.</p><p></span></span><span class="sentence"><span data-start="1545.0">Sometimes the non-Sendable types come from another module.</p><p></span></span><span class="sentence"><span data-start="1550.0">Perhaps it's some package that hasn't been updated </span></span><span class="sentence"><span data-start="1552.0">for Sendable yet, or even your own module </span></span><span class="sentence"><span data-start="1555.0">that you just haven't gotten around to.</p><p></span></span><span class="sentence"><span data-start="1557.0">For those, you can temporarily disable the Sendable warnings </span></span><span class="sentence"><span data-start="1561.0">for types that come from that module </span></span><span class="sentence"><span data-start="1563.0">using the @preconcurrency attribute.</p><p></span></span><span class="sentence"><span data-start="1567.0">This will silence Sendable warnings for the Chicken type </span></span><span class="sentence"><span data-start="1570.0">within this source file.</p><p></span></span><span class="sentence"><span data-start="1572.0">At some point, the FarmAnimals module </span></span><span class="sentence"><span data-start="1574.0">will get updated with Sendable conformances.</p><p></span></span><span class="sentence"><span data-start="1577.0">Then, one of two things will happen: </span></span><span class="sentence"><span data-start="1579.0">either Chicken becomes Sendable somehow, </span></span><span class="sentence"><span data-start="1582.0">in which case the preconcurrency attribute can be removed </span></span><span class="sentence"><span data-start="1585.0">from the import.</p><p></span></span><span class="sentence"><span data-start="1587.0">Or Chicken will be known to be non-Sendable, </span></span><span class="sentence"><span data-start="1590.0">in which case the warning will come back, </span></span><span class="sentence"><span data-start="1593.0">indicating that your assumptions about Chicken being Sendable </span></span><span class="sentence"><span data-start="1595.0">are, in fact, not correct.</p><p></span></span><span class="sentence"><span data-start="1598.0">The targeted strictness setting tries to strike a balance </span></span><span class="sentence"><span data-start="1602.0">between compatibility with existing code </span></span><span class="sentence"><span data-start="1604.0">and identifying potential data races.</p><p></span></span><span class="sentence"><span data-start="1607.0">However, if you'd like to see </span></span><span class="sentence"><span data-start="1609.0">everywhere that races could occur, </span></span><span class="sentence"><span data-start="1611.0">there is one more option: complete checking.</p><p></span></span><span class="sentence"><span data-start="1615.0">Complete checking approximates the intended Swift 6 semantics </span></span><span class="sentence"><span data-start="1619.0">to completely eliminate data races.</p><p></span></span><span class="sentence"><span data-start="1621.0">It checks everything that the earlier two modes check </span></span><span class="sentence"><span data-start="1624.0">but does so for all code in the module.</p><p></span></span><span class="sentence"><span data-start="1627.0">Here, we're not actually making use </span></span><span class="sentence"><span data-start="1629.0">of Swift's concurrency features at all.</p><p></span></span><span class="sentence"><span data-start="1631.0">Rather, it's performing work on a dispatch queue, </span></span><span class="sentence"><span data-start="1634.0">which will execute that code concurrently.</p><p></span></span><span class="sentence"><span data-start="1637.0">The async operation on a dispatch queue </span></span><span class="sentence"><span data-start="1640.0">is actually known to take a Sendable closure, </span></span><span class="sentence"><span data-start="1642.0">so the compiler produces a warning indicating </span></span><span class="sentence"><span data-start="1645.0">that there is a data race when the non-Sendable body </span></span><span class="sentence"><span data-start="1647.0">is captured by the code running on the dispatch queue.</p><p></span></span><span class="sentence"><span data-start="1651.0">We can fix this by making the body parameter Sendable.</p><p></span></span><span class="sentence"><span data-start="1656.0">That change eliminates this warning, </span></span><span class="sentence"><span data-start="1658.0">and now all of the callers of doWork know </span></span><span class="sentence"><span data-start="1661.0">that they need to provide a Sendable closure.</p><p></span></span><span class="sentence"><span data-start="1665.0">That means we get better checking for data races, </span></span><span class="sentence"><span data-start="1668.0">and we can see that the visit function now </span></span><span class="sentence"><span data-start="1670.0">is the source of a data race.</p><p></span></span><span class="sentence"><span data-start="1673.0">Complete checking will help flush out </span></span><span class="sentence"><span data-start="1675.0">the potential data races in your program.</p><p></span></span><span class="sentence"><span data-start="1680.0">To achieve Swift's goal of eliminating data races, </span></span><span class="sentence"><span data-start="1683.0">we'll eventually need to get to complete checking.</p><p></span></span><span class="sentence"><span data-start="1686.0">We encourage you to work incrementally toward that goal: </span></span><span class="sentence"><span data-start="1690.0">adopt Swift's concurrency model </span></span><span class="sentence"><span data-start="1692.0">to architect your app for data race safety, </span></span><span class="sentence"><span data-start="1695.0">then enable progressively stricter concurrency checking </span></span><span class="sentence"><span data-start="1698.0">to eliminate classes of errors from your code.</p><p></span></span><span class="sentence"><span data-start="1701.0">And don't fret over marking your imports with @preconcurrency </span></span><span class="sentence"><span data-start="1704.0">to suppress warnings for imported types.</p><p></span></span><span class="sentence"><span data-start="1707.0">As those modules adopt stricter concurrency checking, </span></span><span class="sentence"><span data-start="1710.0">the compiler will recheck your assumptions.</p><p></span></span><span class="sentence"><span data-start="1713.0">At the end of this road, your code will benefit </span></span><span class="sentence"><span data-start="1716.0">from both memory safety and data race safety, </span></span><span class="sentence"><span data-start="1719.0">helping you focus on building great apps.</p><p></span></span><span class="sentence"><span data-start="1722.0">And thank you for sailing with me on the sea of concurrency.</p><p></span></span><span class="sentence"><span data-start="1727.0">♪</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>1:18 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=78" data-start-time="78">Tasks</a></p>
+										<pre class="code-source"><code><span class="syntax-type">Task</span>.detached {
+  <span class="syntax-keyword">let</span> fish <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> catchFish()
+  <span class="syntax-keyword">let</span> dinner <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> cook(fish)
+  <span class="syntax-keyword">await</span> eat(dinner)
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>2:31 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=151" data-start-time="151">What is the pineapple?</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">enum</span> <span class="syntax-title class_">Ripeness</span> {
+  <span class="syntax-keyword">case</span> hard
+  <span class="syntax-keyword">case</span> perfect
+  <span class="syntax-keyword">case</span> mushy(daysPast: <span class="syntax-type">Int</span>)
+}
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">Pineapple</span> {
+  <span class="syntax-keyword">var</span> weight: <span class="syntax-type">Double</span>
+  <span class="syntax-keyword">var</span> ripeness: <span class="syntax-type">Ripeness</span>
+  
+  <span class="syntax-keyword">mutating</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">ripen</span>() <span class="syntax-keyword">async</span> { <span class="syntax-operator">…</span> }
+  <span class="syntax-keyword">mutating</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">slice</span>() -&gt; <span class="syntax-type">Int</span> { <span class="syntax-operator">…</span> }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>3:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=195" data-start-time="195">Adding chickens</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">Chicken</span> {
+  <span class="syntax-keyword">let</span> name: <span class="syntax-type">String</span>
+  <span class="syntax-keyword">var</span> currentHunger: <span class="syntax-type">HungerLevel</span>
+  
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">feed</span>() { <span class="syntax-operator">…</span> }
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">play</span>() { <span class="syntax-operator">…</span> }
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">produce</span>() -&gt; <span class="syntax-type">Egg</span> { <span class="syntax-operator">…</span> }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:35 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=275" data-start-time="275">Sendable protocol</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">protocol</span> <span class="syntax-title class_">Sendable</span> { }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:44 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=284" data-start-time="284">Use conformance to specify which types are Sendable</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">struct</span> <span class="syntax-title class_">Pineapple</span>: <span class="syntax-title class_">Sendable</span> { <span class="syntax-operator">…</span> } <span class="syntax-comment">//conforms to Sendable because its a value type</span>
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">Chicken</span>: <span class="syntax-title class_">Sendable</span> { } <span class="syntax-comment">// cannot conform to Sendable because its an unsynchronized reference type.</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:57 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=297" data-start-time="297">Check Sendable across task boundaries</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// will get an error because Chicken is not Sendable</span>
+<span class="syntax-keyword">let</span> petAdoption <span class="syntax-operator">=</span> <span class="syntax-type">Task</span> {
+  <span class="syntax-keyword">let</span> chickens <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> hatchNewFlock()
+  <span class="syntax-keyword">return</span> chickens.randomElement()<span class="syntax-operator">!</span>
+}
+<span class="syntax-keyword">let</span> pet <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> petAdoption.value</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>5:26 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=326" data-start-time="326">The Sendable constraint is from the Task struct</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">struct</span> <span class="syntax-title class_">Task</span>&lt;<span class="syntax-title class_">Success</span>: <span class="syntax-title class_">Sendable</span>, <span class="syntax-title class_">Failure</span>: <span class="syntax-title class_">Error</span>&gt; {
+  <span class="syntax-keyword">var</span> value: <span class="syntax-type">Success</span> {
+    <span class="syntax-keyword">get</span> <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> { <span class="syntax-operator">…</span> }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:23 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=383" data-start-time="383">Sendable checking for enums and structs</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">enum</span> <span class="syntax-title class_">Ripeness</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">case</span> hard
+  <span class="syntax-keyword">case</span> perfect
+  <span class="syntax-keyword">case</span> mushy(daysPast: <span class="syntax-type">Int</span>)
+}
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">Pineapple</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> weight: <span class="syntax-type">Double</span>
+  <span class="syntax-keyword">var</span> ripeness: <span class="syntax-type">Ripeness</span>
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:52 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=412" data-start-time="412">Sendable checking for enums and structs with collections</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">//contains an array of Sendable types, therefore is Sendable</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">Crate</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> pineapples: [<span class="syntax-type">Pineapple</span>]
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>7:17 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=437" data-start-time="437">Sendable checking for enums and structs with non-Sendable collections</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">//stored property &#x27;flock&#x27; of &#x27;Sendable&#x27;-conforming struct &#x27;Coop&#x27; has non-sendable type &#x27;[Chicken]&#x27;</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">Coop</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> flock: [<span class="syntax-type">Chicken</span>]
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>7:36 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=456" data-start-time="456">Sendable checking in classes</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">//Can be Sendable if a final class has immutable storage</span>
+<span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">Chicken</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">let</span> name: <span class="syntax-type">String</span>
+  <span class="syntax-keyword">var</span> currentHunger: <span class="syntax-type">HungerLevel</span> <span class="syntax-comment">//&#x27;currentHunger&#x27; is mutable, therefore Chicken cannot be Sendable</span>
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>7:58 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=478" data-start-time="478">Reference types that do their own internal synchronization</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">//@unchecked can be used, but be careful!</span>
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">ConcurrentCache</span>&lt;<span class="syntax-title class_">Key</span>: <span class="syntax-title class_">Hashable</span> &amp; <span class="syntax-title class_">Sendable</span>, <span class="syntax-title class_">Value</span>: <span class="syntax-title class_">Sendable</span>&gt;: @<span class="syntax-title class_">unchecked</span> <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> lock: <span class="syntax-type">NSLock</span>
+  <span class="syntax-keyword">var</span> storage: [<span class="syntax-type">Key</span>: <span class="syntax-type">Value</span>]
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:21 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=501" data-start-time="501">Sendable checking during task creation</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">let</span> lily <span class="syntax-operator">=</span> <span class="syntax-type">Chicken</span>(name: <span class="syntax-string">&quot;Lily&quot;</span>)
+<span class="syntax-type">Task</span>.detached {<span class="syntax-meta">@Sendable</span> <span class="syntax-keyword">in</span>
+	lily.feed()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:08 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=548" data-start-time="548">Sendable function types</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">struct</span> <span class="syntax-title class_">Task</span>&lt;<span class="syntax-title class_">Success</span>: <span class="syntax-title class_">Sendable</span>, <span class="syntax-title class_">Failure</span>: <span class="syntax-title class_">Error</span>&gt; {
+  <span class="syntax-keyword">static</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">detached</span>(
+    <span class="syntax-params">priority</span>: <span class="syntax-type">TaskPriority</span>? <span class="syntax-operator">=</span> <span class="syntax-literal">nil</span>,
+    <span class="syntax-params">operation</span>: <span class="syntax-meta">@Sendable</span> <span class="syntax-keyword">@escaping</span> () <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">Success</span>
+  ) -&gt; <span class="syntax-type">Task</span>&lt;<span class="syntax-type">Success</span>, <span class="syntax-type">Failure</span>&gt;
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:28 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=628" data-start-time="628">Actors</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">actor</span> <span class="syntax-title class_">Island</span> {
+  <span class="syntax-keyword">var</span> flock: [<span class="syntax-type">Chicken</span>]
+  <span class="syntax-keyword">var</span> food: [<span class="syntax-type">Pineapple</span>]
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">advanceTime</span>()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:03 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=663" data-start-time="663">Only one boat can visit an island at a time</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">func</span> <span class="syntax-title function_">nextRound</span>(<span class="syntax-params">islands</span>: [<span class="syntax-type">Island</span>]) <span class="syntax-keyword">async</span> {
+  <span class="syntax-keyword">for</span> island <span class="syntax-keyword">in</span> islands {
+    <span class="syntax-keyword">await</span> island.advanceTime()
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:34 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=694" data-start-time="694">Non-Sendable data cannot be shared between a task and actor</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">//Both examples cannot be shared</span>
+<span class="syntax-keyword">await</span> myIsland.addToFlock(myChicken)
+myChicken <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> myIsland.adoptPet()</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>12:43 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=763" data-start-time="763">What code is actor-isolated?</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">actor</span> <span class="syntax-title class_">Island</span> {
+  <span class="syntax-keyword">var</span> flock: [<span class="syntax-type">Chicken</span>]
+  <span class="syntax-keyword">var</span> food: [<span class="syntax-type">Pineapple</span>]
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">advanceTime</span>() {
+    <span class="syntax-keyword">let</span> totalSlices <span class="syntax-operator">=</span> food.indices.reduce(<span class="syntax-number">0</span>) { (total, nextIndex) <span class="syntax-keyword">in</span>
+      total <span class="syntax-operator">+</span> food[nextIndex].slice()
+    }
+
+    <span class="syntax-type">Task</span> {
+      flock.map(<span class="syntax-type">Chicken</span>.produce)
+    }
+
+    <span class="syntax-type">Task</span>.detached {
+      <span class="syntax-keyword">let</span> ripePineapples <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> food.filter { <span class="syntax-variable">$0</span>.ripeness <span class="syntax-operator">==</span> .perfect }
+      <span class="syntax-built_in">print</span>(<span class="syntax-string">&quot;There are <span class="syntax-subst">\(ripePineapples.count)</span> ripe pineapples on the island&quot;</span>)
+    }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:03 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=843" data-start-time="843">Nonisolated code</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">extension</span> <span class="syntax-title class_">Island</span> {
+  <span class="syntax-keyword">nonisolated</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">meetTheFlock</span>() <span class="syntax-keyword">async</span> {
+    <span class="syntax-keyword">let</span> flockNames <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> flock.map { <span class="syntax-variable">$0</span>.name }
+    <span class="syntax-built_in">print</span>(<span class="syntax-string">&quot;Meet our fabulous flock: <span class="syntax-subst">\(flockNames)</span>&quot;</span>)
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:48 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=888" data-start-time="888">Non-isolated synchronous code</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">func</span> <span class="syntax-title function_">greet</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">friend</span>: <span class="syntax-type">Chicken</span>) { }
+
+<span class="syntax-keyword">extension</span> <span class="syntax-title class_">Island</span> {
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">greetOne</span>() {
+    <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> friend <span class="syntax-operator">=</span> flock.randomElement() { 
+      greet(friend)
+    }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=915" data-start-time="915">Non-isolated asynchronous code</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">func</span> <span class="syntax-title function_">greet</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">friend</span>: <span class="syntax-type">Chicken</span>) { }
+
+<span class="syntax-keyword">func</span> <span class="syntax-title function_">greetAny</span>(<span class="syntax-params">flock</span>: [<span class="syntax-type">Chicken</span>]) <span class="syntax-keyword">async</span> {
+  <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> friend <span class="syntax-operator">=</span> flock.randomElement() { 
+    greet(friend)
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:01 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1021" data-start-time="1021">Isolating functions to the main actor</a></p>
+										<pre class="code-source"><code><span class="syntax-meta">@MainActor</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">updateView</span>() { <span class="syntax-operator">…</span> }
+
+<span class="syntax-type">Task</span> { <span class="syntax-meta">@MainActor</span> <span class="syntax-keyword">in</span>
+	<span class="syntax-comment">// …</span>
+  view.selectedChicken <span class="syntax-operator">=</span> lily
+}
+
+<span class="syntax-keyword">nonisolated</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">computeAndUpdate</span>() <span class="syntax-keyword">async</span> {
+  computeNewValues()
+  <span class="syntax-keyword">await</span> updateView()
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:38 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1058" data-start-time="1058">@MainActor types</a></p>
+										<pre class="code-source"><code><span class="syntax-meta">@MainActor</span>
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">ChickenValley</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> flock: [<span class="syntax-type">Chicken</span>]
+  <span class="syntax-keyword">var</span> food: [<span class="syntax-type">Pineapple</span>]
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">advanceTime</span>() {
+    <span class="syntax-keyword">for</span> chicken <span class="syntax-keyword">in</span> flock {
+      chicken.eat(from: <span class="syntax-operator">&amp;</span>food)
+    }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>19:58 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1198" data-start-time="1198">Non-transactional code</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">func</span> <span class="syntax-title function_">deposit</span>(<span class="syntax-params">pineapples</span>: [<span class="syntax-type">Pineapple</span>], <span class="syntax-params">onto</span> <span class="syntax-params">island</span>: <span class="syntax-type">Island</span>) <span class="syntax-keyword">async</span> {
+   <span class="syntax-keyword">var</span> food <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> island.food
+   food <span class="syntax-operator">+=</span> pineapples
+   <span class="syntax-keyword">await</span> island.food <span class="syntax-operator">=</span> food
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>20:56 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1256" data-start-time="1256">Pirates!</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">await</span> island.food.takeAll()</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>21:57 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1317" data-start-time="1317">Modify `deposit` function to be synchronous</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">extension</span> <span class="syntax-title class_">Island</span> {
+   <span class="syntax-keyword">func</span> <span class="syntax-title function_">deposit</span>(<span class="syntax-params">pineapples</span>: [<span class="syntax-type">Pineapple</span>]) {
+      <span class="syntax-keyword">var</span> food <span class="syntax-operator">=</span> <span class="syntax-keyword">self</span>.food
+      food <span class="syntax-operator">+=</span> pineapples
+      <span class="syntax-keyword">self</span>.food <span class="syntax-operator">=</span> food
+   }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>23:56 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1436" data-start-time="1436">AsyncStreams deliver elements in order</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">for</span> <span class="syntax-keyword">await</span> event <span class="syntax-keyword">in</span> eventStream {
+  <span class="syntax-keyword">await</span> process(event)
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>25:02 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1502" data-start-time="1502">Minimal strict concurrency checking</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">import</span> FarmAnimals
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">Coop</span>: <span class="syntax-title class_">Sendable</span> {
+  <span class="syntax-keyword">var</span> flock: [<span class="syntax-type">Chicken</span>]
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>25:21 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1521" data-start-time="1521">Targeted strict concurrency checking</a></p>
+										<pre class="code-source"><code><span class="syntax-meta">@preconcurrency</span> <span class="syntax-keyword">import</span> FarmAnimals
+
+<span class="syntax-keyword">func</span> <span class="syntax-title function_">visit</span>(<span class="syntax-params">coop</span>: <span class="syntax-type">Coop</span>) <span class="syntax-keyword">async</span> {
+  <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> favorite <span class="syntax-operator">=</span> coop.flock.randomElement() <span class="syntax-keyword">else</span> {
+    <span class="syntax-keyword">return</span>
+  }
+
+  <span class="syntax-type">Task</span> {
+    favorite.play()
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>26:53 - <a class="jump-to-time-sample" href="/videos/play/wwdc2022/110351/?time=1613" data-start-time="1613">Complete strict concurrency checking</a></p>
+										<pre class="code-source"><code><span class="syntax-keyword">import</span> FarmAnimals
+
+<span class="syntax-keyword">func</span> <span class="syntax-title function_">doWork</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">body</span>: <span class="syntax-meta">@Sendable</span> <span class="syntax-keyword">@escaping</span> () -&gt; <span class="syntax-type">Void</span>) {
+  <span class="syntax-type">DispatchQueue</span>.global().async {
+    body()
+  }
+}
+
+<span class="syntax-keyword">func</span> <span class="syntax-title function_">visit</span>(<span class="syntax-params">friend</span>: <span class="syntax-type">Chicken</span>) {
+  doWork {
+    friend.play()
+  }
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC22" 
+		data-event-id="wwdc2022-110351" 
+		data-session-id="110351" 
+		data-video-name="Eliminate data races using Swift Concurrency" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?54232608030">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+		
+		<developer-breadcrumbs>
+			<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+				<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2022/">WWDC22</a></li>				<li class="footer-breadcrumbs-item">Eliminate data races using Swift Concurrency</li>
+			
+		</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?54232608030">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?45232608030"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?49002609080"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?17232610030"></script>
+	<script src="/videos/scripts/hls/hls.min.js?17152648117"></script>
+	
+</body>
+</html>

@@ -1,0 +1,134 @@
+# Concurrency
+
+
+Perform asynchronous and parallel operations.
+
+
+## Essentials
+
+
+- doc://com.apple.Swift/documentation/Swift/code-along-elevating-an-app-with-swift-concurrency
+
+- doc://com.apple.Swift/documentation/Swift/updating-an-app-to-use-strict-concurrency
+
+- doc://com.apple.documentation/documentation/swift/updating_an_app_to_use_swift_concurrency
+
+
+## Tasks
+
+
+- doc://com.apple.Swift/documentation/Swift/Task
+
+- doc://com.apple.Swift/documentation/Swift/TaskGroup
+
+- doc://com.apple.Swift/documentation/Swift/withTaskGroup(of:returning:isolation:body:)
+
+- doc://com.apple.Swift/documentation/Swift/ThrowingTaskGroup
+
+- doc://com.apple.Swift/documentation/Swift/withThrowingTaskGroup(of:returning:isolation:body:)
+
+- doc://com.apple.Swift/documentation/Swift/TaskPriority
+
+- doc://com.apple.Swift/documentation/Swift/DiscardingTaskGroup
+
+- doc://com.apple.Swift/documentation/Swift/withDiscardingTaskGroup(returning:isolation:body:)
+
+- doc://com.apple.Swift/documentation/Swift/ThrowingDiscardingTaskGroup
+
+- doc://com.apple.Swift/documentation/Swift/withThrowingDiscardingTaskGroup(returning:isolation:body:)
+
+- doc://com.apple.Swift/documentation/Swift/UnsafeCurrentTask
+
+
+## Asynchronous Sequences
+
+
+- doc://com.apple.Swift/documentation/Swift/AsyncSequence
+
+- doc://com.apple.Swift/documentation/Swift/AsyncStream
+
+- doc://com.apple.Swift/documentation/Swift/AsyncThrowingStream
+
+
+## Continuations
+
+
+- doc://com.apple.Swift/documentation/Swift/CheckedContinuation
+
+- doc://com.apple.Swift/documentation/Swift/withCheckedContinuation(isolation:function:_:)
+
+- doc://com.apple.Swift/documentation/Swift/withCheckedThrowingContinuation(isolation:function:_:)
+
+- doc://com.apple.Swift/documentation/Swift/UnsafeContinuation
+
+- doc://com.apple.Swift/documentation/Swift/withUnsafeContinuation(isolation:_:)
+
+- doc://com.apple.Swift/documentation/Swift/UnsafeThrowingContinuation
+
+- doc://com.apple.Swift/documentation/Swift/withUnsafeThrowingContinuation(isolation:_:)
+
+
+## Actors
+
+
+- doc://com.apple.Swift/documentation/Swift/Sendable
+
+- doc://com.apple.Swift/documentation/Swift/Actor
+
+- doc://com.apple.Swift/documentation/Swift/AnyActor
+
+- doc://com.apple.Swift/documentation/Swift/MainActor
+
+- doc://com.apple.Swift/documentation/Swift/GlobalActor
+
+- doc://com.apple.Swift/documentation/Swift/SendableMetatype
+
+- doc://com.apple.Swift/documentation/Swift/ConcurrentValue
+
+- doc://com.apple.Swift/documentation/Swift/UnsafeSendable
+
+- doc://com.apple.Swift/documentation/Swift/UnsafeConcurrentValue
+
+- doc://com.apple.Swift/documentation/Swift/isolation()
+
+- doc://com.apple.Swift/documentation/Swift/extractIsolation(_:)
+
+
+## Task-Local Storage
+
+
+- doc://com.apple.Swift/documentation/Swift/TaskLocal
+
+- doc://com.apple.Swift/documentation/Swift/TaskLocal()
+
+
+## Executors
+
+
+- doc://com.apple.Swift/documentation/Swift/Executor
+
+- doc://com.apple.Swift/documentation/Swift/ExecutorJob
+
+- doc://com.apple.Swift/documentation/Swift/SerialExecutor
+
+- doc://com.apple.Swift/documentation/Swift/TaskExecutor
+
+- doc://com.apple.Swift/documentation/Swift/PartialAsyncTask
+
+- doc://com.apple.Swift/documentation/Swift/UnownedJob
+
+- doc://com.apple.Swift/documentation/Swift/JobPriority
+
+- doc://com.apple.Swift/documentation/Swift/UnownedSerialExecutor
+
+- doc://com.apple.Swift/documentation/Swift/UnownedTaskExecutor
+
+- doc://com.apple.Swift/documentation/Swift/globalConcurrentExecutor
+
+- doc://com.apple.Swift/documentation/Swift/withTaskExecutorPreference(_:isolation:operation:)
+
+
+## Deprecated
+
+
+- doc://com.apple.Swift/documentation/Swift/Job

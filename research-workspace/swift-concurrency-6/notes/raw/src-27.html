@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?51172657083" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?54232608030" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?54232608030" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?45232608030"></script>
+<script src="/assets/scripts/settings.js?45232608030"></script>
+<script src="/assets/scripts/language-locales.js?45232608030"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?45232608030"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?45232608030"></script>
+
+<script async src="/assets/scripts/retinate.js?45232608030"></script>
+<script src="/assets/scripts/global-logout.js?45232608030"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?31232621120"></script>
+<link rel="stylesheet" href="https://sf-saas.cdn-apple.com/2.4.0-beta.0/animations/all.css" type="text/css" />
+
+
+
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Explore concurrency in SwiftUI - WWDC25 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Explore concurrency in SwiftUI - WWDC25 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Discover how SwiftUI leverages Swift concurrency to build safe and responsive apps. Explore how SwiftUI uses the main actor by default...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2025/266/" />
+	<meta property="og:title" content="Explore concurrency in SwiftUI - WWDC25 - Videos - Apple Developer" />
+	<meta property="og:description" content="Discover how SwiftUI leverages Swift concurrency to build safe and responsive apps. Explore how SwiftUI uses the main actor by default..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/266/7/c7837487-ed14-4560-8c2c-a583596027ca/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/266/7/c7837487-ed14-4560-8c2c-a583596027ca/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9979/9979_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-06-09">
+	<meta itemprop="uploadDate" content="2025-06-09">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2025/266/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2025/266/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2025/266/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2025/266/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2025/266/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2025/266/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2025/266/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2025/266/" />
+
+</head>
+<body class="view-play " >
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?54232608030" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?03162626057"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?48212635068" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?01172638057"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9979/9979_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2025/266/7/c7837487-ed14-4560-8c2c-a583596027ca/cmaf.m3u8" data-id="wwdc2025-266" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9979/9979_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9979/9979_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab" data-supplement-id="details" data-language-code="en" data-video-id="wwdc2025-266" ><a href="#"><span class="smaller">About</span></a></li>
+						
+													<li class="tab" data-supplement-id="summary" data-language-code="en" data-video-id="wwdc2025-266"><a href="#"><span class="smaller">Summary</span></a></li>
+						
+												<li class="tab" data-supplement-id="transcript" data-language-code="en" data-video-id="wwdc2025-266"><a href="#"><span class="smaller">Transcript</span></a></li>
+																		<li class="tab" data-supplement-id="sample-code" data-language-code="en" data-video-id="wwdc2025-266"><a href="#"><span class="smaller">Code</span></a></li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+														<h1>Explore concurrency in SwiftUI</h1>
+							</div>
+
+							<p>Discover how SwiftUI leverages Swift concurrency to build safe and responsive apps. Explore how SwiftUI uses the main actor by default and offloads work to other actors. Learn how to interpret concurrency annotations and manage async tasks with SwiftUI's event loop for smooth animations and UI updates. You'll leave knowing how to avoid data races and write code fearlessly.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=0" data-start-time="0" data-chapter-end-time="133" data-chapter-lenght="133" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="133">2:13 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=133" data-start-time="133" data-chapter-end-time="437" data-chapter-lenght="304" data-chapter-index="2">Main-actor Meadows</a></li>
+																	<li class="chapter-item" data-start-time="437">7:17 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=437" data-start-time="437" data-chapter-end-time="1013" data-chapter-lenght="576" data-chapter-index="3">Concurrency Cliffs</a></li>
+																	<li class="chapter-item" data-start-time="1013">16:53 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=1013" data-start-time="1013" data-chapter-end-time="1427" data-chapter-lenght="414" data-chapter-index="4">Code Camp</a></li>
+																	<li class="chapter-item" data-start-time="1427">23:47 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=1427" data-start-time="1427" data-chapter-end-time="1495" data-chapter-lenght="68" data-chapter-index="5">Next steps</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/Synchronization/Mutex" target="_blank">Mutex</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/Swift/concurrency" target="_blank">Concurrency</a></li>
+																																							<li class="download"><a href="https://developer.apple.com/documentation/swift/updating_an_app_to_use_swift_concurrency" target="_blank">Updating an App to Use Swift Concurrency</a></li>
+																																							<li class="guide"><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" target="_blank">The Swift Programming Language: Concurrency</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/266/7/c7837487-ed14-4560-8c2c-a583596027ca/downloads/wwdc2025-266_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/266/7/c7837487-ed14-4560-8c2c-a583596027ca/downloads/wwdc2025-266_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC25</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/270">Code-along: Elevate an app with Swift concurrency</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/268">Embracing Swift concurrency</a>
+										</li>
+																	</ul>
+														<h4>WWDC23</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10156">Explore SwiftUI animation</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2025/266/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="7.0">Hi folks, welcome aboard. </span></span><span class="sentence"><span data-start="9.0">I’m your tour guide, Daniel, from the SwiftUI team. </span></span><span class="sentence"><span data-start="14.0">Together, we’ll explore the landscape of concurrency, </span></span><span class="sentence"><span data-start="17.0">and SwiftUI app development.</p><p></span></span><span class="sentence"><span data-start="21.0">You’re here because you’ve heard the stories about these </span></span><span class="sentence"><span data-start="24.0">dangerous creatures called data-race bugs. </span></span><span class="sentence"><span data-start="28.0">You might have run into some yourself in the past. </span></span><span class="sentence"><span data-start="32.0">I'm talking about unexpected app states, </span></span><span class="sentence"><span data-start="35.0">glitchy animations, and even permanent data losses. </span></span><span class="sentence"><span data-start="40.0">But don't worry, this tour is 100% safe. </span></span><span class="sentence"><span data-start="45.0">Because with Swift and SwiftUI, we’re leaving those data-race animals </span></span><span class="sentence"><span data-start="49.0">in the rear-view mirror. </span></span><span class="sentence"><span data-start="51.0">SwiftUI runs your code concurrently in various ways. </span></span><span class="sentence"><span data-start="55.0">In this tour, you’ll learn how to identify them </span></span><span class="sentence"><span data-start="59.0">via the concurrency annotations from SwiftUI APIs. </span></span><span class="sentence"><span data-start="63.0">In the end, I hope you come out more confident, and fearless </span></span><span class="sentence"><span data-start="67.0">in your own SwiftUI app adventures.</p><p></span></span><span class="sentence"><span data-start="72.0">Swift 6.2 introduces a new language mode, </span></span><span class="sentence"><span data-start="77.0">which marks all types in a module with the @MainActor annotation implicitly. </span></span><span class="sentence"><span data-start="83.0">Everything we’ll see in this tour applies with or without this new mode. </span></span><span class="sentence"><span data-start="89.0">This tour features three attractions. </span></span><span class="sentence"><span data-start="92.0">We’ll start from the beautiful Meadows at the Main Actor, </span></span><span class="sentence"><span data-start="96.0">and appreciate how SwiftUI treats the main actor as the compile time </span></span><span class="sentence"><span data-start="100.0">and runtime default for applications.</p><p></span></span><span class="sentence"><span data-start="104.0">Then we’ll visit Concurrency Cliffs and explore how SwiftUI helps apps </span></span><span class="sentence"><span data-start="110.0">avoid UI hitches by offloading work from the main thread, </span></span><span class="sentence"><span data-start="115.0">and, at the same time, protects us from data-race bugs in the wild.</p><p></span></span><span class="sentence"><span data-start="121.0">Finally, we’ll arrive at Camp, situate ourselves, </span></span><span class="sentence"><span data-start="126.0">and contemplate on the relationship between your concurrent code, </span></span><span class="sentence"><span data-start="130.0">and SwiftUI APIs.</p><p></span></span><span class="sentence"><span data-start="133.0">Let’s go to our very first stop, Main Actor Meadows. </span></span><span class="sentence"><span data-start="138.0">During our tour, I want to collect some nature-inspired color schemes, </span></span><span class="sentence"><span data-start="142.0">so I built an app for it. </span></span><span class="sentence"><span data-start="144.0">After taking a photo, I can pick how many colors I want, </span></span><span class="sentence"><span data-start="148.0">and press the Extract button. </span></span><span class="sentence"><span data-start="150.0">The app will pick out complimentary colors from the photo, </span></span><span class="sentence"><span data-start="154.0">and show them on screen.</p><p></span></span><span class="sentence"><span data-start="157.0">I can scroll down to see all the color schemes I’ve extracted, </span></span><span class="sentence"><span data-start="161.0">and choose my favorite to export.</p><p></span></span><span class="sentence"><span data-start="165.0">For the extraction UI, I made a struct ColorExtractorView. </span></span><span class="sentence"><span data-start="170.0">It conforms to SwiftUI's view protocol, which declares @MainActor isolation.</p><p></span></span><span class="sentence"><span data-start="177.0">Swift uses data isolation to understand and verify </span></span><span class="sentence"><span data-start="181.0">the safety of all mutable states. </span></span><span class="sentence"><span data-start="184.0">Throughout the tour, we’ll encounter many concurrency concepts like that. </span></span><span class="sentence"><span data-start="189.0">If you’re new to Swift Concurrency or just need a refresher, watch the session </span></span><span class="sentence"><span data-start="194.0">“Embracing Swift Concurrency”. </span></span><span class="sentence"><span data-start="197.0">In SwiftUI, View is isolated on the @MainActor, </span></span><span class="sentence"><span data-start="202.0">and I conform my struct to View. </span></span><span class="sentence"><span data-start="206.0">Therefore, the ColorExtractorView becomes @MainActor isolated. </span></span><span class="sentence"><span data-start="211.0">This dotted line indicates inferred isolation, </span></span><span class="sentence"><span data-start="215.0">meaning, this annotation is implied at compile time, </span></span><span class="sentence"><span data-start="219.0">but it’s not actually part of the code I wrote. </span></span><span class="sentence"><span data-start="222.0">The overall type being isolated on the @MainActor </span></span><span class="sentence"><span data-start="225.0">means all of its members are implicitly isolated as well.</p><p></span></span><span class="sentence"><span data-start="231.0">This includes the body property that implements the requirement from View, </span></span><span class="sentence"><span data-start="236.0">as well as other members I declare, such as this @State variable.</p><p></span></span><span class="sentence"><span data-start="244.0">Closing up on the body of the view, I'm referring to other member properties, </span></span><span class="sentence"><span data-start="249.0">such as model’s scheme, or a binding to model’s colorCount. </span></span><span class="sentence"><span data-start="256.0">This is allowed by the compiler because the shared @MainActor isolation </span></span><span class="sentence"><span data-start="260.0">guarantees that these accesses are safe. </span></span><span class="sentence"><span data-start="264.0">This also feels intuitive.</p><p></span></span><span class="sentence"><span data-start="268.0">@MainActor is SwiftUI’s compile-time default. </span></span><span class="sentence"><span data-start="272.0">This means most of the time, I can just focus on building my app features, </span></span><span class="sentence"><span data-start="277.0">and I don’t have to think much about concurrency. </span></span><span class="sentence"><span data-start="281.0">I don’t need to annotate the code for concurrency purposes. </span></span><span class="sentence"><span data-start="285.0">It's safe automatically.</p><p></span></span><span class="sentence"><span data-start="288.0">To make some room for more code, </span></span><span class="sentence"><span data-start="290.0">I’m just gonna to hide these inferred isolations.</p><p></span></span><span class="sentence"><span data-start="295.0">This compile time default with @MainActor, </span></span><span class="sentence"><span data-start="298.0">extends beyond the synchronous code in my view.</p><p></span></span><span class="sentence"><span data-start="303.0">My data model’s types don’t need any @MainActor annotations.</p><p></span></span><span class="sentence"><span data-start="308.0">Because I instantiate the model inside the view’s declaration, </span></span><span class="sentence"><span data-start="312.0">Swift will make sure that the model instance is properly isolated.</p><p></span></span><span class="sentence"><span data-start="318.0">This SchemeContentView has a tap gesture </span></span><span class="sentence"><span data-start="320.0">that kicks off the work for color extraction. </span></span><span class="sentence"><span data-start="324.0">The color extraction function is asynchronous, </span></span><span class="sentence"><span data-start="327.0">so I’m using a Task to switch to an async context, in order to call it.</p><p></span></span><span class="sentence"><span data-start="333.0">Because the view body is @MainActor isolated, </span></span><span class="sentence"><span data-start="336.0">it makes the closure I gave to this task also run on the main thread, </span></span><span class="sentence"><span data-start="341.0">which is really convenient. </span></span><span class="sentence"><span data-start="344.0">@MainActor isolation is SwiftUI’s compile time default. </span></span><span class="sentence"><span data-start="348.0">It makes writing views convenient, and approachable. </span></span><span class="sentence"><span data-start="352.0">But, there’s another very practical reason for it. </span></span><span class="sentence"><span data-start="355.0">APIs from AppKit and UIKit, are exclusively @MainActor isolated. </span></span><span class="sentence"><span data-start="361.0">SwiftUI seamlessly interoperates with these frameworks. </span></span><span class="sentence"><span data-start="365.0">For example, the protocol UIViewRepresentable </span></span><span class="sentence"><span data-start="369.0">refines the View protocol. </span></span><span class="sentence"><span data-start="372.0">Similar to a struct, this isolates UIViewRepresentable on @MainActor.</p><p></span></span><span class="sentence"><span data-start="378.0">So a type that conforms to UIViewRepresentable is also a View. </span></span><span class="sentence"><span data-start="383.0">Therefore, it's @MainActor isolated. </span></span><span class="sentence"><span data-start="386.0">UILabel’s initializer requires @MainActor isolation. </span></span><span class="sentence"><span data-start="390.0">And that works in my makeUIView, because makeUIView </span></span><span class="sentence"><span data-start="394.0">is a member of my @MainActor isolated representable type.</p><p></span></span><span class="sentence"><span data-start="399.0">There’s no need to annotate it with @MainActor. </span></span><span class="sentence"><span data-start="402.0">SwiftUI annotates its APIs with @MainActor, </span></span><span class="sentence"><span data-start="405.0">because that reflects the default runtime behavior it implements.</p><p></span></span><span class="sentence"><span data-start="411.0">These annotations are downstream </span></span><span class="sentence"><span data-start="413.0">of the framework’s intended semantics at runtime. </span></span><span class="sentence"><span data-start="418.0">SwiftUI’s concurrency annotations express its runtime semantics. </span></span><span class="sentence"><span data-start="424.0">This may seem like a subtle distinction </span></span><span class="sentence"><span data-start="426.0">from the compile time conveniences we saw earlier, </span></span><span class="sentence"><span data-start="429.0">but it is fundamental. </span></span><span class="sentence"><span data-start="432.0">We’ll see another example that reinforces this idea coming right up.</p><p></span></span><span class="sentence"><span data-start="441.0">Allright folks, this next stop is gonna be exciting. </span></span><span class="sentence"><span data-start="445.0">Make sure your seat belt is snug, and your electronic devices are secured.</p><p></span></span><span class="sentence"><span data-start="452.0">As you introduce more app features during app development, </span></span><span class="sentence"><span data-start="456.0">if the main thread has too much work to do, </span></span><span class="sentence"><span data-start="459.0">the app may start to have frame drops or hitches. </span></span><span class="sentence"><span data-start="463.0">You can use tasks and structured concurrency </span></span><span class="sentence"><span data-start="466.0">to offload your compute from the main thread. </span></span><span class="sentence"><span data-start="469.0">Our session, “Elevate an app with Swift Concurrency,” </span></span><span class="sentence"><span data-start="473.0">provides a series of practical techniques for improving your app's performance. </span></span><span class="sentence"><span data-start="478.0">Make sure you catch that one.</p><p></span></span><span class="sentence"><span data-start="481.0">The focus of this tour is how SwiftUI </span></span><span class="sentence"><span data-start="484.0">leverages Swift concurrency, to give your apps better performance.</p><p></span></span><span class="sentence"><span data-start="490.0">In the past, the SwiftUI team has revealed </span></span><span class="sentence"><span data-start="493.0">that built-in animations use a background thread </span></span><span class="sentence"><span data-start="496.0">to calculate their intermediary states.</p><p></span></span><span class="sentence"><span data-start="501.0">Let’s review that by investigating this circle inside my SchemeContentView.</p><p></span></span><span class="sentence"><span data-start="507.0">As the color extraction job begins and ends, </span></span><span class="sentence"><span data-start="510.0">the circle grows larger, and shrinks back down </span></span><span class="sentence"><span data-start="513.0">to its original size with animation.</p><p></span></span><span class="sentence"><span data-start="517.0">For that, I’m using a scaleEffect that reacts to the property isLoading.</p><p></span></span><span class="sentence"><span data-start="525.0">Every frame of this animation requires a different scale value between 1 and 1.5.</p><p></span></span><span class="sentence"><span data-start="532.0">Animated values such as this scale involve complex maths. </span></span><span class="sentence"><span data-start="537.0">Calculating a lot of these, frame by frame can be expensive. </span></span><span class="sentence"><span data-start="541.0">Therefore, SwiftUI performs this calculation on a background thread, </span></span><span class="sentence"><span data-start="546.0">so that the main thread has more capacity for other stuff.</p><p></span></span><span class="sentence"><span data-start="551.0">This optimization applies to APIs you implement as well.</p><p></span></span><span class="sentence"><span data-start="556.0">That's right. </span></span><span class="sentence"><span data-start="558.0">Sometimes, SwiftUI runs your code off the main thread. </span></span><span class="sentence"><span data-start="562.0">But don’t worry, it’s not that complicated. </span></span><span class="sentence"><span data-start="566.0">SwiftUI is declarative. </span></span><span class="sentence"><span data-start="568.0">Unlike an UIView, the struct that conforms to the View protocol, </span></span><span class="sentence"><span data-start="572.0">is not an object that has to occupy a fixed location in memory.</p><p></span></span><span class="sentence"><span data-start="578.0">At runtime, SwiftUI creates a separate representation for the View.</p><p></span></span><span class="sentence"><span data-start="584.0">This representation provides opportunities for many types of optimizations. </span></span><span class="sentence"><span data-start="589.0">An important one is to evaluate parts of the view representation </span></span><span class="sentence"><span data-start="593.0">on a background thread.</p><p></span></span><span class="sentence"><span data-start="596.0">SwiftUI reserves this technique for occasions </span></span><span class="sentence"><span data-start="599.0">where a lot of compute is done on your behalf. </span></span><span class="sentence"><span data-start="602.0">For example, most of the time, </span></span><span class="sentence"><span data-start="605.0">it involves some high-frequency geometry calculations. </span></span><span class="sentence"><span data-start="609.0">The Shape protocol is an example of that.</p><p></span></span><span class="sentence"><span data-start="614.0">The Shape protocol requires a method that returns a path. </span></span><span class="sentence"><span data-start="619.0">I made a custom wedge shape to represent an extracted color in my wheel. </span></span><span class="sentence"><span data-start="624.0">It implements that path method.</p><p></span></span><span class="sentence"><span data-start="628.0">Each wedge has a distinct orientation. </span></span><span class="sentence"><span data-start="632.0">While this wedge shape is animating, </span></span><span class="sentence"><span data-start="634.0">the path method I wrote gets calls from a background thread.</p><p></span></span><span class="sentence"><span data-start="639.0">Another kind of custom logic SwiftUI runs on your behalf is a closure argument.</p><p></span></span><span class="sentence"><span data-start="646.0">In the middle of the circle are these blurred texts. </span></span><span class="sentence"><span data-start="650.0">To implement that, I’m using a visualEffect on a SwiftUI Text.</p><p></span></span><span class="sentence"><span data-start="657.0">It alters the blur radius between two values </span></span><span class="sentence"><span data-start="659.0">as the pulse value flips between true and false. </span></span><span class="sentence"><span data-start="664.0">The view modifier visualEffect, </span></span><span class="sentence"><span data-start="666.0">takes in a closure for defining effects on the subject view, aka the text. </span></span><span class="sentence"><span data-start="672.0">Visual effects can get fancy, and expensive to render. </span></span><span class="sentence"><span data-start="677.0">So SwiftUI can choose to call this closure from a background thread.</p><p></span></span><span class="sentence"><span data-start="682.0">So that’s two APIs that could call your code from a background thread. </span></span><span class="sentence"><span data-start="687.0">Let's quickly visit a few more.</p><p></span></span><span class="sentence"><span data-start="691.0">The Layout protocol may call its requirement methods off the main thread. </span></span><span class="sentence"><span data-start="696.0">And similar to visualEffect, the first argument of onGeometryChange </span></span><span class="sentence"><span data-start="701.0">is a closure that may get called from the background thread as well.</p><p></span></span><span class="sentence"><span data-start="707.0">This runtime optimization with a background thread </span></span><span class="sentence"><span data-start="710.0">has been part of SwiftUI for a long time. </span></span><span class="sentence"><span data-start="714.0">SwiftUI can express this runtime behavior, or semantics, </span></span><span class="sentence"><span data-start="719.0">to the compiler, and you, with the Sendable annotation. </span></span><span class="sentence"><span data-start="724.0">Here again, SwiftUI’s concurrency annotations express its runtime semantics.</p><p></span></span><span class="sentence"><span data-start="733.0">Running your code on a separate thread </span></span><span class="sentence"><span data-start="735.0">frees up the main thread, so that your app is more responsive. </span></span><span class="sentence"><span data-start="740.0">And the Sendable keyword </span></span><span class="sentence"><span data-start="741.0">is here to remind you about potential data-race conditions </span></span><span class="sentence"><span data-start="745.0">when you need to share data from the @MainActor.</p><p></span></span><span class="sentence"><span data-start="750.0">Think of Sendable like a warning sign on a cliffside trail that reads </span></span><span class="sentence"><span data-start="754.0">“Danger! Don’t race here!” </span></span><span class="sentence"><span data-start="757.0">Hmm, that description is maybe a little too dramatic. </span></span><span class="sentence"><span data-start="761.0">In practice, Swift will reliably find any potential race conditions in code, </span></span><span class="sentence"><span data-start="767.0">and remind you of them with compiler errors. </span></span><span class="sentence"><span data-start="770.0">The best strategy to avoid data-race conditions, </span></span><span class="sentence"><span data-start="773.0">is to not share data between concurrent tasks at all.</p><p></span></span><span class="sentence"><span data-start="778.0">When a SwiftUI API requires you to write a sendable function, </span></span><span class="sentence"><span data-start="782.0">the framework will provide most of the variables you need as function arguments. </span></span><span class="sentence"><span data-start="787.0">Here's a quick example.</p><p></span></span><span class="sentence"><span data-start="790.0">Earlier, there’s a detail in ColorExtactorView that I didn’t show. </span></span><span class="sentence"><span data-start="795.0">The color wheel and the slider have the same width, </span></span><span class="sentence"><span data-start="799.0">thanks to this EqualWidthVStack type.</p><p></span></span><span class="sentence"><span data-start="803.0">EqualWidthVStack is a custom layout. </span></span><span class="sentence"><span data-start="807.0">How it does the layout isn't our focus. </span></span><span class="sentence"><span data-start="810.0">The point here is, I’m able to do all these sophisticated calculations </span></span><span class="sentence"><span data-start="814.0">with the argument SwiftUI passes in, without touching any external variables.</p><p></span></span><span class="sentence"><span data-start="821.0">But, what if I really need to access some variables external to a sendable function? </span></span><span class="sentence"><span data-start="827.0">In SchemeContentView, I need the state pulse in this visualEffect. </span></span><span class="sentence"><span data-start="833.0">But, Swift says there’s a potential data-race condition.</p><p></span></span><span class="sentence"><span data-start="838.0">Let’s take out our binoculars, and zoom in on what the compiler error is telling us.</p><p></span></span><span class="sentence"><span data-start="844.0">The pulse variable is short for self.pulse. </span></span><span class="sentence"><span data-start="849.0">This is a common scenario when sharing a @MainActor isolated variable </span></span><span class="sentence"><span data-start="853.0">in sendable closures.</p><p></span></span><span class="sentence"><span data-start="856.0">Self is a view. </span></span><span class="sentence"><span data-start="857.0">It’s isolated on the main actor. </span></span><span class="sentence"><span data-start="859.0">This is our starting point. </span></span><span class="sentence"><span data-start="862.0">From there, our end goal is to access the pulse variable </span></span><span class="sentence"><span data-start="866.0">in a sendable closure. </span></span><span class="sentence"><span data-start="868.0">To achieve that, two things must happen. </span></span><span class="sentence"><span data-start="872.0">First, the value self must cross the boundary </span></span><span class="sentence"><span data-start="875.0">from main actor to the background threads code region.</p><p></span></span><span class="sentence"><span data-start="880.0">In Swift, we refer to this as sending the variable self </span></span><span class="sentence"><span data-start="884.0">into the background thread. </span></span><span class="sentence"><span data-start="887.0">This requires the type of self to be Sendable.</p><p></span></span><span class="sentence"><span data-start="892.0">Now that self appears in the right place, we want to read its property pulse </span></span><span class="sentence"><span data-start="896.0">in this nonisolated region. </span></span><span class="sentence"><span data-start="899.0">The compiler will not allow that unless the property pulse </span></span><span class="sentence"><span data-start="903.0">is not isolated to any actor.</p><p></span></span><span class="sentence"><span data-start="908.0">Looking at the code again, </span></span><span class="sentence"><span data-start="910.0">because self is a View, it’s protected by the @MainActor.</p><p></span></span><span class="sentence"><span data-start="915.0">So the compiler considers it Sendable.</p><p></span></span><span class="sentence"><span data-start="918.0">Because of that, Swift is fine with the fact </span></span><span class="sentence"><span data-start="921.0">that this reference to self crosses from its @MainActor isolation </span></span><span class="sentence"><span data-start="925.0">into the Sendable closure.</p><p></span></span><span class="sentence"><span data-start="929.0">So really, Swift is warning us about the attempt to access the pulse property. </span></span><span class="sentence"><span data-start="935.0">Of course, we know that as a member of the View, </span></span><span class="sentence"><span data-start="939.0">pulse is @MainActor isolated.</p><p></span></span><span class="sentence"><span data-start="942.0">So the compiler is telling me, even though I can send self in here, </span></span><span class="sentence"><span data-start="946.0">accessing is @MainActor isolated property pulse is unsafe.</p><p></span></span><span class="sentence"><span data-start="952.0">To fix this compile error, </span></span><span class="sentence"><span data-start="954.0">I can avoid reading the property through a reference to the View. </span></span><span class="sentence"><span data-start="959.0">The visual effect I’m writing, doesn’t need the whole value of this view. </span></span><span class="sentence"><span data-start="963.0">It just wants to know if pulse is true or false. </span></span><span class="sentence"><span data-start="967.0">I can make a copy of the pulse variable in the closure’s capture list, </span></span><span class="sentence"><span data-start="971.0">and refer to the copy instead. </span></span><span class="sentence"><span data-start="974.0">This way, I’m no longer sending self into this closure.</p><p></span></span><span class="sentence"><span data-start="979.0">I’m sending a copy of pulse, </span></span><span class="sentence"><span data-start="981.0">which is sendable because Bool is a simple value type.</p><p></span></span><span class="sentence"><span data-start="987.0">This copy exists only within the scope of this function, </span></span><span class="sentence"><span data-start="991.0">so accessing it here does not cause any data-race problems.</p><p></span></span><span class="sentence"><span data-start="997.0">In that example, we couldn’t access that pulse variable in a sendable closure, </span></span><span class="sentence"><span data-start="1002.0">because it's protected by a global actor. </span></span><span class="sentence"><span data-start="1005.0">Another strategy to make this work </span></span><span class="sentence"><span data-start="1007.0">is to make everything we’re reading nonisolated.</p><p></span></span><span class="sentence"><span data-start="1019.0">All right, folks, you’ve made it to Camp. </span></span><span class="sentence"><span data-start="1022.0">Let’s sit down and talk about organizing your concurrent code.</p><p></span></span><span class="sentence"><span data-start="1027.0">Experienced SwiftUI developers might have noticed that most SwiftUI's APIs, </span></span><span class="sentence"><span data-start="1033.0">such as button’s action callback, are synchronous. </span></span><span class="sentence"><span data-start="1037.0">To call your concurrent code, </span></span><span class="sentence"><span data-start="1039.0">you first need to switch to an async context with a Task.</p><p></span></span><span class="sentence"><span data-start="1044.0">But why doesn’t Button accept an async closure instead? </span></span><span class="sentence"><span data-start="1049.0">Synchronous updates are important for a good user experience. </span></span><span class="sentence"><span data-start="1054.0">It’s extra important if your app has long-running tasks, </span></span><span class="sentence"><span data-start="1057.0">and people have to wait for the results.</p><p></span></span><span class="sentence"><span data-start="1062.0">Before kicking off a long-running task with an async function, </span></span><span class="sentence"><span data-start="1066.0">it’s important to update your UI to indicate the task is in progress. </span></span><span class="sentence"><span data-start="1071.0">This update should be synchronous, </span></span><span class="sentence"><span data-start="1074.0">especially if it needs to trigger some time-sensitive animation.</p><p></span></span><span class="sentence"><span data-start="1080.0">Imagine if I ask a language model to help me extract the colors. </span></span><span class="sentence"><span data-start="1084.0">That extraction process will take a while. </span></span><span class="sentence"><span data-start="1088.0">So in my app, I'm using withAnimation </span></span><span class="sentence"><span data-start="1091.0">to synchronously trigger various loading states. </span></span><span class="sentence"><span data-start="1095.0">When the task is done, I then reverse these loading states, </span></span><span class="sentence"><span data-start="1099.0">by another synchronous state change.</p><p></span></span><span class="sentence"><span data-start="1102.0">SwiftUI’s action callbacks accept synchronous closures, </span></span><span class="sentence"><span data-start="1106.0">which are necessary to set up UI updates, like my loading states. </span></span><span class="sentence"><span data-start="1111.0">Async functions, on the other hand, require extra consideration, </span></span><span class="sentence"><span data-start="1116.0">especially if you’re working with animations. </span></span><span class="sentence"><span data-start="1119.0">Let's explore that now.</p><p></span></span><span class="sentence"><span data-start="1123.0">In my app, I can scroll up </span></span><span class="sentence"><span data-start="1125.0">to reveal a history of the color schemes from earlier. </span></span><span class="sentence"><span data-start="1128.0">As each scheme appears on screen, </span></span><span class="sentence"><span data-start="1131.0">I want its colors to reveal themselves with some animation. </span></span><span class="sentence"><span data-start="1136.0">The view modifier onScrollVisibilityChange </span></span><span class="sentence"><span data-start="1139.0">gives me the event when the color scheme appears on screen. </span></span><span class="sentence"><span data-start="1143.0">As soon as this happens, I’m setting a state variable to true </span></span><span class="sentence"><span data-start="1147.0">to trigger the animation, </span></span><span class="sentence"><span data-start="1149.0">which causes each color’s Y offset to update with animation.</p><p></span></span><span class="sentence"><span data-start="1155.0">As an UI framework, in order to create buttery smooth interactions every frame, </span></span><span class="sentence"><span data-start="1161.0">SwiftUI needs to confront the reality </span></span><span class="sentence"><span data-start="1164.0">that devices demand a certain screen refresh rate.</p><p></span></span><span class="sentence"><span data-start="1169.0">That’s some important context when I want my code to react </span></span><span class="sentence"><span data-start="1172.0">to a continuous gesture like scrolling. </span></span><span class="sentence"><span data-start="1175.0">Let's put this code on the timeline.</p><p></span></span><span class="sentence"><span data-start="1179.0">I’m going to use this green triangle </span></span><span class="sentence"><span data-start="1181.0">to mark the moment SwiftUI calls onScrollVisibilityChange. </span></span><span class="sentence"><span data-start="1186.0">And the blue circle marks the moment </span></span><span class="sentence"><span data-start="1188.0">I trigger my animation with a state mutation.</p><p></span></span><span class="sentence"><span data-start="1193.0">With this setup, </span></span><span class="sentence"><span data-start="1194.0">whether such mutation occurs on the same frame with the gesture callback </span></span><span class="sentence"><span data-start="1198.0">can make a big difference visually.</p><p></span></span><span class="sentence"><span data-start="1204.0">Suppose I want to add some async work prior to my animated mutation. </span></span><span class="sentence"><span data-start="1209.0">I’ll mark the moment the async work starts with an orange line and await on it. </span></span><span class="sentence"><span data-start="1215.0">In Swift, awaiting on an async function creates a suspension point.</p><p></span></span><span class="sentence"><span data-start="1222.0">A Task accepts an async function as an argument.</p><p></span></span><span class="sentence"><span data-start="1227.0">When the compiler sees an await, it splits the async function into two parts.</p><p></span></span><span class="sentence"><span data-start="1234.0">After executing part one, </span></span><span class="sentence"><span data-start="1237.0">the Swift runtime can pause this function and do some other work on the CPU. </span></span><span class="sentence"><span data-start="1243.0">This can go on for an arbitrary amount of time. </span></span><span class="sentence"><span data-start="1246.0">Then the runtime resumes on the original async function </span></span><span class="sentence"><span data-start="1250.0">and execute its second half.</p><p></span></span><span class="sentence"><span data-start="1254.0">This process can repeat for each occurrence of await in the function.</p><p></span></span><span class="sentence"><span data-start="1262.0">Going back to our timeline, </span></span><span class="sentence"><span data-start="1264.0">this suspension could mean my task closure doesn’t resume until much later, </span></span><span class="sentence"><span data-start="1271.0">passing the refresh deadline dictated by the device.</p><p></span></span><span class="sentence"><span data-start="1275.0">To the user, that means my animation looks laggy and out of step. </span></span><span class="sentence"><span data-start="1280.0">So a mutation in an async function may not help achieving your goal.</p><p></span></span><span class="sentence"><span data-start="1286.0">SwiftUI provides synchronous callbacks by default. </span></span><span class="sentence"><span data-start="1290.0">This helps avoid unintentional suspension of async code. </span></span><span class="sentence"><span data-start="1294.0">Updating UI within synchronous action closures is easy to do correctly. </span></span><span class="sentence"><span data-start="1299.0">You always have the option to use a Task to opt in into an asynchronous context.</p><p></span></span><span class="sentence"><span data-start="1307.0">Time-sensitive logic like animation </span></span><span class="sentence"><span data-start="1309.0">requires SwiftUI’s input and output to be synchronous. </span></span><span class="sentence"><span data-start="1314.0">Synchronous mutations of observable properties, </span></span><span class="sentence"><span data-start="1317.0">and synchronous callbacks, </span></span><span class="sentence"><span data-start="1318.0">are the most natural types of interaction with the framework. </span></span><span class="sentence"><span data-start="1323.0">A great user experience doesn’t have to involve a lot of custom concurrent logic. </span></span><span class="sentence"><span data-start="1328.0">Synchronous code is a great starting point and endpoint for lots of apps.</p><p></span></span><span class="sentence"><span data-start="1335.0">On the other hand, if your app does a lot of concurrent work, </span></span><span class="sentence"><span data-start="1339.0">try and find the boundaries between your UI code and non-UI code. </span></span><span class="sentence"><span data-start="1344.0">It’s best to separate the logic for async work from your view logic.</p><p></span></span><span class="sentence"><span data-start="1350.0">You can use a piece of state as a bridge. </span></span><span class="sentence"><span data-start="1353.0">The state decouples the UI code from the async code.</p><p></span></span><span class="sentence"><span data-start="1358.0">It can initiate the async tasks.</p><p></span></span><span class="sentence"><span data-start="1363.0">As some async work finishes up, perform a synchronous mutation on the state, </span></span><span class="sentence"><span data-start="1369.0">so that your UI can update as reactions to this change. </span></span><span class="sentence"><span data-start="1373.0">This way, the UI logic is mostly synchronous.</p><p></span></span><span class="sentence"><span data-start="1378.0">As a bonus, you’ll find it easier to write tests for your async code, </span></span><span class="sentence"><span data-start="1383.0">because it’s now independent from the UI logic.</p><p></span></span><span class="sentence"><span data-start="1388.0">Your view can still use a Task to switch to an async context.</p><p></span></span><span class="sentence"><span data-start="1393.0">But try to keep the code in this async context simple. </span></span><span class="sentence"><span data-start="1397.0">It’s there to inform the model about a UI event. </span></span><span class="sentence"><span data-start="1401.0">Finding the boundaries between UI code </span></span><span class="sentence"><span data-start="1404.0">that requires a lot of time-sensitive changes, </span></span><span class="sentence"><span data-start="1407.0">and long-running async logic is a great way to improve the structure of an app. </span></span><span class="sentence"><span data-start="1413.0">It can help you keep the views synchronous and responsive. </span></span><span class="sentence"><span data-start="1417.0">It’s also important to organize the non-UI code well. </span></span><span class="sentence"><span data-start="1421.0">You’ll have greater freedom to do so with the tips I showed you in this basecamp.</p><p></span></span><span class="sentence"><span data-start="1428.0">Swift 6.2 comes with a great default actor isolation setting. </span></span><span class="sentence"><span data-start="1433.0">If you have an existing app, try it out. </span></span><span class="sentence"><span data-start="1436.0">You’ll be able to delete most of your @MainActor annotations.</p><p></span></span><span class="sentence"><span data-start="1441.0">Mutex is an important tool for making a class sendable. </span></span><span class="sentence"><span data-start="1445.0">Check out its official documentation to learn how.</p><p></span></span><span class="sentence"><span data-start="1450.0">Challenge yourself to write some unit tests for the async code in your app. </span></span><span class="sentence"><span data-start="1455.0">See if you can do it without importing SwiftUI.</p><p></span></span><span class="sentence"><span data-start="1459.0">Alright, folks. </span></span><span class="sentence"><span data-start="1461.0">So that’s how SwiftUI leverages Swift concurrency </span></span><span class="sentence"><span data-start="1465.0">to help you build fast and data-race free apps. </span></span><span class="sentence"><span data-start="1469.0">As we wrap up this tour, </span></span><span class="sentence"><span data-start="1471.0">I hope you’ve gained a solid mental model for concurrency in SwiftUI.</p><p></span></span><span class="sentence"><span data-start="1483.0">Thanks for touring, I wish you many epic adventures.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>2:45 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=165" data-start-time="165">UI for extracting colors</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// UI for extracting colors</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorScheme</span>: <span class="syntax-title class_">Identifiable</span>, <span class="syntax-title class_">Hashable</span> {
+    <span class="syntax-keyword">var</span> id <span class="syntax-operator">=</span> <span class="syntax-type">UUID</span>()
+    <span class="syntax-keyword">let</span> imageName: <span class="syntax-type">String</span>
+    <span class="syntax-keyword">var</span> colors: [<span class="syntax-type">Color</span>]
+}
+
+<span class="syntax-meta">@Observable</span>
+<span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">ColorExtractor</span> {
+    <span class="syntax-keyword">var</span> imageName: <span class="syntax-type">String</span>
+    <span class="syntax-keyword">var</span> scheme: <span class="syntax-type">ColorScheme</span>?
+    <span class="syntax-keyword">var</span> isExtracting: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+    <span class="syntax-keyword">var</span> colorCount: <span class="syntax-type">Float</span> <span class="syntax-operator">=</span> <span class="syntax-number">5</span>
+
+    <span class="syntax-keyword">func</span> <span class="syntax-title function_">extractColorScheme</span>() <span class="syntax-keyword">async</span> {}
+}
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorExtractorView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> model <span class="syntax-operator">=</span> <span class="syntax-type">ColorExtractor</span>()
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+            <span class="syntax-type">ImageView</span>(
+                imageName: model.imageName,
+                isLoading: model.isExtracting
+            )
+            <span class="syntax-type">EqualWidthVStack</span> {
+                <span class="syntax-type">ColorSchemeView</span>(
+                    isLoading: model.isExtracting,
+                    colorScheme: model.scheme,
+                    extractCount: <span class="syntax-type">Int</span>(model.colorCount)
+                )
+                .onTapGesture {
+                    <span class="syntax-keyword">guard</span> <span class="syntax-operator">!</span>model.isExtracting <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+                    withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">true</span> }
+                    <span class="syntax-type">Task</span> {
+                        <span class="syntax-keyword">await</span> model.extractColorScheme()
+                        withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">false</span> }
+                    }
+                }
+                <span class="syntax-type">Slider</span>(value: <span class="syntax-variable">$model</span>.colorCount, in: <span class="syntax-number">3</span><span class="syntax-operator">...</span><span class="syntax-number">10</span>, step: <span class="syntax-number">1</span>)
+                    .disabled(model.isExtracting)
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>5:55 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=355" data-start-time="355">AppKit and UIKit require @MainActor: an example</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// AppKit and UIKit require @MainActor</span>
+<span class="syntax-comment">// Example: UIViewRepresentable</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">FancyUILabel</span>: <span class="syntax-title class_">UIViewRepresentable</span> {
+    <span class="syntax-keyword">func</span> <span class="syntax-title function_">makeUIView</span>(<span class="syntax-params">context</span>: <span class="syntax-type">Context</span>) -&gt; <span class="syntax-type">UILabel</span> {
+        <span class="syntax-keyword">let</span> label <span class="syntax-operator">=</span> <span class="syntax-type">UILabel</span>()
+        <span class="syntax-comment">// customize the label...</span>
+        <span class="syntax-keyword">return</span> label
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:42 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=402" data-start-time="402">UI for extracting colors</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// UI for extracting colors</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorScheme</span>: <span class="syntax-title class_">Identifiable</span>, <span class="syntax-title class_">Hashable</span> {
+    <span class="syntax-keyword">var</span> id <span class="syntax-operator">=</span> <span class="syntax-type">UUID</span>()
+    <span class="syntax-keyword">let</span> imageName: <span class="syntax-type">String</span>
+    <span class="syntax-keyword">var</span> colors: [<span class="syntax-type">Color</span>]
+}
+
+<span class="syntax-meta">@Observable</span>
+<span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">ColorExtractor</span> {
+    <span class="syntax-keyword">var</span> imageName: <span class="syntax-type">String</span>
+    <span class="syntax-keyword">var</span> scheme: <span class="syntax-type">ColorScheme</span>?
+    <span class="syntax-keyword">var</span> isExtracting: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+    <span class="syntax-keyword">var</span> colorCount: <span class="syntax-type">Float</span> <span class="syntax-operator">=</span> <span class="syntax-number">5</span>
+
+    <span class="syntax-keyword">func</span> <span class="syntax-title function_">extractColorScheme</span>() <span class="syntax-keyword">async</span> {}
+}
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorExtractorView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> model <span class="syntax-operator">=</span> <span class="syntax-type">ColorExtractorModel</span>()
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+            <span class="syntax-type">ImageView</span>(
+                imageName: model.imageName,
+                isLoading: model.isExtracting
+            )
+            <span class="syntax-type">EqualWidthVStack</span>(spacing: <span class="syntax-number">30</span>) {
+                <span class="syntax-type">ColorSchemeView</span>(
+                    isLoading: model.isExtracting,
+                    colorScheme: model.scheme,
+                    extractCount: <span class="syntax-type">Int</span>(model.colorCount)
+                )
+                .onTapGesture {
+                    <span class="syntax-keyword">guard</span> <span class="syntax-operator">!</span>model.isExtracting <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+                    withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">true</span> }
+                    <span class="syntax-type">Task</span> {
+                        <span class="syntax-keyword">await</span> model.extractColorScheme()
+                        withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">false</span> }
+                    }
+                }
+                <span class="syntax-type">Slider</span>(value: <span class="syntax-variable">$model</span>.colorCount, in: <span class="syntax-number">3</span><span class="syntax-operator">...</span><span class="syntax-number">10</span>, step: <span class="syntax-number">1</span>)
+                    .disabled(model.isExtracting)
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:26 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=506" data-start-time="506">Animated circle, part of color scheme view</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// Part of color scheme view</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">SchemeContentView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-keyword">let</span> isLoading: <span class="syntax-type">Bool</span>
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> pulse: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+        <span class="syntax-type">ZStack</span> {
+            <span class="syntax-comment">// Color wheel …</span>
+
+            <span class="syntax-type">Circle</span>()
+                .scaleEffect(isLoading <span class="syntax-operator">?</span> <span class="syntax-number">1.5</span> : <span class="syntax-number">1</span>)
+
+            <span class="syntax-type">VStack</span> {
+                <span class="syntax-type">Text</span>(isLoading <span class="syntax-operator">?</span> <span class="syntax-string">&quot;Please wait&quot;</span> : <span class="syntax-string">&quot;Extract&quot;</span>)
+
+                <span class="syntax-keyword">if</span> <span class="syntax-operator">!</span>isLoading {
+                    <span class="syntax-type">Text</span>(<span class="syntax-string">&quot;^[<span class="syntax-subst">\(extractCount)</span> color](inflect: true)&quot;</span>)
+                }
+            }
+            .visualEffect { [pulse] content, <span class="syntax-keyword">_</span> <span class="syntax-keyword">in</span>
+                content
+                    .blur(radius: pulse <span class="syntax-operator">?</span> <span class="syntax-number">2</span> : <span class="syntax-number">0</span>)
+            }
+            .onChange(of: isLoading) { <span class="syntax-keyword">_</span>, newValue <span class="syntax-keyword">in</span>
+                withAnimation(newValue <span class="syntax-operator">?</span> kPulseAnimation : <span class="syntax-literal">nil</span>) {
+                    pulse <span class="syntax-operator">=</span> newValue
+                }
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:10 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=790" data-start-time="790">UI for extracting colors</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// UI for extracting colors</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorExtractorView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> model <span class="syntax-operator">=</span> <span class="syntax-type">ColorExtractor</span>()
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+            <span class="syntax-type">ImageView</span>(
+                imageName: model.imageName,
+                isLoading: model.isExtracting
+            )
+            <span class="syntax-type">EqualWidthVStack</span> {
+                <span class="syntax-type">ColorSchemeView</span>(
+                    isLoading: model.isExtracting,
+                    colorScheme: model.scheme,
+                    extractCount: <span class="syntax-type">Int</span>(model.colorCount)
+                )
+                .onTapGesture {
+                    <span class="syntax-keyword">guard</span> <span class="syntax-operator">!</span>model.isExtracting <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+                    withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">true</span> }
+                    <span class="syntax-type">Task</span> {
+                        <span class="syntax-keyword">await</span> model.extractColorScheme()
+                        withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">false</span> }
+                    }
+                }
+                <span class="syntax-type">Slider</span>(value: <span class="syntax-variable">$model</span>.colorCount, in: <span class="syntax-number">3</span><span class="syntax-operator">...</span><span class="syntax-number">10</span>, step: <span class="syntax-number">1</span>)
+                    .disabled(model.isExtracting)
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:47 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=827" data-start-time="827">Part of color scheme view</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// Part of color scheme view</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">SchemeContentView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-keyword">let</span> isLoading: <span class="syntax-type">Bool</span>
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> pulse: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+        <span class="syntax-type">ZStack</span> {
+            <span class="syntax-comment">// Color wheel …</span>
+
+            <span class="syntax-type">Circle</span>()
+                .scaleEffect(isLoading <span class="syntax-operator">?</span> <span class="syntax-number">1.5</span> : <span class="syntax-number">1</span>)
+
+            <span class="syntax-type">VStack</span> {
+                <span class="syntax-type">Text</span>(isLoading <span class="syntax-operator">?</span> <span class="syntax-string">&quot;Please wait&quot;</span> : <span class="syntax-string">&quot;Extract&quot;</span>)
+
+                <span class="syntax-keyword">if</span> <span class="syntax-operator">!</span>isLoading {
+                    <span class="syntax-type">Text</span>(<span class="syntax-string">&quot;^[<span class="syntax-subst">\(extractCount)</span> color](inflect: true)&quot;</span>)
+                }
+            }
+            .visualEffect { [pulse] content, <span class="syntax-keyword">_</span> <span class="syntax-keyword">in</span>
+                content
+                    .blur(radius: pulse <span class="syntax-operator">?</span> <span class="syntax-number">2</span> : <span class="syntax-number">0</span>)
+            }
+            .onChange(of: isLoading) { <span class="syntax-keyword">_</span>, newValue <span class="syntax-keyword">in</span>
+                withAnimation(newValue <span class="syntax-operator">?</span> kPulseAnimation : <span class="syntax-literal">nil</span>) {
+                    pulse <span class="syntax-operator">=</span> newValue
+                }
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:42 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=1062" data-start-time="1062">UI for extracting colors</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// UI for extracting colors</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">ColorExtractorView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> model <span class="syntax-operator">=</span> <span class="syntax-type">ColorExtractor</span>()
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+            <span class="syntax-type">ImageView</span>(
+                imageName: model.imageName,
+                isLoading: model.isExtracting
+            )
+            <span class="syntax-type">EqualWidthVStack</span> {
+                <span class="syntax-type">ColorSchemeView</span>(
+                    isLoading: model.isExtracting,
+                    colorScheme: model.scheme,
+                    extractCount: <span class="syntax-type">Int</span>(model.colorCount)
+                )
+                .onTapGesture {
+                    <span class="syntax-keyword">guard</span> <span class="syntax-operator">!</span>model.isExtracting <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+                    withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">true</span> }
+                    <span class="syntax-type">Task</span> {
+                        <span class="syntax-keyword">await</span> model.extractColorScheme()
+                        withAnimation { model.isExtracting <span class="syntax-operator">=</span> <span class="syntax-literal">false</span> }
+                    }
+                }
+                <span class="syntax-type">Slider</span>(value: <span class="syntax-variable">$model</span>.colorCount, in: <span class="syntax-number">3</span><span class="syntax-operator">...</span><span class="syntax-number">10</span>, step: <span class="syntax-number">1</span>)
+                    .disabled(model.isExtracting)
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>18:55 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/266/?time=1135" data-start-time="1135">Animate colors as they appear by scrolling</a></p>
+										<pre class="code-source"><code><span class="syntax-comment">// Animate colors as they appear by scrolling</span>
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">SchemeHistoryItemView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-keyword">let</span> scheme: <span class="syntax-type">ColorScheme</span>
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> isShown: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+        <span class="syntax-type">HStack</span>(spacing: <span class="syntax-number">0</span>) {
+            <span class="syntax-type">ForEach</span>(scheme.colors) { color <span class="syntax-keyword">in</span>
+                color
+                    .offset(x: <span class="syntax-number">0</span>, y: isShown <span class="syntax-operator">?</span> <span class="syntax-number">0</span> : <span class="syntax-number">60</span>)
+            }
+        }
+        .onScrollVisibilityChange(threshold: <span class="syntax-number">0.9</span>) {
+            <span class="syntax-keyword">guard</span> <span class="syntax-operator">!</span>isShown <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+            withAnimation {
+                isShown <span class="syntax-operator">=</span> <span class="syntax-variable">$0</span>
+            }
+        }
+    }
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=0" data-start-time="0" data-chapter-end-time="133" data-chapter-lenght="133" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>SwiftUI leverages Swift Concurrency to help developers build fast and data-race free apps. Swift 6.2 introduces a new language mode, which marks all types in a module with the @MainActor annotation implicitly. SwiftUI runs code concurrently in various ways and provides concurrency annotations in its APIs to help developers identify and manage concurrency. The session focuses on understanding how SwiftUI handles concurrency to avoid data races and improve app performance.
+</p></li>																		<li>2:13 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=133" data-start-time="133" data-chapter-end-time="437" data-chapter-lenght="304" data-chapter-index="2">Main-actor Meadows</a></li>
+										<li class="chapter-summary"><p>SwiftUI's View protocol is @MainActor isolated, making it the compile-time default for UI code. This means most UI code implicitly runs on the main thread, simplifying development and ensuring compatibility with UIKit and AppKit. Data models instantiated within a View are also automatically isolated. SwiftUI's @MainActor annotations reflect its runtime behavior and intended semantics, not just compile-time conveniences.
+</p></li>																		<li>7:17 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=437" data-start-time="437" data-chapter-end-time="1013" data-chapter-lenght="576" data-chapter-index="3">Concurrency Cliffs</a></li>
+										<li class="chapter-summary"><p>SwiftUI uses background threads for computationally intensive tasks like animations and shape calculations (e.g., `Shape` protocol's `path` method, `visualEffect` closure, `Layout` protocol, `onGeometryChange` closure) to prevent UI hitches. The `Sendable` annotation signals potential data-race conditions when sharing data between the main actor and background threads. To avoid data races, minimize data sharing. When sharing is necessary, make copies of data.
+</p></li>																		<li>16:53 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=1013" data-start-time="1013" data-chapter-end-time="1427" data-chapter-lenght="414" data-chapter-index="4">Code Camp</a></li>
+										<li class="chapter-summary"><p>SwiftUI's action callbacks are synchronous by design to ensure immediate UI updates, especially for animations and loading states. Long-running tasks should be initiated asynchronously, but UI updates should remain synchronous. Separate UI logic from non-UI (async) logic, using state as a bridge to trigger UI updates after async tasks complete. Keep the async code in the view simple, and focus on informing the model of UI events. Time-sensitive logic requires SwiftUI's input and output to be synchronous.
+</p></li>																		<li>23:47 - <a class="jump-to-time" href="/videos/play/wwdc2025/266/?time=1427" data-start-time="1427" data-chapter-end-time="1495" data-chapter-lenght="68" data-chapter-index="5">Next steps</a></li>
+										<li class="chapter-summary"><p>Swift 6.2 comes with a great default actor isolation setting. If you have an existing app, try it out. You’ll be able to delete most of your @MainActor annotations. Mutex is an important tool for making a class sendable. Check out its official documentation to learn how. Challenge yourself to write some unit tests for the async code in your app. See if you can do it without importing SwiftUI.
+</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC25" 
+		data-event-id="wwdc2025-266" 
+		data-session-id="266" 
+		data-video-name="Explore concurrency in SwiftUI" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?54232608030">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+		
+		<developer-breadcrumbs>
+			<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+				<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2025/">WWDC25</a></li>				<li class="footer-breadcrumbs-item">Explore concurrency in SwiftUI</li>
+			
+		</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?54232608030">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?45232608030"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?49002609080"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?17232610030"></script>
+	<script src="/videos/scripts/hls/hls.min.js?17152648117"></script>
+	
+</body>
+</html>

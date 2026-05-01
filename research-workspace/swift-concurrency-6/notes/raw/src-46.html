@@ -1,0 +1,201 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<meta name="fediverse:creator" content="@mattiem@mastodon.social" />
+		<meta name="author" content="Matt Massicotte" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content="massicotte.org" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://massicotte.org/problematic-patterns/" />
+
+		<link rel="stylesheet" href="/style.css?v=1">
+		<link type="application/atom+xml" rel="alternate" href="https://www.massicotte.org/atom.xml" title="massicotte.org"/>
+
+		<title>Problematic Swift Concurrency Patterns</title>
+		<meta property="description" content="Problematic Swift Concurrency Patterns" />
+		<meta property="og:description" content="Problematic Swift Concurrency Patterns" />
+
+	</head>
+	<body>
+		<header>
+			<div id="logo">
+				<h1><a href="/">Matt Massicotte</a></h1>
+				<ol class="socials">
+					<li>
+						<a rel="me" href="https://mastodon.social/@mattiem" target="_blank" title="Mastodon">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#mastodon"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://bsky.app/profile/massicotte.org" target="_blank" title="Bluesky">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#bluesky"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.linkedin.com/in/mattmassicotte/" target="_blank" title="LinkedIn">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#linkedin"></use>
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/mattmassicotte" target="_blank" title="GitHub">
+							<svg>
+								<use xlink:href="/minima-social-icons.svg#github"></use>
+							</svg>
+						</a>
+					</li>
+				</ol>
+			</div>
+			<ol class="links">
+				<li><a href="/blog">blog</a></li>
+				<li><a href="/about">about</a></li>
+				<li><a href="/consulting">hire me</a></li>
+			</ol>
+		</header>
+		<div id="content">
+			
+
+<div class="post">
+	
+<h1>Problematic Swift Concurrency Patterns</h1>
+
+<div>
+	<p>October 29, 2024</p>
+
+	
+	<p>Updated: April 27, 2026</p>
+	
+</div>
+
+<p>Recently, someone asked me about best practices when using Swift concurrency. I have mixed feelings about the concept of a "best practice". I'll get to that in a bit. But, in this case, I said that the technology is still very young and we're all still figuring it out.</p>
+<p>But, I then went on to say that I have now come across a number of techniques that often <strong>don't</strong> work out. This does not mean bad! It just means that I see them a fair bit, and they often end up being a problem. I thought it could be useful to collect and share what I've seen.</p>
+<h2 id="split-isolation">"Split Isolation"</h2>
+<p>This is a term I've come up with for a type that uses more than one isolation domain internally.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> SomeClass {
+</span><span class="z-source z-swift">	<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> non-isolated</span>
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> name: <span class="z-support z-type z-swift">String</span>
+</span><span class="z-source z-swift">	
+</span><span class="z-source z-swift">	<span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift">	<span class="z-storage z-type z-swift">var</span> value: <span class="z-support z-type z-swift">Int</span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>A type like this is problematic, because half of it is non-isolated, and half is <code>MainActor</code>-only. But, that's really weird! Because this type isn't <code>Sendable</code>, if you were to ever create one off of the <code>MainActor</code>, it could never be later moved back to the <code>MainActor</code>, making <code>value</code> inaccessible.</p>
+<p>There <strong>might</strong> be advanced/clever usages of such a type. But I think the vast majority of the time, a global actor should be applied to the type as a whole, not to individual properties.</p>
+<h2 id="task-detached"><code>Task.detached</code></h2>
+<p>I see <code>Task.detached</code> all over the place. And this makes sense, because it is a very convenient way to get stuff off the <code>MainActor</code>.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift">doSomeStuff() {
+</span><span class="z-source z-swift">	Task<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>detached {
+</span><span class="z-source z-swift">		expensiveWork()
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>This <strong>does</strong> work! It also looks really similar to <code>DispatchQueue.global().async</code>, so it feels familiar. But, while <code>detached</code> does prevent isolation inheritance, it <strong>also</strong> does other stuff too. Detached tasks do not inherit priority or task-local values.</p>
+<p>Instead, think about a <code>@concurrent</code> function. This is very explicit, not subject to side-effects, and makes it impossible to accidentally forget to remove the actor isolation at all call sites.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift">doSomeStuff() {
+</span><span class="z-source z-swift">	Task {
+</span><span class="z-source z-swift">		await expensiveWork()
+</span><span class="z-source z-swift">	}
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>concurrent</span>
+</span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">expensiveWork</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> async <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span></code></pre>
+<p>I wrote up a <a href="/synchronous-work">whole thing</a> that goes into more detail managing expensive work as well.</p>
+<h2 id="explicit-priorities">Explicit Priorities</h2>
+<p>I see people using explicit priorities all the time. It's not inherently wrong to do this, but it's really complicated! Priorities can have effects on timing and performance. The system is quite good about preventing it, but it's also easy to accidentally introduce priority inversions.</p>
+<p>I think you should <strong>always</strong> include a comment explaining why the default won't work.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> Explain yourself here clearly! Are you sure?</span>
+</span><span class="z-source z-swift">Task(priority: <span class="z-keyword z-operator z-custom z-prefix z-unary z-swift">.</span>background) {
+</span><span class="z-source z-swift">	await someNonCriticalWork()
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<h2 id="mainactor-run"><code>MainActor.run</code></h2>
+<p>I've gone into quite a bit of <a href="/dynamic-isolation">detail</a> about this one in the past. I think <code>MainActor.run</code> is rarely the right solution. Swift concurrency gives you tools to make sure that APIs cannot be used wrong. You should use them! They can keep your code simpler and prevent mistakes.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> why do this...</span>
+</span><span class="z-source z-swift">await MainActor<span class="z-keyword z-operator z-custom z-postfix z-unary z-swift">.</span>run {
+</span><span class="z-source z-swift">	doMainActorStuff()
+</span><span class="z-source z-swift">}
+</span><span class="z-source z-swift">
+</span><span class="z-source z-swift"><span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> ... when this will usually work?</span>
+</span><span class="z-source z-swift">await doMainActorStuff()
+</span></code></pre>
+<h2 id="stateless-actors">Stateless Actors</h2>
+<p>The purpose of an actor is to protect mutable state. That's what actors do. Yet, I regularly run into actors that have no instance properties. This means they have no state to protect! Usually, this is because you just want to get work off the main thread. And if that is the case, look into a non-isolated async function.</p>
+<h2 id="preconcurrency-import-with-async-extensions"><code>@preconcurrency import</code> with Async Extensions</h2>
+<p>You've got some type you do not control, and it uses completion handler-based APIs. You want to wrap that up with async methods, but that introduces warnings. So, you add a <a href="/preconcurrency"><code>@preconcurrency import</code></a> to silence the warnings.</p>
+<p>Moving from completion handlers to async methods can change semantics and cause code to run on background threads. Be <strong>really</strong> careful here!</p>
+<h2 id="redundant-sendable-conformances">Redundant <code>Sendable</code> Conformances</h2>
+<p>I frequently see types that look like this:</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span>
+</span><span class="z-source z-swift"><span class="z-storage z-type z-swift">class</span> SomeClass: Sendable {
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>This is strange, because global actor isolated types <strong>are</strong> <code>Sendable</code>. Now, it isn't wrong to have the redundant <code>Sendable</code> conformance. But, I think it can be a sign of confusion/misunderstanding.</p>
+<h2 id="mainactor-sendable-closures"><code>@MainActor @Sendable</code> closures</h2>
+<p>Here's a type you can run into a lot. It's a function that will run on the <code>MainActor</code>, but also needs to be itself <code>Sendable</code>.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>MainActor</span> <span class="z-storage z-modifier z-attribute z-swift"><span class="z-punctuation z-definition z-attribute z-swift">@</span>Sendable</span> () <span class="z-keyword z-operator z-custom z-binary z-swift">-&gt;</span> <span class="z-support z-type z-swift">Void</span>
+</span></code></pre>
+<p>Except, there was a <a href="/concurrency-swift-6-se-0434">change</a> in Swift 6. <code>@MainActor</code> closures are now <code>Sendable</code>, just like all other global actor isolated types. The combination of <code>@MainActor</code> and <code>@Sendable</code> is still required for Swift 5/Xcode 15 compatibility. But, a plain <code>@MainActor () -&gt; Void</code> might be all you need and is much less restrictive.</p>
+<h2 id="runloop-apis">RunLoop APIs</h2>
+<p>There are still quite a few systems out there that must be used with <code>NS/CFRunLoops</code>, like <code>NSTimer</code> and JavaScriptCore. These will not work correctly with non-<code>MainActor</code> concurrency contexts. Typically, you can find a way to make these things work using the main thread.</p>
+<h2 id="actors-protocol-with-synchronous-methods">Actors + Protocol With Synchronous Methods</h2>
+<p>Actors are, by their nature, asynchronous. You cannot run synchronous methods on an actor outside of the actor itself. Because of this, making an actor conform to a protocol that has synchronous methods is usually going to be a problem. There are times when you can pull it off, but you'll want to think hard about whether it makes sense. In many scenarios like this, an actor is just the wrong choice.</p>
+<h2 id="using-obj-c-async-translations">Using Obj-C-&gt;Async Translations</h2>
+<p>The compiler will automatically generate async versions of Objective-C completion handler-based methods. The bad news is, unless the type itself is <code>MainActor</code>-isolated or <code>Sendable</code>, these translations will be problematic. They won't be possible to use diagnostic-free without a <code>@preconcurrency import</code> and will have different semantics that could make them unsafe.</p>
+<p>I would stay away unless you are 100% sure the translation makes sense. And if you cannot see the implementation, that could be impossible to determine.</p>
+<h2 id="blocking-for-async-work">Blocking for Async Work</h2>
+<p>Don't use <code>DispatchSemaphore</code> or <code>DispatchGroup</code> to wait on async work. It could be very rare, but you are eventually going to deadlock.</p>
+<h2 id="too-much-code-in-closures">Too Much Code in Closures</h2>
+<p>It can be extremely hard to understand the compiler's concurrency diagnostics. And, because there's now <a href="/concurrency-swift-6-se-0414">code flow analysis</a> happening, reasoning about how or why a diagnostic is being presented can be even more difficult. Keeping the amount of code inside of closures under control can really help narrow down problems.</p>
+<p>I also find this really helpful for readability. Win win.</p>
+<h2 id="unstructured-when-structured-would-work">Unstructured When Structured Would Work</h2>
+<p>Sometimes, you just need to create a new <code>Task</code>, and that's fine. But, if you can avoid it, you should. Sticking with structured concurrency is usually simpler, allows some automatic cancellation support, and encourages you to define your isolation requirements statically.</p>
+<h2 id="avoiding-non-sendable-types">Avoiding non-<code>Sendable</code> Types</h2>
+<p>You can build some pretty useful things with <a href="/non-sendable">non-<code>Sendable</code> types</a>. If they need to participate in concurrency, you may need to make use of isolated parameters, but with a little practice you can get those down.</p>
+<p>I want to stress that again, but in a different way. If you are adding async methods to non-<code>Sendable</code> types and you are <strong>not</strong> using isolated parameters, things probably aren't working as you intend. And, you also probably have warnings off because this arrangement almost never works and the compiler will catch it.</p>
+<h2 id="other-areas">Other Areas</h2>
+<p>I didn't come up with this list all by myself. I asked for ideas, and a few things were suggested by others. There were two things that came up a lot, neither of which I feel I can help with that much.</p>
+<h3 id="testing">Testing</h3>
+<p>Testing code that uses concurrency can be very tricky in some situations. Particularly if you need to start operations that have asynchronous side effects that you cannot directly wait for.</p>
+<pre data-lang="swift" class="language-swift z-code"><code class="language-swift" data-lang="swift"><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift"><span class="z-storage z-type z-function z-swift">func</span> <span class="z-entity z-type z-function z-swift">hasAsyncSideEffects</span><span class="z-meta z-parameter-clause z-swift"><span class="z-punctuation z-definition z-function-arguments z-begin z-swift">(</span><span class="z-punctuation z-definition z-function-arguments z-end z-swift">)</span></span> <span class="z-punctuation z-definition z-code-block z-begin z-swift">{</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	Task {
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">		<span class="z-comment z-line z-double-slash z-swift"><span class="z-punctuation z-definition z-comment z-line z-double-slash z-swift">//</span> these effects are hard to test</span>
+</span></span><span class="z-source z-swift"><span class="z-meta z-function-declaration z-swift">	<span class="z-punctuation z-definition z-code-block z-end z-swift">}</span></span>
+</span><span class="z-source z-swift">}
+</span></code></pre>
+<p>I'm sure this isn't the only difficult case either. I don't have any great suggestions here. But, there is a post over at <a href="https://www.pointfree.co/blog/posts/110-reliably-testing-async-code-in-swift">pointfree</a> with some interesting options.</p>
+<p>I'd be very interested in hearing from you if you have ideas/experience here!</p>
+<h3 id="adopting-asyncsequence">Adopting AsyncSequence</h3>
+<p>By a wide margin, the most common thing I hear from people is around adopting <code>AsyncSequence</code>. This deserves a dedicated post (or three), but I'm kind of a beginner when it comes to reactive programming so this stuff is hard for me.</p>
+<p>By no means is using <code>AsyncSequence</code> inherently problematic. I have used it successfully, and I have seen many others do so as well. But what I can say for sure is if you are having trouble, you aren't alone.</p>
+<p>Please point me to resources that have helped you! Or to specific stuff that has not worked!</p>
+<h2 id="best-practice">"Best" practice</h2>
+<p>It's useful to know about things that work well. All those pitfalls, edge cases, and details can take a lot of time and pain to discover. But, I also think there can be real danger in blindly following instructions, especially if they come from a trusted source. This can prevent you from trying new things. And new things are how we find then next, more best pratice. Or why that best is actually only ok.</p>
+<p>I've seen the stuff here work out badly. But, that does not mean you should not use your own judgement. Please keep trying things! And when you do, tell me about how it worked out.</p>
+
+</div><hr />
+
+<p class="reminder">
+Did you know that I do consulting for concurrency and Swift 6 migrations? If you think I could help, <a href="/consulting">get in touch</a>.
+</p>
+
+
+		</div>
+		<footer>
+			<div class="copyright">
+				<div>Copyright 2026 Matt Massicotte</div>
+			</div>
+		</footer>
+	</body>
+</html>
